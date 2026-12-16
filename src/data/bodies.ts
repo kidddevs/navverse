@@ -68,7 +68,9 @@ type PrimaryId =
   | "triangulum"
   | "m32"
   | "m110"
-  | "ngc6822";
+  | "ngc6822"
+  | "ngc147"
+  | "ngc185";
 
 export type BodyId = PrimaryId | MoonId | NamedStarId;
 
@@ -132,6 +134,8 @@ export interface BodyInfo {
     pmRaMasYr?: number;
     pmDecMasYr?: number;
   };
+  /** Catalog the fixed position came from, when it is not approximate. */
+  positionSource?: string;
   /** Real mean orbital elements for a planetary moon (JPL SSD). */
   moonElements?: MoonElements;
   cometOrbit?: CometOrbit;
@@ -1096,6 +1100,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     radiusKm: 4.73e17,
     color: "#cfd8ff",
     starPosition: { raDeg: 10.6848, decDeg: 41.2691, distancePc: 778_000 },
+    positionSource: "OpenNGC",
     stats: [
       stat("Distance", "2.54 Mly"),
       stat("Type", "Barred spiral (M31)"),
@@ -1177,7 +1182,8 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     tagline: "The black hole the world saw first",
     radiusKm: 6e10,
     color: "#ffc27a",
-    starPosition: { raDeg: 187.706, decDeg: 12.391, distancePc: 16_400_000 },
+    starPosition: { raDeg: 187.7059, decDeg: 12.3911, distancePc: 16_400_000 },
+    positionSource: "OpenNGC",
     stats: [
       stat("Distance", "53.5 Mly"),
       stat("Mass", "6.5 billion Suns"),
@@ -1219,7 +1225,8 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     tagline: "A stellar nursery in Orion's sword",
     radiusKm: 1.14e14,
     color: "#9fc3ff",
-    starPosition: { raDeg: 83.822, decDeg: -5.391, distancePc: 412 },
+    starPosition: { raDeg: 83.8187, decDeg: -5.3897, distancePc: 412 },
+    positionSource: "OpenNGC",
     stats: [
       stat("Distance", "1,344 ly"),
       stat("Type", "Emission nebula (M42)"),
@@ -1240,7 +1247,8 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     tagline: "The wreck of a recorded supernova",
     radiusKm: 5.2e13,
     color: "#ffb28a",
-    starPosition: { raDeg: 83.633, decDeg: 22.014, distancePc: 1_993 },
+    starPosition: { raDeg: 83.6332, decDeg: 22.0145, distancePc: 1_993 },
+    positionSource: "OpenNGC",
     stats: [
       stat("Distance", "6,500 ly"),
       stat("Type", "Supernova remnant (M1)"),
@@ -1284,6 +1292,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     radiusKm: 2.838e17,
     color: "#d3dcff",
     starPosition: { raDeg: 23.4621, decDeg: 30.6602, distancePc: 836_000 },
+    positionSource: "OpenNGC",
     stats: [
       stat("Distance", "2.73 Mly"),
       stat("Type", "Spiral (M33)"),
@@ -1305,6 +1314,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     radiusKm: 3.07e16,
     color: "#cfd6ff",
     starPosition: { raDeg: 10.6743, decDeg: 40.8653, distancePc: 765_000 },
+    positionSource: "OpenNGC",
     stats: [
       stat("Distance", "2.49 Mly"),
       stat("Type", "Compact elliptical"),
@@ -1325,6 +1335,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     radiusKm: 7.57e16,
     color: "#d8ddff",
     starPosition: { raDeg: 10.092, decDeg: 41.6853, distancePc: 824_000 },
+    positionSource: "OpenNGC",
     stats: [
       stat("Distance", "2.69 Mly"),
       stat("Type", "Elliptical (NGC 205)"),
@@ -1345,6 +1356,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     radiusKm: 3.31e16,
     color: "#c9d8ff",
     starPosition: { raDeg: 296.2406, decDeg: -14.8034, distancePc: 490_000 },
+    positionSource: "OpenNGC",
     stats: [
       stat("Distance", "1.6 Mly"),
       stat("Type", "Dwarf irregular (NGC 6822)"),
@@ -1355,6 +1367,48 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     facts: [
       "Edwin Hubble studied its stars in 1925, helping establish that galaxies lie beyond the Milky Way.",
       "It is one of the closer dwarf galaxies outside the Magellanic Clouds.",
+    ],
+  },
+  ngc147: {
+    id: "ngc147",
+    name: "NGC 147",
+    kind: "galaxy",
+    tagline: "A faint companion of Andromeda",
+    radiusKm: 1.42e16,
+    color: "#cfd6ff",
+    starPosition: { raDeg: 8.3005, decDeg: 48.5088, distancePc: 776_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "2.53 Mly"),
+      stat("Type", "Dwarf spheroidal/elliptical"),
+      stat("Diameter", "~3,000 ly"),
+      stat("Constellation", "Cassiopeia"),
+      stat("Host", "Andromeda (M31)"),
+    ],
+    facts: [
+      "It is a faint satellite galaxy of Andromeda, discovered by William Herschel.",
+      "Dwarf satellites like this are thought to be leftovers from galaxy assembly.",
+    ],
+  },
+  ngc185: {
+    id: "ngc185",
+    name: "NGC 185",
+    kind: "galaxy",
+    tagline: "A dwarf elliptical with a heart of star formation",
+    radiusKm: 3.79e16,
+    color: "#d4daff",
+    starPosition: { raDeg: 9.7415, decDeg: 48.3374, distancePc: 630_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "2.05 Mly"),
+      stat("Type", "Dwarf elliptical"),
+      stat("Diameter", "~8,000 ly"),
+      stat("Constellation", "Cassiopeia"),
+      stat("Host", "Andromeda (M31)"),
+    ],
+    facts: [
+      "Despite its elliptical shape, it contains young star clusters and dust.",
+      "It is one of Andromeda's classic dwarf companions, alongside NGC 147.",
     ],
   },
 };
@@ -1461,7 +1515,7 @@ export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
     label: "Deep sky",
     ids: [
       "milkyWay", "pleiades", "orionNebula", "crabNebula", "lmc", "smc",
-      "sagittariusA", "andromeda", "m32", "m110", "triangulum", "ngc6822", "m87",
+      "sagittariusA", "andromeda", "m32", "m110", "triangulum", "ngc6822", "ngc147", "ngc185", "m87",
     ],
   },
   ...Object.entries(PARENT_NAMES).map(([parent, name]) => ({

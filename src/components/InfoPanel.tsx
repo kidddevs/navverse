@@ -88,7 +88,9 @@ export function InfoPanel({ bodyId, tick, onSelect, onClose }: InfoPanelProps) {
           : body.kind === "comet"
             ? "Orbit: JPL SBDB elements"
             : body.kind === "galaxy" || body.kind === "blackhole" || body.kind === "nebula" || body.kind === "cluster"
-              ? "Position: catalog coordinates (approx.)"
+              ? body.positionSource
+                ? `Position: ${body.positionSource} catalog (ICRS)`
+                : "Position: catalog coordinates (approx.)"
               : body.starPosition
                 ? "Position: HYG catalog (ICRS)"
                 : "Positions: NASA/JPL Horizons (ICRF)"}

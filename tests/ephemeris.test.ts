@@ -188,7 +188,7 @@ describe("solar system positions", () => {
     expect(lightYears("m87") / 1e6).toBeLessThan(57);
     expect(lightYears("milkyWay") / 1000).toBeGreaterThan(25);
     expect(lightYears("milkyWay") / 1000).toBeLessThan(27);
-    for (const galaxy of ["triangulum", "m32", "m110", "ngc6822"] as BodyId[]) {
+    for (const galaxy of ["triangulum", "m32", "m110", "ngc6822", "ngc147", "ngc185"] as BodyId[]) {
       expect(lightYears(galaxy) / 1e6, galaxy).toBeGreaterThan(1);
       expect(lightYears(galaxy) / 1e6, galaxy).toBeLessThan(3);
     }
