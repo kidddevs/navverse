@@ -987,10 +987,14 @@ export class NavverseScene {
     const width = this.container.clientWidth;
     const height = this.container.clientHeight;
     const projected = new Vector3();
+    const forward = this.camera.getWorldDirection(new Vector3());
     const candidates: { id: BodyId; x: number; y: number; priority: number }[] = [];
     for (const view of this.views.values()) {
       projected.copy(view.mesh.position).project(this.camera);
+      // NDC alone is not enough: points behind the camera can still land in
+      // the box, so require the body to be in front of the view plane.
       const inFrustum =
+        view.mesh.position.dot(forward) > 0 &&
         projected.z > -1 &&
         projected.z < 1 &&
         Math.abs(projected.x) < 1.05 &&
