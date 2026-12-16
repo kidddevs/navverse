@@ -160,6 +160,23 @@ describe("solar system positions", () => {
     expect(BODIES.moon.moonElements).toBeDefined();
   });
 
+  it("places deep-sky targets at catalog distances", () => {
+    const LY_M = 9.4607304725808e15;
+    const lightYears = (id: BodyId) => bodyPositionMeters(id, SAMPLE_JD).length() / LY_M;
+    expect(lightYears("pleiades")).toBeGreaterThan(430);
+    expect(lightYears("pleiades")).toBeLessThan(460);
+    expect(lightYears("sagittariusA") / 1000).toBeGreaterThan(25);
+    expect(lightYears("sagittariusA") / 1000).toBeLessThan(27);
+    expect(lightYears("andromeda") / 1e6).toBeGreaterThan(2.4);
+    expect(lightYears("andromeda") / 1e6).toBeLessThan(2.7);
+    expect(lightYears("m87") / 1e6).toBeGreaterThan(50);
+    expect(lightYears("m87") / 1e6).toBeLessThan(57);
+    // Ordering: solar neighborhood -> galactic center -> Local Group -> Virgo.
+    const order: BodyId[] = ["proxima", "sagittariusA", "lmc", "andromeda", "m87"];
+    const values = order.map(lightYears);
+    for (let i = 1; i < values.length; i++) expect(values[i], order[i]).toBeGreaterThan(values[i - 1]);
+  });
+
   it("keeps moons bound to their parents", () => {
     for (const group of BODY_GROUPS) {
       for (const id of group.ids) {

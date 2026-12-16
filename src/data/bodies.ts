@@ -54,11 +54,19 @@ type PrimaryId =
   | "sirius"
   | "procyon"
   | "epsilonEridani"
-  | "cygni61A";
+  | "cygni61A"
+  | "andromeda"
+  | "lmc"
+  | "smc"
+  | "sagittariusA"
+  | "m87"
+  | "pleiades"
+  | "orionNebula"
+  | "crabNebula";
 
 export type BodyId = PrimaryId | MoonId;
 
-export type BodyKind = "star" | "planet" | "dwarf" | "moon" | "comet";
+export type BodyKind = "star" | "planet" | "dwarf" | "moon" | "comet" | "galaxy" | "blackhole" | "nebula" | "cluster";
 
 export interface MoonOrbit {
   parent: BodyId;
@@ -1068,6 +1076,172 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
       "It is a binary of two orange dwarfs with a wide, slow orbit.",
     ],
   },
+  andromeda: {
+    id: "andromeda",
+    name: "Andromeda",
+    kind: "galaxy",
+    tagline: "The nearest large galaxy",
+    radiusKm: 4.73e17,
+    color: "#cfd8ff",
+    starPosition: { raDeg: 10.68, decDeg: 41.27, distancePc: 778_000 },
+    stats: [
+      stat("Distance", "2.54 Mly"),
+      stat("Type", "Barred spiral (M31)"),
+      stat("Diameter", "~220,000 ly"),
+      stat("Constellation", "Andromeda"),
+      stat("Companions", "M32, M110"),
+    ],
+    facts: [
+      "It is the nearest large galaxy and is visible to the naked eye from dark sites.",
+      "It is on a collision course with the Milky Way; the merger begins in a few billion years.",
+      "Its true nature as an island universe was settled by Hubble's Cepheid measurements in 1923.",
+    ],
+  },
+  lmc: {
+    id: "lmc",
+    name: "Large Magellanic Cloud",
+    kind: "galaxy",
+    tagline: "A satellite galaxy of the Milky Way",
+    radiusKm: 6.62e16,
+    color: "#c9d6ff",
+    starPosition: { raDeg: 80.89, decDeg: -69.75, distancePc: 49_970 },
+    stats: [
+      stat("Distance", "163,000 ly"),
+      stat("Type", "Magellanic spiral"),
+      stat("Diameter", "~14,000 ly"),
+      stat("Constellation", "Dorado/Mensa"),
+      stat("Supernova", "SN 1987A occurred here"),
+    ],
+    facts: [
+      "It hosts the Tarantula Nebula, one of the most active star-forming regions nearby.",
+      "SN 1987A, the closest supernova in centuries, exploded in it in 1987.",
+      "It is orbiting the Milky Way and will eventually merge or be disrupted.",
+    ],
+  },
+  smc: {
+    id: "smc",
+    name: "Small Magellanic Cloud",
+    kind: "galaxy",
+    tagline: "The smaller companion galaxy",
+    radiusKm: 3.31e16,
+    color: "#d5dcff",
+    starPosition: { raDeg: 13.19, decDeg: -72.83, distancePc: 61_310 },
+    stats: [
+      stat("Distance", "200,000 ly"),
+      stat("Type", "Dwarf irregular"),
+      stat("Diameter", "~7,000 ly"),
+      stat("Constellation", "Tucana"),
+    ],
+    facts: [
+      "It is a dwarf irregular galaxy gravitationally bound to the Milky Way.",
+      "Together with the Large Magellanic Cloud it is visible from the southern hemisphere as two cloudy patches.",
+    ],
+  },
+  sagittariusA: {
+    id: "sagittariusA",
+    name: "Sagittarius A*",
+    kind: "blackhole",
+    tagline: "The supermassive black hole at the Milky Way's heart",
+    radiusKm: 1e8,
+    color: "#ffb066",
+    starPosition: { raDeg: 266.417, decDeg: -29.008, distancePc: 7_976 },
+    stats: [
+      stat("Distance", "26,000 ly"),
+      stat("Mass", "4.3 million Suns"),
+      stat("Location", "Galactic center"),
+      stat("Event horizon", "~24 million km radius"),
+      stat("Imaged", "2022 (EHT)"),
+    ],
+    facts: [
+      "Stars orbit it so fast that their paths revealed a supermassive compact object decades before the 2022 image.",
+      "It is the gravitational anchor of the Milky Way, though it makes up a tiny fraction of the galaxy's mass.",
+      "The Event Horizon Telescope image shows a glowing ring around its shadow.",
+    ],
+  },
+  m87: {
+    id: "m87",
+    name: "M87*",
+    kind: "blackhole",
+    tagline: "The black hole the world saw first",
+    radiusKm: 6e10,
+    color: "#ffc27a",
+    starPosition: { raDeg: 187.706, decDeg: 12.391, distancePc: 16_400_000 },
+    stats: [
+      stat("Distance", "53.5 Mly"),
+      stat("Mass", "6.5 billion Suns"),
+      stat("Host", "Galaxy M87 (Virgo A)"),
+      stat("Event horizon", "~19 billion km radius"),
+      stat("Imaged", "2019 (EHT)"),
+    ],
+    facts: [
+      "It produced the first-ever image of a black hole's shadow, released by the Event Horizon Telescope in 2019.",
+      "Its relativistic jet extends thousands of light-years away from the host galaxy.",
+      "M87 is a giant elliptical galaxy in the Virgo Cluster.",
+    ],
+  },
+  pleiades: {
+    id: "pleiades",
+    name: "Pleiades",
+    kind: "cluster",
+    tagline: "The Seven Sisters",
+    radiusKm: 7.57e13,
+    color: "#bcd2ff",
+    starPosition: { raDeg: 56.75, decDeg: 24.12, distancePc: 136.2 },
+    stats: [
+      stat("Distance", "444 ly"),
+      stat("Type", "Open cluster"),
+      stat("Age", "~100 million years"),
+      stat("Constellation", "Taurus"),
+      stat("Stars", "~1,000"),
+    ],
+    facts: [
+      "It is one of the most recognizable star clusters, visible to the naked eye as the Seven Sisters.",
+      "Its blue, young stars are surrounded by reflection nebulosity.",
+      "Its distance is a famous stepping stone in the cosmic distance ladder.",
+    ],
+  },
+  orionNebula: {
+    id: "orionNebula",
+    name: "Orion Nebula",
+    kind: "nebula",
+    tagline: "A stellar nursery in Orion's sword",
+    radiusKm: 1.14e14,
+    color: "#9fc3ff",
+    starPosition: { raDeg: 83.822, decDeg: -5.391, distancePc: 412 },
+    stats: [
+      stat("Distance", "1,344 ly"),
+      stat("Type", "Emission nebula (M42)"),
+      stat("Diameter", "~24 ly"),
+      stat("Constellation", "Orion"),
+      stat("Stars forming", "Hundreds"),
+    ],
+    facts: [
+      "It is the nearest large star-forming region to Earth, visible as a fuzzy patch in Orion's sword.",
+      "The Trapezium cluster of young hot stars illuminates it.",
+      "Hubble and JWST have found hundreds of planet-forming discs inside it.",
+    ],
+  },
+  crabNebula: {
+    id: "crabNebula",
+    name: "Crab Nebula",
+    kind: "nebula",
+    tagline: "The wreck of a recorded supernova",
+    radiusKm: 5.2e13,
+    color: "#ffb28a",
+    starPosition: { raDeg: 83.633, decDeg: 22.014, distancePc: 1_993 },
+    stats: [
+      stat("Distance", "6,500 ly"),
+      stat("Type", "Supernova remnant (M1)"),
+      stat("Diameter", "~11 ly"),
+      stat("Constellation", "Taurus"),
+      stat("Explosion", "1054 AD"),
+    ],
+    facts: [
+      "It is the remnant of a supernova recorded by Chinese astronomers in 1054.",
+      "A pulsar spins at its center, powering the glow.",
+      "It was the first object catalogued by Messier, as M1.",
+    ],
+  },
 };
 
 const PARENT_NAMES: Record<string, string> = {
@@ -1133,6 +1307,10 @@ export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
       "lalande21185", "sirius", "procyon", "epsilonEridani", "cygni61A",
     ],
   },
+  {
+    label: "Deep sky",
+    ids: ["pleiades", "orionNebula", "crabNebula", "lmc", "smc", "sagittariusA", "andromeda", "m87"],
+  },
   ...Object.entries(PARENT_NAMES).map(([parent, name]) => ({
     label: `Moons of ${name}`,
     ids: MOONS.filter((moon) => moon.parent === parent).map((moon) => moon.id as BodyId),
@@ -1145,6 +1323,10 @@ export const KIND_LABELS: Record<BodyKind, string> = {
   dwarf: "Dwarf planet",
   moon: "Moon",
   comet: "Comet",
+  galaxy: "Galaxy",
+  blackhole: "Black hole",
+  nebula: "Nebula",
+  cluster: "Star cluster",
 };
 
 export function isBodyId(value: string): value is BodyId {

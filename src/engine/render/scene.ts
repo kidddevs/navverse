@@ -40,7 +40,7 @@ import neptuneTextureUrl from "../../assets/textures/planet_neptune.jpg";
 import saturnTextureUrl from "../../assets/textures/planet_saturn.jpg";
 import uranusTextureUrl from "../../assets/textures/planet_uranus.jpg";
 import venusTextureUrl from "../../assets/textures/planet_venus_surface.jpg";
-import { BODIES, BodyId, BodyInfo } from "../../data/bodies";
+import { BODIES, BodyId, BodyInfo, BodyKind } from "../../data/bodies";
 import {
   EPHEMERIS_END_JD,
   EPHEMERIS_START_JD,
@@ -76,7 +76,7 @@ const BODY_TEXTURES: Partial<Record<BodyId, string>> = {
   uranus: uranusTextureUrl,
   neptune: neptuneTextureUrl,
 };
-const MAX_DISTANCE_M = 2e18;
+const MAX_DISTANCE_M = 1e24;
 /** Map-scale pin growth is capped so a light-year-distant star stays sane. */
 const MAP_FACTOR_CAP = 10_000;
 /** Below this distance in free space, zoom turns into forward flight. */
@@ -206,8 +206,8 @@ export class NavverseScene {
       "Interactive 3D map of the solar system. Use the Browse panel or the on-screen labels to select a body.",
     );
 
-    // Far plane reaches ~5,000 ly; logarithmic depth keeps the near field precise.
-    this.camera = new PerspectiveCamera(this.isCoarsePointer ? 62 : 50, 1, 1e-4, 5e13);
+    // Far plane reaches ~200 Mly; logarithmic depth keeps the near field precise.
+    this.camera = new PerspectiveCamera(this.isCoarsePointer ? 62 : 50, 1, 1e-4, 2e18);
     this.camera.up.set(0, 0, 1);
 
     this.scene.add(new AmbientLight(0x8899bb, 0.35));
@@ -407,7 +407,12 @@ export class NavverseScene {
       // Rings only for the larger moons: 460 rings would be visual noise.
       const wantsRing = info.moonOrbit !== undefined || (info.moonElements !== undefined && info.radiusKm >= 50);
       const orbitRing = wantsRing ? this.createMoonOrbit(info) : undefined;
-      const glow = id === "sun" ? this.createSunGlow() : undefined;
+      const glow =
+        id === "sun"
+          ? this.createSunGlow()
+          : info.kind === "galaxy" || info.kind === "blackhole" || info.kind === "nebula" || info.kind === "cluster"
+            ? this.createDeepSkyGlow(info.kind, info.color)
+            : undefined;
 
       const label = document.createElement("button");
       label.type = "button";
@@ -608,6 +613,27 @@ export class NavverseScene {
       [0.22, "rgba(255,220,150,0.55)"],
       [0.55, "rgba(255,180,90,0.12)"],
       [1, "rgba(255,160,60,0)"],
+    ]);
+  }
+
+  private createDeepSkyGlow(kind: BodyKind, color: string): Sprite {
+    if (kind === "blackhole") {
+      return this.createGlowSprite([
+        [0, "rgba(255,236,190,0.95)"],
+        [0.18, "rgba(255,170,80,0.5)"],
+        [0.45, "rgba(180,90,40,0.12)"],
+        [1, "rgba(120,60,30,0)"],
+      ]);
+    }
+    const hex = color.replace("#", "");
+    const r = Number.parseInt(hex.slice(0, 2), 16);
+    const g = Number.parseInt(hex.slice(2, 4), 16);
+    const b = Number.parseInt(hex.slice(4, 6), 16);
+    return this.createGlowSprite([
+      [0, `rgba(${r},${g},${b},0.9)`],
+      [0.35, `rgba(${r},${g},${b},0.35)`],
+      [0.7, `rgba(${r},${g},${b},0.08)`],
+      [1, `rgba(${r},${g},${b},0)`],
     ]);
   }
 
@@ -825,7 +851,7 @@ export class NavverseScene {
       if (view.glow) {
         view.glow.position.copy(view.mesh.position);
         const pulse = this.reducedMotion ? 0 : Math.sin(performance.now() / 2600) * 0.12;
-        const glowScale = view.mesh.scale.x * (7 + pulse);
+        const glowScale = view.mesh.scale.x * (view.id === "sun" ? 7 + pulse : 2);
         view.glow.scale.set(glowScale, glowScale, 1);
       }
     }

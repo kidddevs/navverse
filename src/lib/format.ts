@@ -21,7 +21,9 @@ export function formatLightTime(meters: number): string {
   if (minutes < 60) return `${minutes.toFixed(1)} min`;
   const hours = minutes / 60;
   if (hours < 48) return `${hours.toFixed(1)} h`;
-  return `${(hours / 24).toFixed(1)} days`;
+  const days = hours / 24;
+  if (days < 730) return `${days.toFixed(1)} days`;
+  return `${(days / 365.25).toLocaleString("en-US", { maximumFractionDigits: 0 })} years`;
 }
 
 export function formatAngularDiameter(radians: number): string {

@@ -83,8 +83,15 @@ export function InfoPanel({ bodyId, tick, onSelect, onClose }: InfoPanelProps) {
         ))}
       </ul>
       <p className="info-source">
-        {body.moonOrbit ? "Orbit shown approximately · " : ""}
-        Positions: NASA/JPL Horizons (ICRF)
+        {body.kind === "moon"
+          ? "Orbit: JPL SSD mean elements"
+          : body.kind === "comet"
+            ? "Orbit: JPL SBDB elements"
+            : body.kind === "galaxy" || body.kind === "blackhole" || body.kind === "nebula" || body.kind === "cluster"
+              ? "Position: catalog coordinates (approx.)"
+              : body.starPosition
+                ? "Position: HYG catalog (ICRS)"
+                : "Positions: NASA/JPL Horizons (ICRF)"}
       </p>
     </section>
   );
