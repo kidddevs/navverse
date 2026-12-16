@@ -180,7 +180,7 @@ export default function App() {
       <div className="hud">
         <header className="hud-top">
           <div className="brand">
-            <span className="brand-mark">NAVVERSE</span>
+            <h1 className="brand-mark">NAVVERSE</h1>
             <span className="brand-sub">Solar System · Phase 0</span>
           </div>
           <div className="hud-actions">

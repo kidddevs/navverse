@@ -16,6 +16,7 @@ import neptuneRaw from "../../data/ephemeris/neptune.json";
 import plutoRaw from "../../data/ephemeris/pluto.json";
 import moonRaw from "../../data/ephemeris/moon.json";
 import { BODIES, BodyId } from "../../data/bodies";
+import { MoonElements } from "../../data/moons";
 import { DEG2RAD, normalizeRadians } from "../math/angles";
 import { Vec3d } from "../math/vec3d";
 import { J2000_JD } from "../time/julian";
@@ -91,6 +92,49 @@ function cometPositionMeters(id: BodyId, jdTdb: number): Vec3d {
   return eclipticToEquatorial(new Vec3d(x * AU_M, y * AU_M, z * AU_M));
 }
 
+/**
+ * Position of a moon relative to its parent, from JPL mean elements.
+ *
+ * Elements are referred to the moon's reference plane (Laplace, equatorial or
+ * ecliptic). That plane's pole is given in ICRF and the node is measured from
+ * the node of the reference plane on the ICRF equator, so the frame is
+ * reconstructed as X = ascending node, Z = pole, Y = Z x X.
+ */
+function moonElementsOffset(el: MoonElements, jdTdb: number): Vec3d {
+  const meanMotion = (2 * Math.PI) / el.periodDays;
+  const meanAnomaly = normalizeRadians(el.meanAnomalyDeg * DEG2RAD + meanMotion * (jdTdb - el.epochJd));
+  const e = el.e;
+  let eccentricAnomaly = meanAnomaly;
+  for (let iteration = 0; iteration < 10; iteration++) {
+    const delta =
+      (eccentricAnomaly - e * Math.sin(eccentricAnomaly) - meanAnomaly) /
+      (1 - e * Math.cos(eccentricAnomaly));
+    eccentricAnomaly -= delta;
+    if (Math.abs(delta) < 1e-12) break;
+  }
+  const xOrbital = el.aKm * (Math.cos(eccentricAnomaly) - e);
+  const yOrbital = el.aKm * Math.sqrt(1 - e * e) * Math.sin(eccentricAnomaly);
+
+  const w = el.periDeg * DEG2RAD;
+  const i = el.iDeg * DEG2RAD;
+  const node = el.nodeDeg * DEG2RAD;
+  const cosW = Math.cos(w), sinW = Math.sin(w);
+  const cosI = Math.cos(i), sinI = Math.sin(i);
+  const cosN = Math.cos(node), sinN = Math.sin(node);
+  const xInclined = xOrbital * cosW - yOrbital * sinW;
+  const yRotated = xOrbital * sinW + yOrbital * cosW;
+  const yInclined = yRotated * cosI;
+  const zPlane = yRotated * sinI;
+  const x = xInclined * cosN - yInclined * sinN;
+  const y = xInclined * sinN + yInclined * cosN;
+
+  const pole = raDecToUnit(el.poleRaDeg, el.poleDecDeg);
+  const ascendingNode = Math.atan2(pole.x, -pole.y);
+  const xAxis = new Vec3d(Math.cos(ascendingNode), Math.sin(ascendingNode), 0);
+  const yAxis = pole.cross(xAxis);
+  return xAxis.scale(x).add(yAxis.scale(y)).add(pole.scale(zPlane)).scale(1000);
+}
+
 /** Point on a moon's approximate circular orbit, in meters. */
 function keplerianMoonOffset(id: BodyId, jdTdb: number): Vec3d {
   const orbit = BODIES[id].moonOrbit;
@@ -116,6 +160,9 @@ export function bodyPositionMeters(id: BodyId, jdTdb: number): Vec3d {
     return raDecToUnit(raDeg, decDeg).scale(distancePc * PARSEC_M);
   }
   if (info.cometOrbit) return cometPositionMeters(id, jdTdb);
+  if (info.moonElements && info.parent) {
+    return bodyPositionMeters(info.parent, jdTdb).add(moonElementsOffset(info.moonElements, jdTdb));
+  }
   if (info.moonOrbit) {
     const parent = bodyPositionMeters(info.moonOrbit.parent, jdTdb);
     return parent.add(keplerianMoonOffset(id, jdTdb));

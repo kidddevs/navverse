@@ -404,7 +404,9 @@ export class NavverseScene {
       mesh.frustumCulled = false;
       this.scene.add(mesh);
 
-      const orbitRing = info.moonOrbit ? this.createMoonOrbit(info) : undefined;
+      // Rings only for the larger moons: 460 rings would be visual noise.
+      const wantsRing = info.moonOrbit !== undefined || (info.moonElements !== undefined && info.radiusKm >= 50);
+      const orbitRing = wantsRing ? this.createMoonOrbit(info) : undefined;
       const glow = id === "sun" ? this.createSunGlow() : undefined;
 
       const label = document.createElement("button");
@@ -533,13 +535,26 @@ export class NavverseScene {
   }
 
   private createMoonOrbit(info: BodyInfo): LineLoop {
-    const radiusUnits = (info.moonOrbit!.semiMajorAxisKm * 1000) / METERS_PER_UNIT;
+    const radiusKm = info.moonElements?.aKm ?? info.moonOrbit?.semiMajorAxisKm ?? 0;
+    const radiusUnits = (radiusKm * 1000) / METERS_PER_UNIT;
+    // Draw the ring in the moon's real reference plane when we have elements.
+    let xAxis = new Vec3d(1, 0, 0);
+    let yAxis = new Vec3d(0, 1, 0);
+    if (info.moonElements) {
+      const pole = raDecToUnit(info.moonElements.poleRaDeg, info.moonElements.poleDecDeg);
+      const ascendingNode = Math.atan2(pole.x, -pole.y);
+      xAxis = new Vec3d(Math.cos(ascendingNode), Math.sin(ascendingNode), 0);
+      yAxis = pole.cross(xAxis);
+    } else {
+      xAxis = eclipticToEquatorial(xAxis);
+      yAxis = eclipticToEquatorial(yAxis);
+    }
     const segments = 128;
     const points: number[] = [];
     for (let i = 0; i < segments; i++) {
       const angle = (i / segments) * Math.PI * 2;
-      const equatorial = eclipticToEquatorial(new Vec3d(Math.cos(angle) * radiusUnits, Math.sin(angle) * radiusUnits, 0));
-      points.push(equatorial.x, equatorial.y, equatorial.z);
+      const point = xAxis.scale(Math.cos(angle) * radiusUnits).add(yAxis.scale(Math.sin(angle) * radiusUnits));
+      points.push(point.x, point.y, point.z);
     }
     const geometry = new BufferGeometry();
     geometry.setAttribute("position", new Float32BufferAttribute(points, 3));
@@ -866,11 +881,16 @@ export class NavverseScene {
         view.orbitPath.visible = this.orbitsVisible;
       }
       if (!view.orbitRing) continue;
-      const parentId = BODIES[view.id].moonOrbit!.parent;
-      const parentMesh = this.views.get(parentId)?.mesh;
-      if (!parentMesh) continue;
+      const info = BODIES[view.id];
+      const parentId = info.parent ?? info.moonOrbit?.parent;
+      const parentMesh = parentId ? this.views.get(parentId)?.mesh : undefined;
+      if (!parentMesh) {
+        view.orbitRing.visible = false;
+        continue;
+      }
       view.orbitRing.position.copy(parentMesh.position);
-      const orbitRadiusUnits = (BODIES[view.id].moonOrbit!.semiMajorAxisKm * 1000) / METERS_PER_UNIT;
+      const orbitRadiusKm = info.moonElements?.aKm ?? info.moonOrbit?.semiMajorAxisKm ?? 0;
+      const orbitRadiusUnits = (orbitRadiusKm * 1000) / METERS_PER_UNIT;
       view.orbitRing.visible = this.orbitsVisible && parentMesh.position.length() < orbitRadiusUnits * 120;
     }
     if (this.sunLight) {
@@ -945,11 +965,18 @@ export class NavverseScene {
   private isLabelVisible(id: BodyId): boolean {
     const info = BODIES[id];
     if (info.kind !== "moon") return true;
+    // 460 moons exist; only label the substantial ones, and only when near
+    // their parent. Everything else stays browsable in the panel.
+    if (info.radiusKm < 50) return false;
     const parentId = info.parent ?? info.moonOrbit?.parent;
     if (!parentId) return true;
     const parent = this.worldPositions.get(parentId);
     if (!parent) return false;
-    const orbitRadiusM = info.moonOrbit ? info.moonOrbit.semiMajorAxisKm * 1000 : 3.844e8;
+    const orbitRadiusM = info.moonElements
+      ? info.moonElements.aKm * 1000
+      : info.moonOrbit
+        ? info.moonOrbit.semiMajorAxisKm * 1000
+        : 3.844e8;
     return this.eye.distanceTo(parent) < orbitRadiusM * 40;
   }
 

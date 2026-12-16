@@ -9,7 +9,9 @@
  * - Names, figures and facts are curated from NASA/JPL fact sheets and IAU data.
  */
 
-export type BodyId =
+import { MOONS, MoonElements, MoonId } from "./moons";
+
+type PrimaryId =
   | "sun"
   | "mercury"
   | "venus"
@@ -53,6 +55,8 @@ export type BodyId =
   | "procyon"
   | "epsilonEridani"
   | "cygni61A";
+
+export type BodyId = PrimaryId | MoonId;
 
 export type BodyKind = "star" | "planet" | "dwarf" | "moon" | "comet";
 
@@ -108,6 +112,8 @@ export interface BodyInfo {
    * heliocentric: the Sun sits at the origin.
    */
   starPosition?: { raDeg: number; decDeg: number; distancePc: number };
+  /** Real mean orbital elements for a planetary moon (JPL SSD). */
+  moonElements?: MoonElements;
   cometOrbit?: CometOrbit;
   stats: BodyStat[];
   facts: string[];
@@ -115,7 +121,7 @@ export interface BodyInfo {
 
 const stat = (label: string, value: string): BodyStat => ({ label, value });
 
-export const BODIES: Record<BodyId, BodyInfo> = {
+const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
   sun: {
     id: "sun",
     name: "Sun",
@@ -1064,6 +1070,54 @@ export const BODIES: Record<BodyId, BodyInfo> = {
   },
 };
 
+const PARENT_NAMES: Record<string, string> = {
+  earth: "Earth",
+  mars: "Mars",
+  jupiter: "Jupiter",
+  saturn: "Saturn",
+  uranus: "Uranus",
+  neptune: "Neptune",
+  pluto: "Pluto",
+};
+
+// Generated moons are merged in: hand-written entries keep their curated
+// content but gain the sourced orbital elements.
+const REGISTRY: Record<string, BodyInfo> = { ...HAND_WRITTEN };
+for (const moon of MOONS) {
+  const parentName = PARENT_NAMES[moon.parent] ?? moon.parent;
+  const existing = REGISTRY[moon.id];
+  if (existing) {
+    existing.moonElements = moon.elements;
+    continue;
+  }
+  const siblings = MOONS.filter((candidate) => candidate.parent === moon.parent).length;
+  REGISTRY[moon.id] = {
+    id: moon.id,
+    name: moon.name,
+    kind: "moon",
+    tagline: `A named moon of ${parentName}`,
+    radiusKm: moon.radiusKm ?? 1,
+    color: "#9aa4b5",
+    parent: moon.parent as BodyId,
+    moonElements: moon.elements,
+    stats: [
+      stat("Semi-major axis", `${Math.round(moon.elements.aKm).toLocaleString("en-US")} km`),
+      stat("Orbit", `${moon.elements.periodDays.toFixed(3)} days`),
+      stat("Eccentricity", moon.elements.e.toFixed(3)),
+      stat("Inclination", `${moon.elements.iDeg.toFixed(1)}°`),
+      stat("Radius", moon.radiusKm === null ? "Not measured" : `${moon.radiusKm.toLocaleString("en-US")} km`),
+      stat("Parent", parentName),
+    ],
+    facts: [
+      `One of ${siblings} named moons of ${parentName}.`,
+      "Orbit computed from JPL mean elements.",
+      ...(moon.radiusKm === null ? ["Its size has not been measured, so it is drawn as a small marker."] : []),
+    ],
+  };
+}
+
+export const BODIES = REGISTRY as Record<BodyId, BodyInfo>;
+
 export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
   { label: "Star", ids: ["sun"] },
   {
@@ -1071,16 +1125,6 @@ export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
     ids: ["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune"],
   },
   { label: "Dwarf planet", ids: ["pluto"] },
-  {
-    label: "Major moons",
-    ids: [
-      "moon", "phobos", "deimos",
-      "io", "europa", "ganymede", "callisto",
-      "mimas", "enceladus", "tethys", "dione", "rhea", "titan", "iapetus",
-      "miranda", "ariel", "umbriel", "titania", "oberon",
-      "triton", "charon",
-    ],
-  },
   { label: "Comets", ids: ["halley", "encke"] },
   {
     label: "Nearest stars",
@@ -1089,6 +1133,10 @@ export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
       "lalande21185", "sirius", "procyon", "epsilonEridani", "cygni61A",
     ],
   },
+  ...Object.entries(PARENT_NAMES).map(([parent, name]) => ({
+    label: `Moons of ${name}`,
+    ids: MOONS.filter((moon) => moon.parent === parent).map((moon) => moon.id as BodyId),
+  })),
 ];
 
 export const KIND_LABELS: Record<BodyKind, string> = {

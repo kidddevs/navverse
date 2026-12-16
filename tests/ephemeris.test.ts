@@ -150,10 +150,31 @@ describe("solar system positions", () => {
     expect(drift).toBeLessThan(1e-6);
   });
 
+  it("merges JPL elements into curated moon entries without losing content", () => {
+    const io = BODIES.io;
+    expect(io.moonElements).toBeDefined();
+    expect(io.moonElements!.aKm).toBeGreaterThan(420_000);
+    expect(io.moonElements!.aKm).toBeLessThan(423_000);
+    expect(io.tagline.toLowerCase()).toContain("volcanic");
+    expect(io.facts.length).toBeGreaterThan(2);
+    expect(BODIES.moon.moonElements).toBeDefined();
+  });
+
   it("keeps moons bound to their parents", () => {
     for (const group of BODY_GROUPS) {
       for (const id of group.ids) {
         const info = BODIES[id];
+        if (info.moonElements && info.parent) {
+          // Real JPL elements: the moon must sit between periapsis and apoapsis.
+          const parentPos = bodyPositionMeters(info.parent, SAMPLE_JD);
+          const moonPos = bodyPositionMeters(id, SAMPLE_JD);
+          const a = info.moonElements.aKm * 1000;
+          const e = info.moonElements.e;
+          const d = moonPos.distanceTo(parentPos);
+          expect(d, id).toBeGreaterThan(a * (1 - e) - 2000e3);
+          expect(d, id).toBeLessThan(a * (1 + e) + 2000e3);
+          continue;
+        }
         if (!info.moonOrbit) continue;
         const parent = bodyPositionMeters(info.moonOrbit.parent, SAMPLE_JD);
         const moon = bodyPositionMeters(id, SAMPLE_JD);
