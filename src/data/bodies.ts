@@ -72,7 +72,11 @@ type PrimaryId =
   | "ngc147"
   | "ngc185"
   | "ic10"
-  | "ic1613";
+  | "ic1613"
+  | "m49"
+  | "m60"
+  | "m84"
+  | "m86";
 
 export type BodyId = PrimaryId | MoonId | NamedStarId;
 
@@ -1455,6 +1459,91 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
       "Its Cepheid variables helped calibrate the extragalactic distance scale.",
     ],
   },
+  // Virgo Cluster core, positions from OpenNGC (NGC 4472, 4649, 4374, 4406).
+  m49: {
+    id: "m49",
+    name: "M49",
+    kind: "galaxy",
+    tagline: "The brightest galaxy in the Virgo Cluster",
+    radiusKm: 4.73e17,
+    color: "#e2ddc9",
+    starPosition: { raDeg: 187.4448, decDeg: 8.0005, distancePc: 16_500_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "~54 Mly (Virgo)"),
+      stat("Type", "Supergiant elliptical (NGC 4472)"),
+      stat("Diameter", "~160,000 ly"),
+      stat("Constellation", "Virgo"),
+      stat("Discovered", "Messier, 1771"),
+    ],
+    facts: [
+      "It is the brightest member of the Virgo Cluster in optical light.",
+      "It is dominated by old stars and rich globular clusters, with little cold gas.",
+    ],
+  },
+  m60: {
+    id: "m60",
+    name: "M60",
+    kind: "galaxy",
+    tagline: "A giant elliptical with a heavyweight black hole",
+    radiusKm: 3.79e17,
+    color: "#e6e0cc",
+    starPosition: { raDeg: 190.9166, decDeg: 11.5527, distancePc: 16_500_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "~54 Mly (Virgo)"),
+      stat("Type", "Giant elliptical (NGC 4649)"),
+      stat("Diameter", "~120,000 ly"),
+      stat("Constellation", "Virgo"),
+      stat("Black hole", "~4.5 billion Suns"),
+    ],
+    facts: [
+      "It hosts one of the most massive black holes measured in a nearby galaxy.",
+      "It is visually paired with the spiral NGC 4647, though they are far apart in space.",
+    ],
+  },
+  m84: {
+    id: "m84",
+    name: "M84",
+    kind: "galaxy",
+    tagline: "A quiet giant in Markarian's Chain",
+    radiusKm: 2.37e17,
+    color: "#e4dccb",
+    starPosition: { raDeg: 186.2656, decDeg: 12.887, distancePc: 16_500_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "~54 Mly (Virgo)"),
+      stat("Type", "Lenticular/elliptical (NGC 4374)"),
+      stat("Diameter", "~50,000 ly"),
+      stat("Constellation", "Virgo"),
+      stat("Group", "Markarian's Chain"),
+    ],
+    facts: [
+      "It sits in Markarian's Chain, the striking arc of galaxies across Virgo.",
+      "Its nucleus is a strong radio source powered by a central black hole.",
+    ],
+  },
+  m86: {
+    id: "m86",
+    name: "M86",
+    kind: "galaxy",
+    tagline: "The galaxy plowing through the cluster",
+    radiusKm: 4.73e17,
+    color: "#e6dfcd",
+    starPosition: { raDeg: 186.5489, decDeg: 12.9462, distancePc: 16_500_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "~54 Mly (Virgo)"),
+      stat("Type", "Elliptical (NGC 4406)"),
+      stat("Diameter", "~150,000 ly"),
+      stat("Constellation", "Virgo"),
+      stat("Motion", "Blueshifted"),
+    ],
+    facts: [
+      "It is falling toward the cluster center, moving toward the Milky Way relative to the cluster.",
+      "X-ray observations show a long tail of gas stripped from it by the intracluster medium.",
+    ],
+  },
 };
 
 const PARENT_NAMES: Record<string, string> = {
@@ -1559,7 +1648,7 @@ export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
     label: "Deep sky",
     ids: [
       "milkyWay", "pleiades", "orionNebula", "crabNebula", "lmc", "smc",
-      "sagittariusA", "andromeda", "m32", "m110", "triangulum", "ngc6822", "ngc147", "ngc185", "ic10", "ic1613", "m87",
+      "sagittariusA", "andromeda", "m32", "m110", "triangulum", "ngc6822", "ngc147", "ngc185", "ic10", "ic1613", "m49", "m60", "m84", "m86", "m87",
     ],
   },
   ...Object.entries(PARENT_NAMES).map(([parent, name]) => ({

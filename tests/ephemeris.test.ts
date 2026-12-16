@@ -184,8 +184,10 @@ describe("solar system positions", () => {
     expect(lightYears("sagittariusA") / 1000).toBeLessThan(27);
     expect(lightYears("andromeda") / 1e6).toBeGreaterThan(2.4);
     expect(lightYears("andromeda") / 1e6).toBeLessThan(2.7);
-    expect(lightYears("m87") / 1e6).toBeGreaterThan(50);
-    expect(lightYears("m87") / 1e6).toBeLessThan(57);
+    for (const virgo of ["m49", "m60", "m84", "m86", "m87"] as BodyId[]) {
+      expect(lightYears(virgo) / 1e6, virgo).toBeGreaterThan(50);
+      expect(lightYears(virgo) / 1e6, virgo).toBeLessThan(57);
+    }
     expect(lightYears("milkyWay") / 1000).toBeGreaterThan(25);
     expect(lightYears("milkyWay") / 1000).toBeLessThan(27);
     for (const galaxy of ["triangulum", "m32", "m110", "ngc6822", "ngc147", "ngc185", "ic10", "ic1613"] as BodyId[]) {
