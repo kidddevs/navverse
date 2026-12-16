@@ -21,6 +21,7 @@ import { DEG2RAD, normalizeRadians } from "../math/angles";
 import { Vec3d } from "../math/vec3d";
 import { J2000_JD } from "../time/julian";
 import { eclipticToEquatorial, raDecToUnit } from "../frames/equatorial";
+import { applyProperMotion, starMotionVector } from "../frames/properMotion";
 import { EphemerisTable } from "./table";
 
 const HELIOCENTRIC: Partial<Record<BodyId, EphemerisTable>> = {
@@ -156,8 +157,17 @@ export function bodyPositionMeters(id: BodyId, jdTdb: number): Vec3d {
   if (heliocentric) return heliocentric.positionMeters(jdTdb);
   const info = BODIES[id];
   if (info.starPosition) {
-    const { raDeg, decDeg, distancePc } = info.starPosition;
-    return raDecToUnit(raDeg, decDeg).scale(distancePc * PARSEC_M);
+    const { raDeg, decDeg, distancePc, pmRaMasYr, pmDecMasYr } = info.starPosition;
+    let direction = raDecToUnit(raDeg, decDeg);
+    if (pmRaMasYr || pmDecMasYr) {
+      const years = (jdTdb - J2000_JD) / 365.25;
+      direction = applyProperMotion(
+        direction,
+        starMotionVector(raDeg, decDeg, pmRaMasYr ?? 0, pmDecMasYr ?? 0),
+        years,
+      );
+    }
+    return direction.scale(distancePc * PARSEC_M);
   }
   if (info.cometOrbit) return cometPositionMeters(id, jdTdb);
   if (info.moonElements && info.parent) {

@@ -11,6 +11,7 @@ import { EphemerisTable } from "../src/engine/ephemeris/table";
 import { Vec3d } from "../src/engine/math/vec3d";
 import { J2000_JD, jdUtcToTt } from "../src/engine/time/julian";
 import earthRaw from "../src/data/ephemeris/earth.json";
+import { NAMED_STARS } from "../src/data/namedStars";
 
 const AU_M = 149_597_870_700;
 const SAMPLE_JD = jdUtcToTt(J2000_JD + 9500); // ~2026
@@ -158,6 +159,20 @@ describe("solar system positions", () => {
     expect(io.tagline.toLowerCase()).toContain("volcanic");
     expect(io.facts.length).toBeGreaterThan(2);
     expect(BODIES.moon.moonElements).toBeDefined();
+  });
+
+  it("registers named HYG stars with real proper motion", () => {
+    expect(NAMED_STARS.length).toBeGreaterThan(400);
+    expect(Object.values(BODIES).filter((body) => body.name === "Sirius").length).toBe(1);
+    const fast = NAMED_STARS.filter((star) => Math.hypot(star.pmRaMasYr, star.pmDecMasYr) > 1000);
+    expect(fast.length).toBeGreaterThan(5);
+    const star = fast[0];
+    const before = bodyPositionMeters(star.id, SAMPLE_JD).normalize();
+    const after = bodyPositionMeters(star.id, SAMPLE_JD + 50 * 365.25).normalize();
+    const angle = Math.acos(Math.min(1, before.dot(after)));
+    const expected = Math.hypot(star.pmRaMasYr, star.pmDecMasYr) * 50 * 4.84813681109536e-9;
+    expect(angle).toBeGreaterThan(expected * 0.9);
+    expect(angle).toBeLessThan(expected * 1.1);
   });
 
   it("places deep-sky targets at catalog distances", () => {

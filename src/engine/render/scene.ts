@@ -990,6 +990,9 @@ export class NavverseScene {
 
   private isLabelVisible(id: BodyId): boolean {
     const info = BODIES[id];
+    // Hundreds of named stars exist; only label them once the view is
+    // interstellar, otherwise the solar-system view would be buried.
+    if (info.kind === "star" && id !== "sun" && this.eye.length() < 0.1 * 9.4607304725808e15) return false;
     if (info.kind !== "moon") return true;
     // 460 moons exist; only label the substantial ones, and only when near
     // their parent. Everything else stays browsable in the panel.

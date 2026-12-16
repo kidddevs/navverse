@@ -10,6 +10,7 @@
  */
 
 import { MOONS, MoonElements, MoonId } from "./moons";
+import { NAMED_STARS, NamedStarId } from "./namedStars";
 
 type PrimaryId =
   | "sun"
@@ -64,7 +65,7 @@ type PrimaryId =
   | "orionNebula"
   | "crabNebula";
 
-export type BodyId = PrimaryId | MoonId;
+export type BodyId = PrimaryId | MoonId | NamedStarId;
 
 export type BodyKind = "star" | "planet" | "dwarf" | "moon" | "comet" | "galaxy" | "blackhole" | "nebula" | "cluster";
 
@@ -119,7 +120,13 @@ export interface BodyInfo {
    * Fixed ICRS position for interstellar targets (HYG catalog). Positions are
    * heliocentric: the Sun sits at the origin.
    */
-  starPosition?: { raDeg: number; decDeg: number; distancePc: number };
+  starPosition?: {
+    raDeg: number;
+    decDeg: number;
+    distancePc: number;
+    pmRaMasYr?: number;
+    pmDecMasYr?: number;
+  };
   /** Real mean orbital elements for a planetary moon (JPL SSD). */
   moonElements?: MoonElements;
   cometOrbit?: CometOrbit;
@@ -1290,6 +1297,40 @@ for (const moon of MOONS) {
   };
 }
 
+// Every named HYG star is navigable, with its catalog distance and proper
+// motion applied over simulated time.
+for (const star of NAMED_STARS) {
+  if (REGISTRY[star.id]) continue;
+  REGISTRY[star.id] = {
+    id: star.id,
+    name: star.name,
+    kind: "star",
+    tagline: "A named star in the solar neighborhood",
+    radiusKm: 695_700,
+    color: "#dfe8ff",
+    starPosition: {
+      raDeg: star.raDeg,
+      decDeg: star.decDeg,
+      distancePc: star.distancePc,
+      pmRaMasYr: star.pmRaMasYr,
+      pmDecMasYr: star.pmDecMasYr,
+    },
+    stats: [
+      stat("Distance", `${(star.distancePc * 3.26156).toFixed(2)} ly`),
+      stat("Spectral type", star.spect || "Unknown"),
+      stat("Apparent mag", star.mag.toFixed(2)),
+      stat("B-V", star.ci.toFixed(2)),
+      stat("Luminosity", `${star.lum.toExponential(2)} L☉`),
+      stat("Constellation", star.con || "Unknown"),
+    ],
+    facts: [
+      `It shines at magnitude ${star.mag.toFixed(2)}${star.con ? ` in ${star.con}` : ""}.`,
+      "Its position and proper motion come from the HYG catalog, so it drifts across the sky as simulated time advances.",
+      "Its radius is not modeled here; it is drawn at solar scale.",
+    ],
+  };
+}
+
 export const BODIES = REGISTRY as Record<BodyId, BodyInfo>;
 
 export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
@@ -1307,6 +1348,7 @@ export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
       "lalande21185", "sirius", "procyon", "epsilonEridani", "cygni61A",
     ],
   },
+  { label: "Named stars", ids: NAMED_STARS.map((star) => star.id as BodyId) },
   {
     label: "Deep sky",
     ids: ["pleiades", "orionNebula", "crabNebula", "lmc", "smc", "sagittariusA", "andromeda", "m87"],
