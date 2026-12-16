@@ -4,6 +4,8 @@ import {
   AmbientLight,
   BufferGeometry,
   CanvasTexture,
+  Color,
+  ConeGeometry,
   DoubleSide,
   Float32BufferAttribute,
   LineBasicMaterial,
@@ -14,6 +16,7 @@ import {
   MeshStandardMaterial,
   PerspectiveCamera,
   PointLight,
+  Quaternion,
   RingGeometry,
   Scene,
   ShaderMaterial,
@@ -25,6 +28,7 @@ import {
   WebGLRenderer,
 } from "three";
 
+import earthCloudsUrl from "../../assets/textures/earth_clouds.png";
 import earthTextureUrl from "../../assets/textures/earth_day.jpg";
 import moonTextureUrl from "../../assets/textures/moon.jpg";
 import { BODIES, BodyId, BodyInfo } from "../../data/bodies";
@@ -33,12 +37,12 @@ import {
   EPHEMERIS_START_JD,
   bodyPositionMeters,
 } from "../ephemeris/solarSystem";
-import { eclipticToEquatorial, greenwichMeanSiderealTimeDeg } from "../frames/equatorial";
-import { DEG2RAD, clamp } from "../math/angles";
+import { eclipticToEquatorial, greenwichMeanSiderealTimeDeg, raDecToUnit } from "../frames/equatorial";
+import { DEG2RAD, angularDiameter, clamp } from "../math/angles";
 import { Vec3d } from "../math/vec3d";
 import { jdNow, jdUtcToTt } from "../time/julian";
 import { createBodyGeometry } from "./bodyGeometry";
-import { createStarLayer } from "./starLayer";
+import { createStarLayer, StarLayer } from "./starLayer";
 
 /**
  * One scene unit = 1,000 km. The camera always sits at the render-space
@@ -62,6 +66,10 @@ export interface TickInfo {
   distanceM: number;
   /** Distance from the focused body to the Sun, meters. */
   distanceSunM: number;
+  /** Distance from the focused body to Earth, meters (null for Earth itself). */
+  distanceEarthM: number | null;
+  /** Apparent angular diameter of the focused body from the camera, radians. */
+  angularDiameterRad: number;
   fps: number;
 }
 
@@ -77,6 +85,11 @@ interface BodyView {
   label: HTMLButtonElement;
   orbitRing?: LineLoop;
   glow?: Sprite;
+  atmosphere?: ShaderMaterial;
+  clouds?: Mesh;
+  coma?: Sprite;
+  ionTail?: Mesh;
+  dustTail?: Mesh;
 }
 
 interface Tween {
@@ -100,6 +113,9 @@ export class NavverseScene {
   private readonly resizeObserver: ResizeObserver;
   private readonly unitGeometry: BufferGeometry;
   private readonly isCoarsePointer: boolean;
+  private readonly reducedMotion: boolean;
+  private readonly tweenMs: number;
+  private readonly starLayer: StarLayer;
 
   private jd = 0;
   private playing = true;
@@ -129,6 +145,8 @@ export class NavverseScene {
     this.container = container;
     this.callbacks = callbacks;
     this.isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.tweenMs = this.reducedMotion ? 1 : TWEEN_MS;
     this.jd = clamp(jdNow(), EPHEMERIS_START_JD + 2, EPHEMERIS_END_JD - 2);
 
     this.renderer = new WebGLRenderer({
@@ -149,10 +167,11 @@ export class NavverseScene {
     this.sunLight = new PointLight(0xfff2d8, 2.4, 0, 0);
     this.scene.add(this.sunLight);
 
-    const starLayer = createStarLayer(this.renderer.getPixelRatio());
-    const qualityStars = this.isCoarsePointer ? Math.floor(starLayer.maxCount * 0.6) : starLayer.maxCount;
-    starLayer.points.geometry.setDrawRange(0, qualityStars);
-    this.scene.add(starLayer.points);
+    this.starLayer = createStarLayer(this.renderer.getPixelRatio());
+    const qualityStars = this.isCoarsePointer ? Math.floor(this.starLayer.maxCount * 0.6) : this.starLayer.maxCount;
+    this.starLayer.points.geometry.setDrawRange(0, qualityStars);
+    this.starLayer.setTwinkle(this.reducedMotion ? 0 : 1);
+    this.scene.add(this.starLayer.points);
 
     this.labelContainer = document.createElement("div");
     this.labelContainer.className = "navverse-labels";
@@ -187,6 +206,11 @@ export class NavverseScene {
 
   setScaleMode(mode: ScaleMode): void {
     this.scaleMode = mode;
+  }
+
+  /** Zoom by a multiplicative factor (keyboard shortcuts, HUD buttons). */
+  zoomBy(factor: number): void {
+    this.setDistance(this.distanceM * factor);
   }
 
   /** Smoothly flies to a body, keeping the current viewing direction. */
@@ -225,6 +249,10 @@ export class NavverseScene {
       (view.orbitRing?.material as Material | undefined)?.dispose();
       view.glow?.material.map?.dispose();
       view.glow?.material.dispose();
+      view.coma?.material.map?.dispose();
+      view.coma?.material.dispose();
+      const clouds = view.mesh.userData.clouds as Mesh | undefined;
+      (clouds?.material as MeshStandardMaterial | undefined)?.alphaMap?.dispose();
       view.label.remove();
     }
     this.unitGeometry.dispose();
@@ -263,10 +291,16 @@ export class NavverseScene {
       label.addEventListener("click", () => this.focusBody(id));
       this.labelContainer.appendChild(label);
 
-      this.views.set(id, { id, mesh, label, orbitRing, glow });
+      const view: BodyView = { id, mesh, label, orbitRing, glow };
+      this.views.set(id, view);
 
       if (id === "saturn" || id === "uranus") this.addPlanetRing(mesh, id);
       if (info.texture) this.loadTexture(mesh, info);
+      if (id === "earth") {
+        this.addClouds(mesh);
+        this.addAtmosphere(mesh, view);
+      }
+      if (info.kind === "comet") this.addCometVisuals(view);
     }
   }
 
@@ -332,26 +366,38 @@ export class NavverseScene {
       depthWrite: false,
     });
     const ring = new Mesh(geometry, material);
-    // Visual approximation: rings lie near the planet's equatorial plane.
-    ring.rotation.x = (id === "saturn" ? 26.7 : 97.8) * DEG2RAD;
+    const info = BODIES[id];
+    if (info.poleRaDeg !== undefined && info.poleDecDeg !== undefined) {
+      const pole = raDecToUnit(info.poleRaDeg, info.poleDecDeg);
+      ring.quaternion.setFromUnitVectors(
+        new Vector3(0, 0, 1),
+        new Vector3(pole.x, pole.y, pole.z).normalize(),
+      );
+    }
     parent.add(ring);
   }
 
   private createSunGlow(): Sprite {
+    return this.createGlowSprite([
+      [0, "rgba(255,240,200,1)"],
+      [0.22, "rgba(255,220,150,0.55)"],
+      [0.55, "rgba(255,180,90,0.12)"],
+      [1, "rgba(255,160,60,0)"],
+    ]);
+  }
+
+  private createGlowSprite(stops: [number, string][]): Sprite {
+    const size = 256;
     const canvas = document.createElement("canvas");
-    canvas.width = 256;
-    canvas.height = 256;
+    canvas.width = size;
+    canvas.height = size;
     const ctx = canvas.getContext("2d")!;
-    const gradient = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-    gradient.addColorStop(0, "rgba(255,240,200,1)");
-    gradient.addColorStop(0.22, "rgba(255,220,150,0.55)");
-    gradient.addColorStop(0.55, "rgba(255,180,90,0.12)");
-    gradient.addColorStop(1, "rgba(255,160,60,0)");
+    const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    for (const [offset, color] of stops) gradient.addColorStop(offset, color);
     ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, 256, 256);
-    const texture = new CanvasTexture(canvas);
+    ctx.fillRect(0, 0, size, size);
     const material = new SpriteMaterial({
-      map: texture,
+      map: new CanvasTexture(canvas),
       blending: AdditiveBlending,
       depthWrite: false,
       transparent: true,
@@ -359,6 +405,111 @@ export class NavverseScene {
     const sprite = new Sprite(material);
     this.scene.add(sprite);
     return sprite;
+  }
+
+  /** Lit cloud shell; the grayscale texture is used as alpha, so clouds are dark at night. */
+  private addClouds(earthMesh: Mesh): void {
+    const material = new MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 1,
+      metalness: 0,
+      transparent: true,
+      opacity: 0.85,
+      depthWrite: false,
+    });
+    new TextureLoader().load(earthCloudsUrl, (texture) => {
+      material.alphaMap = texture;
+      material.needsUpdate = true;
+    });
+    const clouds = new Mesh(createBodyGeometry(1.006, 64, 32), material);
+    earthMesh.add(clouds);
+    earthMesh.userData.clouds = clouds;
+  }
+
+  /** Rayleigh-ish limb glow that follows the Sun and respects day/night. */
+  private addAtmosphere(earthMesh: Mesh, view: BodyView): void {
+    const material = new ShaderMaterial({
+      uniforms: {
+        uSunDirection: { value: new Vector3(1, 0, 0) },
+      },
+      vertexShader: `
+        varying vec3 vWorldNormal;
+        varying vec3 vWorldPosition;
+        void main() {
+          vWorldNormal = normalize(mat3(modelMatrix) * normal);
+          vec4 world = modelMatrix * vec4(position, 1.0);
+          vWorldPosition = world.xyz;
+          gl_Position = projectionMatrix * viewMatrix * world;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uSunDirection;
+        varying vec3 vWorldNormal;
+        varying vec3 vWorldPosition;
+        void main() {
+          vec3 viewDir = normalize(-vWorldPosition);
+          float rim = pow(1.0 - max(dot(vWorldNormal, viewDir), 0.0), 2.5);
+          float day = smoothstep(-0.25, 0.6, dot(vWorldNormal, uSunDirection));
+          float glow = rim * (0.16 + 0.84 * day);
+          vec3 color = mix(vec3(0.10, 0.28, 0.90), vec3(0.45, 0.72, 1.0), rim);
+          gl_FragColor = vec4(color, glow * 0.85);
+        }
+      `,
+      transparent: true,
+      blending: AdditiveBlending,
+      depthWrite: false,
+    });
+    const atmosphere = new Mesh(createBodyGeometry(1.03, 64, 32), material);
+    earthMesh.add(atmosphere);
+    view.atmosphere = material;
+  }
+
+  private addCometVisuals(view: BodyView): void {
+    view.coma = this.createGlowSprite([
+      [0, "rgba(225,242,255,0.95)"],
+      [0.3, "rgba(160,210,255,0.45)"],
+      [0.65, "rgba(110,170,255,0.1)"],
+      [1, "rgba(90,150,255,0)"],
+    ]);
+    view.ionTail = this.createTail(new Color(0x8fc4ff));
+    view.dustTail = this.createTail(new Color(0xffd7a8));
+  }
+
+  /** Open cone with its tip at the origin, extending along -Y, fading outward. */
+  private createTail(color: Color): Mesh {
+    const geometry = new ConeGeometry(1, 1, 24, 1, true);
+    geometry.translate(0, -0.5, 0);
+    const material = new ShaderMaterial({
+      uniforms: {
+        uColor: { value: color },
+        uOpacity: { value: 0.4 },
+      },
+      vertexShader: `
+        varying float vAlong;
+        void main() {
+          vAlong = clamp(-position.y, 0.0, 1.0);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        uniform float uOpacity;
+        varying float vAlong;
+        void main() {
+          float a = (1.0 - vAlong) * (1.0 - vAlong) * uOpacity;
+          if (a < 0.004) discard;
+          gl_FragColor = vec4(uColor, a);
+        }
+      `,
+      transparent: true,
+      blending: AdditiveBlending,
+      depthWrite: false,
+      side: DoubleSide,
+    });
+    const mesh = new Mesh(geometry, material);
+    mesh.frustumCulled = false;
+    this.scene.add(mesh);
+    return mesh;
   }
 
   // -------------------------------------------------------------------- camera
@@ -375,6 +526,7 @@ export class NavverseScene {
   private defaultDistanceM(id: BodyId): number {
     const info = BODIES[id];
     const radiusM = info.radiusKm * 1000;
+    if (info.kind === "comet") return 0.04 * AU_M;
     const factor = info.kind === "star" ? 22 : info.kind === "moon" ? 9 : 6;
     return Math.max(radiusM * factor, this.minDistanceM(id));
   }
@@ -401,7 +553,7 @@ export class NavverseScene {
     const jdTdb = jdUtcToTt(this.jd);
     if (this.tween) {
       const tween = this.tween;
-      const raw = clamp((nowMs - tween.startedMs) / TWEEN_MS, 0, 1);
+      const raw = clamp((nowMs - tween.startedMs) / this.tweenMs, 0, 1);
       const eased = raw < 0.5 ? 4 * raw ** 3 : 1 - (-2 * raw + 2) ** 3 / 2;
       const distance = Math.exp(
         Math.log(tween.fromDistanceM) + (Math.log(tween.toDistanceM) - Math.log(tween.fromDistanceM)) * eased,
@@ -438,20 +590,63 @@ export class NavverseScene {
       const distanceUnits = Math.max(relative.length(), 1e-9);
       const radiusUnits = BODIES[view.id].radiusKm / KM_PER_UNIT;
       const factor =
-        this.scaleMode === "map"
+        this.scaleMode === "map" && BODIES[view.id].kind !== "comet"
           ? Math.max(1, (distanceUnits * MIN_ANGULAR_RADIUS_RAD) / radiusUnits)
           : 1;
       view.mesh.scale.setScalar(radiusUnits * factor);
 
       if (view.glow) {
         view.glow.position.copy(view.mesh.position);
-        const glowScale = view.mesh.scale.x * 7;
+        const pulse = this.reducedMotion ? 0 : Math.sin(performance.now() / 2600) * 0.12;
+        const glowScale = view.mesh.scale.x * (7 + pulse);
         view.glow.scale.set(glowScale, glowScale, 1);
       }
     }
 
     const earth = this.views.get("earth");
-    if (earth) earth.mesh.rotation.z = greenwichMeanSiderealTimeDeg(this.jd) * DEG2RAD;
+    if (earth) {
+      earth.mesh.rotation.z = greenwichMeanSiderealTimeDeg(this.jd) * DEG2RAD;
+      const clouds = earth.mesh.userData.clouds as Mesh | undefined;
+      // Continuous slow drift: no seam when the simulated day rolls over.
+      if (clouds) clouds.rotation.z = this.reducedMotion ? 0 : Math.sin(this.jd * 0.7) * 0.03;
+      if (earth.atmosphere) {
+        const sunRender = this.views.get("sun")?.mesh.position;
+        if (sunRender) {
+          const sunDir = new Vector3().subVectors(sunRender, earth.mesh.position).normalize();
+          earth.atmosphere.uniforms.uSunDirection.value.copy(sunDir);
+        }
+      }
+    }
+
+    for (const view of this.views.values()) {
+      if (BODIES[view.id].kind !== "comet" || !view.ionTail || !view.dustTail) continue;
+      const world = this.worldPositions.get(view.id);
+      if (!world) continue;
+      const au = world.length() / AU_M;
+      // Ices sublimate roughly as 1/r^2: tails bloom near perihelion, fade far out.
+      const activity = clamp((2.2 / Math.max(au, 0.2)) ** 2, 0, 1);
+      const antiSun = world.normalize();
+      const direction = new Vector3(antiSun.x, antiSun.y, antiSun.z);
+      const orientation = new Quaternion().setFromUnitVectors(new Vector3(0, -1, 0), direction);
+      const tailLengthUnits = (activity * 0.15 * AU_M) / METERS_PER_UNIT;
+      const placeTail = (tail: Mesh, widthRatio: number, lengthRatio: number, opacity: number) => {
+        tail.visible = activity > 0.02;
+        tail.position.copy(view.mesh.position);
+        tail.quaternion.copy(orientation);
+        tail.scale.set(tailLengthUnits * widthRatio, tailLengthUnits * lengthRatio, tailLengthUnits * widthRatio);
+        (tail.material as ShaderMaterial).uniforms.uOpacity.value = opacity * activity;
+      };
+      placeTail(view.ionTail, 0.05, 1.0, 0.5);
+      placeTail(view.dustTail, 0.16, 0.62, 0.35);
+      if (view.coma) {
+        const distanceUnits = view.mesh.position.length();
+        const comaScale = Math.max(distanceUnits * 0.0045, view.mesh.scale.x * 3) * (0.45 + 0.55 * activity);
+        view.coma.position.copy(view.mesh.position);
+        view.coma.scale.set(comaScale, comaScale, 1);
+        (view.coma.material as SpriteMaterial).opacity = 0.25 + 0.6 * activity;
+      }
+    }
+
     const moon = this.views.get("moon");
     const moonWorld = this.worldPositions.get("moon");
     const earthWorld = this.worldPositions.get("earth");
@@ -525,6 +720,7 @@ export class NavverseScene {
       );
     }
 
+    this.starLayer.setTime(nowMs / 1000);
     this.updateCamera(nowMs);
     this.updateBodies();
     this.updateLabels();
@@ -543,9 +739,14 @@ export class NavverseScene {
       this.lastTickEmitMs = nowMs;
       const target = this.tween?.target ?? this.focus;
       const targetPos = this.worldPositions.get(target) ?? this.focusPos;
+      const distanceM = this.eye.distanceTo(targetPos);
+      const earthPos = this.worldPositions.get("earth");
+      const radiusM = BODIES[target].radiusKm * 1000;
       this.callbacks.onTick({
-        distanceM: this.eye.distanceTo(targetPos),
+        distanceM,
         distanceSunM: targetPos.length(),
+        distanceEarthM: target === "earth" || !earthPos ? null : targetPos.distanceTo(earthPos),
+        angularDiameterRad: angularDiameter(radiusM, distanceM),
         fps: this.fps,
       });
     }

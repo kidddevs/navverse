@@ -52,6 +52,7 @@ export function TimeControls({
           className="play-button"
           onClick={onTogglePlay}
           aria-label={playing ? "Pause time" : "Play time"}
+          aria-pressed={playing}
         >
           {playing ? "❚❚" : "▶"}
         </button>
@@ -62,6 +63,7 @@ export function TimeControls({
               type="button"
               className={`chip${daysPerSecond === speed.daysPerSecond ? " is-active" : ""}`}
               onClick={() => onSpeed(speed.daysPerSecond)}
+              aria-pressed={daysPerSecond === speed.daysPerSecond}
             >
               {speed.label}
             </button>

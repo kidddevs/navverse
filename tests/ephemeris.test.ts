@@ -95,6 +95,43 @@ describe("solar system positions", () => {
     expect(mean("pluto")).toBeGreaterThan(mean("neptune"));
   });
 
+  it("keeps comets on physically plausible heliocentric orbits", () => {
+    const range = (id: BodyId) => {
+      let min = Infinity;
+      let max = 0;
+      for (let jd = EPHEMERIS_START_JD + 40; jd < EPHEMERIS_END_JD - 40; jd += 7) {
+        const au = distanceToSunMeters(id, jd) / AU_M;
+        min = Math.min(min, au);
+        max = Math.max(max, au);
+      }
+      return { min, max };
+    };
+    const encke = range("encke");
+    expect(encke.min).toBeGreaterThan(0.2);
+    expect(encke.min).toBeLessThan(0.6);
+    expect(encke.max).toBeGreaterThan(3.5);
+    expect(encke.max).toBeLessThan(4.6);
+    const halley = range("halley");
+    expect(halley.min).toBeGreaterThan(1);
+    expect(halley.max).toBeLessThan(40);
+  });
+
+  it("propagates comet orbits within their osculating element bounds", () => {
+    for (const id of ["encke", "halley"] as BodyId[]) {
+      const orbit = BODIES[id].cometOrbit!;
+      const perihelion = orbit.aAu * (1 - orbit.e);
+      const aphelion = orbit.aAu * (1 + orbit.e);
+      for (let jd = EPHEMERIS_START_JD + 30; jd < EPHEMERIS_END_JD - 30; jd += 137) {
+        const au = distanceToSunMeters(id, jd) / AU_M;
+        expect(au, id).toBeGreaterThan(perihelion - 1e-6);
+        expect(au, id).toBeLessThan(aphelion + 1e-6);
+      }
+      // At the tabulated perihelion time the solver must land on q exactly.
+      const atPerihelion = distanceToSunMeters(id, orbit.perihelionJd) / AU_M;
+      expect(Math.abs(atPerihelion - perihelion)).toBeLessThan(1e-6);
+    }
+  });
+
   it("keeps moons bound to their parents", () => {
     for (const group of BODY_GROUPS) {
       for (const id of group.ids) {

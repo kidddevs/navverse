@@ -1,6 +1,6 @@
 import { BODIES, BodyId, KIND_LABELS } from "../data/bodies";
 import type { TickInfo } from "../engine/render/scene";
-import { formatDistance, formatLightTime } from "../lib/format";
+import { formatAngularDiameter, formatDistance, formatLightTime } from "../lib/format";
 
 interface InfoPanelProps {
   bodyId: BodyId;
@@ -43,6 +43,12 @@ export function InfoPanel({ bodyId, tick, onSelect }: InfoPanelProps) {
             <dd>{bodyId === "sun" ? "0" : formatDistance(tick.distanceSunM)}</dd>
           </div>
         </dl>
+      ) : null}
+      {tick ? (
+        <p className="info-live-extra">
+          Apparent diameter {formatAngularDiameter(tick.angularDiameterRad)}
+          {tick.distanceEarthM !== null ? ` · ${formatDistance(tick.distanceEarthM)} from Earth` : ""}
+        </p>
       ) : null}
       <dl className="info-stats">
         {body.stats.map((item) => (

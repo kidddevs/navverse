@@ -12,6 +12,9 @@ import { raDecToUnit } from "../frames/equatorial";
  * The naked-eye sky as direction-only points, drawn first with depth testing
  * off: a true skybox that never parallaxes, because the camera stays at the
  * floating origin.
+ *
+ * Stars scintillate (twinkle) with a per-star phase and frequency. The
+ * amplitude is a uniform so it can be disabled for reduced-motion users.
  */
 
 /** Scene units are arbitrary at this radius: only the direction matters. */
@@ -52,6 +55,10 @@ function bvToRgb(bv: number): [number, number, number] {
 export interface StarLayer {
   points: Points;
   maxCount: number;
+  /** Advance the scintillation clock, in seconds. */
+  setTime(seconds: number): void;
+  /** 0 disables twinkle entirely (reduced motion), 1 is the designed amplitude. */
+  setTwinkle(amount: number): void;
 }
 
 export function createStarLayer(pixelRatio: number): StarLayer {
@@ -59,6 +66,7 @@ export function createStarLayer(pixelRatio: number): StarLayer {
   const positions = new Float32Array(stars.length * 3);
   const sizes = new Float32Array(stars.length);
   const colors = new Float32Array(stars.length * 3);
+  const twinkle = new Float32Array(stars.length);
   const magLimit = starsRaw.magLimit;
 
   stars.forEach(([ra, dec, mag, bv], index) => {
@@ -73,34 +81,48 @@ export function createStarLayer(pixelRatio: number): StarLayer {
     colors[index * 3] = r;
     colors[index * 3 + 1] = g;
     colors[index * 3 + 2] = b;
+    // Deterministic pseudo-random phase per star index.
+    twinkle[index] = (Math.sin(index * 12.9898) * 43758.5453) % 1;
+    twinkle[index] = Math.abs(twinkle[index]);
   });
 
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
   geometry.setAttribute("aSize", new Float32BufferAttribute(sizes, 1));
   geometry.setAttribute("aColor", new Float32BufferAttribute(colors, 3));
+  geometry.setAttribute("aTwinkle", new Float32BufferAttribute(twinkle, 1));
 
   const material = new ShaderMaterial({
     uniforms: {
       uPixelRatio: { value: pixelRatio },
+      uTime: { value: 0 },
+      uTwinkle: { value: 1 },
     },
     vertexShader: `
       uniform float uPixelRatio;
+      uniform float uTime;
+      uniform float uTwinkle;
       attribute float aSize;
       attribute vec3 aColor;
+      attribute float aTwinkle;
       varying vec3 vColor;
+      varying float vBrightness;
       void main() {
         vColor = aColor;
+        float phase = aTwinkle * 6.28318;
+        float speed = 1.7 + aTwinkle * 2.6;
+        vBrightness = 1.0 - uTwinkle * 0.38 * (0.5 + 0.5 * sin(uTime * speed + phase));
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
         gl_PointSize = aSize * uPixelRatio;
       }
     `,
     fragmentShader: `
       varying vec3 vColor;
+      varying float vBrightness;
       void main() {
         vec2 offset = gl_PointCoord - 0.5;
         float d = dot(offset, offset);
-        float alpha = smoothstep(0.25, 0.0, d);
+        float alpha = smoothstep(0.25, 0.0, d) * vBrightness;
         if (alpha <= 0.001) discard;
         gl_FragColor = vec4(vColor, alpha);
       }
@@ -114,5 +136,14 @@ export function createStarLayer(pixelRatio: number): StarLayer {
   const points = new Points(geometry, material);
   points.renderOrder = -10;
   points.frustumCulled = false;
-  return { points, maxCount: stars.length };
+  return {
+    points,
+    maxCount: stars.length,
+    setTime(seconds: number) {
+      material.uniforms.uTime.value = seconds;
+    },
+    setTwinkle(amount: number) {
+      material.uniforms.uTwinkle.value = amount;
+    },
+  };
 }

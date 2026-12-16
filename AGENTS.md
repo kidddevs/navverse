@@ -7,6 +7,7 @@ Internal engineering notes for Navverse. Buyer-facing docs do not belong here.
 - `npm run dev` - dev server
 - `npm test` - Vitest suite (frames, time, ephemeris invariants)
 - `npm run build` - typecheck + production build
+- Keyboard: `Space` play/pause, `←/→` step time, `+/-` zoom, `F` browser, `?` shortcuts, `Esc` close
 - `node scripts/fetch-ephemeris.mjs` - refresh JPL Horizons tables (skips bodies already on disk; `EPH_FORCE=1` refetches)
 - `npm run stars` - rebuild `src/data/stars6.json` / `stars8.json` from `data/raw`
 

@@ -40,9 +40,11 @@ export type BodyId =
   | "neptune"
   | "triton"
   | "pluto"
-  | "charon";
+  | "charon"
+  | "halley"
+  | "encke";
 
-export type BodyKind = "star" | "planet" | "dwarf" | "moon";
+export type BodyKind = "star" | "planet" | "dwarf" | "moon" | "comet";
 
 export interface MoonOrbit {
   parent: BodyId;
@@ -52,6 +54,20 @@ export interface MoonOrbit {
   periodDays: number;
   /** Phase offset in degrees, so the system doesn't start aligned. */
   phaseDeg: number;
+}
+
+/** Osculating elements from the JPL Small-Body Database (ecliptic J2000). */
+export interface CometOrbit {
+  e: number;
+  /** Semi-major axis, AU. */
+  aAu: number;
+  iDeg: number;
+  nodeDeg: number;
+  periDeg: number;
+  /** Sidereal period, days. */
+  periodDays: number;
+  /** Time of perihelion passage, TDB Julian day. */
+  perihelionJd: number;
 }
 
 export interface BodyStat {
@@ -71,6 +87,10 @@ export interface BodyInfo {
   parent?: BodyId;
   moonOrbit?: MoonOrbit;
   texture?: "earth" | "moon";
+  /** IAU pole direction, for orienting rings and other equatorial features. */
+  poleRaDeg?: number;
+  poleDecDeg?: number;
+  cometOrbit?: CometOrbit;
   stats: BodyStat[];
   facts: string[];
 }
@@ -365,6 +385,8 @@ export const BODIES: Record<BodyId, BodyInfo> = {
     tagline: "The ringed jewel",
     radiusKm: 58_232,
     color: "#e3cfa5",
+    poleRaDeg: 40.589,
+    poleDecDeg: 83.537,
     stats: [
       stat("Radius", "58,232 km"),
       stat("Year", "29.46 years"),
@@ -526,6 +548,8 @@ export const BODIES: Record<BodyId, BodyInfo> = {
     tagline: "The ice giant on its side",
     radiusKm: 25_362,
     color: "#9fe3e6",
+    poleRaDeg: 257.311,
+    poleDecDeg: -15.175,
     stats: [
       stat("Radius", "25,362 km"),
       stat("Year", "84 years"),
@@ -723,6 +747,54 @@ export const BODIES: Record<BodyId, BodyInfo> = {
       "A reddish polar cap nicknamed Mordor Macula comes from methane escaping Pluto."
     ],
   },
+  halley: {
+    id: "halley",
+    name: "1P/Halley",
+    kind: "comet",
+    tagline: "The comet that returns once in a human lifetime",
+    radiusKm: 5.5,
+    color: "#bfe3ff",
+    // JPL SBDB: e=0.968, a=17.9 AU, i=162°, node=59.1°, peri=112°, P=27700 d, Tp=1986-02-09.
+    cometOrbit: { e: 0.968, aAu: 17.9, iDeg: 162, nodeDeg: 59.1, periDeg: 112, periodDays: 27700, perihelionJd: 2446469.974 },
+    stats: [
+      stat("Nucleus", "~15 × 8 × 8 km"),
+      stat("Orbit", "~76 years"),
+      stat("Perihelion", "0.59 AU"),
+      stat("Aphelion", "~35 AU"),
+      stat("Last seen", "1986"),
+      stat("Next return", "2061"),
+    ],
+    facts: [
+      "It has been recorded for more than 2,000 years and appears on the Bayeux Tapestry.",
+      "Its dust feeds the Eta Aquariids and Orionids meteor showers.",
+      "In 1986 the Giotto probe flew within about 600 km of its nucleus.",
+      "Its orbit is retrograde: it circles the Sun opposite the planets.",
+    ],
+  },
+  encke: {
+    id: "encke",
+    name: "2P/Encke",
+    kind: "comet",
+    tagline: "The short-period frequent flyer",
+    radiusKm: 2.4,
+    color: "#d6f0ff",
+    // JPL SBDB: e=0.847, a=2.22 AU, i=11.3°, node=334°, peri=187°, P=1210 d, Tp=2460240.06.
+    cometOrbit: { e: 0.847, aAu: 2.22, iDeg: 11.3, nodeDeg: 334, periDeg: 187, periodDays: 1210, perihelionJd: 2460240.062 },
+    stats: [
+      stat("Nucleus", "~4.8 km"),
+      stat("Orbit", "3.3 years"),
+      stat("Perihelion", "0.34 AU"),
+      stat("Aphelion", "~4.1 AU"),
+      stat("Discovered", "1786"),
+      stat("Meteor shower", "Taurids"),
+    ],
+    facts: [
+      "It has the shortest orbital period of any bright comet.",
+      "Johann Franz Encke worked out its orbit in 1819, and it bears his name.",
+      "Its debris creates the Taurid meteor showers each year.",
+      "It passes close to the Sun, so its ices sublimate fast and its tail can flare dramatically.",
+    ],
+  },
 };
 
 export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
@@ -742,6 +814,7 @@ export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
       "triton", "charon",
     ],
   },
+  { label: "Comets", ids: ["halley", "encke"] },
 ];
 
 export const KIND_LABELS: Record<BodyKind, string> = {
@@ -749,6 +822,7 @@ export const KIND_LABELS: Record<BodyKind, string> = {
   planet: "Planet",
   dwarf: "Dwarf planet",
   moon: "Moon",
+  comet: "Comet",
 };
 
 export function isBodyId(value: string): value is BodyId {

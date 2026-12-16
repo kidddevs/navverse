@@ -16,7 +16,7 @@ import neptuneRaw from "../../data/ephemeris/neptune.json";
 import plutoRaw from "../../data/ephemeris/pluto.json";
 import moonRaw from "../../data/ephemeris/moon.json";
 import { BODIES, BodyId } from "../../data/bodies";
-import { DEG2RAD } from "../math/angles";
+import { DEG2RAD, normalizeRadians } from "../math/angles";
 import { Vec3d } from "../math/vec3d";
 import { J2000_JD } from "../time/julian";
 import { eclipticToEquatorial } from "../frames/equatorial";
@@ -46,6 +46,50 @@ export function isWithinEphemerisRange(jdTdb: number): boolean {
   return jdTdb >= EPHEMERIS_START_JD && jdTdb <= EPHEMERIS_END_JD;
 }
 
+const AU_M = 149_597_870_700;
+
+/**
+ * Heliocentric position of a comet from JPL SBDB osculating elements.
+ *
+ * Kepler's equation is solved by Newton iteration, then the orbital-plane
+ * position is rotated by argument of perihelion, inclination and node. Comets
+ * are perturbed and outgas non-gravitationally, so this is a visualization-
+ * grade approximation, not a precision ephemeris.
+ */
+function cometPositionMeters(id: BodyId, jdTdb: number): Vec3d {
+  const orbit = BODIES[id].cometOrbit;
+  if (!orbit) return Vec3d.zero();
+  const meanMotion = (2 * Math.PI) / orbit.periodDays;
+  const meanAnomaly = normalizeRadians(meanMotion * (jdTdb - orbit.perihelionJd));
+  const e = orbit.e;
+  let eccentricAnomaly = meanAnomaly;
+  for (let iteration = 0; iteration < 10; iteration++) {
+    const delta =
+      (eccentricAnomaly - e * Math.sin(eccentricAnomaly) - meanAnomaly) /
+      (1 - e * Math.cos(eccentricAnomaly));
+    eccentricAnomaly -= delta;
+    if (Math.abs(delta) < 1e-12) break;
+  }
+  const xOrbital = orbit.aAu * (Math.cos(eccentricAnomaly) - e);
+  const yOrbital = orbit.aAu * Math.sqrt(1 - e * e) * Math.sin(eccentricAnomaly);
+
+  const w = orbit.periDeg * DEG2RAD;
+  const i = orbit.iDeg * DEG2RAD;
+  const node = orbit.nodeDeg * DEG2RAD;
+  const cosW = Math.cos(w), sinW = Math.sin(w);
+  const cosI = Math.cos(i), sinI = Math.sin(i);
+  const cosN = Math.cos(node), sinN = Math.sin(node);
+  const x =
+    (cosW * cosN - sinW * sinN * cosI) * xOrbital +
+    (-sinW * cosN - cosW * sinN * cosI) * yOrbital;
+  const y =
+    (cosW * sinN + sinW * cosN * cosI) * xOrbital +
+    (-sinW * sinN + cosW * cosN * cosI) * yOrbital;
+  const z = sinW * sinI * xOrbital + cosW * sinI * yOrbital;
+
+  return eclipticToEquatorial(new Vec3d(x * AU_M, y * AU_M, z * AU_M));
+}
+
 /** Point on a moon's approximate circular orbit, in meters. */
 function keplerianMoonOffset(id: BodyId, jdTdb: number): Vec3d {
   const orbit = BODIES[id].moonOrbit;
@@ -66,6 +110,7 @@ export function bodyPositionMeters(id: BodyId, jdTdb: number): Vec3d {
   const heliocentric = HELIOCENTRIC[id];
   if (heliocentric) return heliocentric.positionMeters(jdTdb);
   const info = BODIES[id];
+  if (info.cometOrbit) return cometPositionMeters(id, jdTdb);
   if (info.moonOrbit) {
     const parent = bodyPositionMeters(info.moonOrbit.parent, jdTdb);
     return parent.add(keplerianMoonOffset(id, jdTdb));

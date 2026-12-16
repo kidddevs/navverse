@@ -2,7 +2,7 @@
 
 An interactive, scientifically grounded map of the observable universe. **Phase 0: the Solar System.**
 
-Navigate from the Sun out to Pluto, fly to any planet or major moon, scrub time across 50 years of JPL ephemerides, and switch between a navigable map scale and physically true scale.
+Navigate from the Sun out to Pluto, fly to any planet, major moon or comet, scrub time across 50 years of JPL ephemerides, and switch between a navigable map scale and physically true scale. The sky twinkles, Earth's atmosphere and clouds move, and comet tails bloom as they approach the Sun.
 
 ## Stack
 
@@ -43,13 +43,15 @@ To refresh ephemerides from JPL Horizons: `node scripts/fetch-ephemeris.mjs` (de
 - **Planet positions:** NASA/JPL Horizons vectors. Interpolation error is far below the source sampling error; treat positions as good to well under ~1,000 km across 2000–2050.
 - **Moon:** same source, 12-hour cadence, geocentric then added to Earth.
 - **Other major moons:** circular Keplerian orbits in the ecliptic plane around their parent. Distances and periods are real; **orbital phase, plane and eccentricity are approximations**, marked in the UI.
-- **Orientations:** Earth uses GMST (texture-accurate to ~seconds of rotation); the Moon is tidally locked; other bodies are not orientation-modeled yet.
+- **Comets:** positions from JPL SBDB osculating elements, propagated with a Kepler solver (no perturbations or non-gravitational forces). Tails are illustrative: anti-solar, with length/brightness scaled by `1/r²` activity.
+- **Orientations:** Earth uses GMST (texture-accurate to ~seconds of rotation); the Moon is tidally locked; Saturn's and Uranus' rings use IAU pole directions; other bodies are not orientation-modeled yet.
 - **Stars:** Hipparcos-derived catalog positions at J2000, without proper motion. Bright-star colors come from B−V indices.
 - **Light time:** displayed distances are instantaneous positions; "light time" shows how old the light from that body is.
 
 ## Data sources & credits
 
 - Planetary, Pluto and lunar vectors: **NASA/JPL Horizons** (ssd.jpl.nasa.gov)
+- Comet orbital elements: **JPL Small-Body Database** (ssd.jpl.nasa.gov)
 - Star catalog: **d3-celestial** (Hipparcos-derived), Olaf Frohn
 - Earth and Moon textures: **three.js examples textures** (NASA-derived imagery)
 - Physical data and facts: **NASA/JPL planetary fact sheets**, IAU, mission pages
@@ -58,8 +60,8 @@ The Sun is the origin of the heliocentric frame; the solar barycenter wobble is 
 
 ## Roadmap
 
-- **Phase 0 (now):** solar system vertical slice: precision engine, 31 bodies, time scrubber, scale toggle, info panels.
-- **Phase 1:** planet orientation models, rings/moons refinement, orbit paths, tours, mobile polish, texture set.
+- **Phase 0 (now):** solar system vertical slice: precision engine, 33 bodies incl. comets, time scrubber, scale toggle, info panels, twinkling sky, Earth atmosphere/clouds, keyboard navigation and search.
+- **Phase 1:** planet orientation models, comet orbit paths, tours, mobile device pass, full texture set, Earth night lights.
 - **Phase 2:** stellar neighborhood: Gaia subset, constellations, search across the sky.
 - **Phase 3:** Milky Way and Local Group.
 - **Phase 4:** cosmic web, CMB boundary, deep-time and deep-zoom experiences.

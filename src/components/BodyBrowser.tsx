@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { BODIES, BODY_GROUPS, BodyId, KIND_LABELS } from "../data/bodies";
 
 interface BodyBrowserProps {
@@ -7,15 +8,38 @@ interface BodyBrowserProps {
 }
 
 export function BodyBrowser({ focus, onSelect, onClose }: BodyBrowserProps) {
+  const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  const needle = query.trim().toLowerCase();
+  const groups = BODY_GROUPS.map((group) => ({
+    label: group.label,
+    ids: group.ids.filter((id) => needle === "" || BODIES[id].name.toLowerCase().includes(needle)),
+  })).filter((group) => group.ids.length > 0);
+
   return (
-    <aside className="panel body-browser" aria-label="Browse bodies">
+    <aside id="body-browser" className="panel body-browser" aria-label="Browse bodies">
       <div className="browser-head">
         <h2>Browse</h2>
         <button type="button" className="icon-button" onClick={onClose} aria-label="Close browser">
           ×
         </button>
       </div>
-      {BODY_GROUPS.map((group) => (
+      <div className="browser-search">
+        <input
+          ref={inputRef}
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search bodies"
+          aria-label="Search bodies"
+        />
+      </div>
+      {groups.map((group) => (
         <section key={group.label} className="browser-group">
           <h3>{group.label}</h3>
           <ul>
@@ -28,6 +52,7 @@ export function BodyBrowser({ focus, onSelect, onClose }: BodyBrowserProps) {
                     type="button"
                     className={`browser-item${focus === id ? " is-active" : ""}`}
                     onClick={() => onSelect(id)}
+                    aria-current={focus === id ? "true" : undefined}
                   >
                     <span className="browser-swatch" style={{ background: body.color }} aria-hidden="true" />
                     <span className="browser-name">{body.name}</span>
@@ -39,6 +64,7 @@ export function BodyBrowser({ focus, onSelect, onClose }: BodyBrowserProps) {
           </ul>
         </section>
       ))}
+      {groups.length === 0 ? <p className="browser-empty">No bodies match “{query}”.</p> : null}
       <p className="browser-credits">
         Ephemerides: NASA/JPL Horizons · Stars: d3-celestial (Hipparcos, BSD-3-Clause) · Textures: NASA/three.js
       </p>

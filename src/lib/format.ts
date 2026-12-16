@@ -22,6 +22,14 @@ export function formatLightTime(meters: number): string {
   return `${(hours / 24).toFixed(1)} days`;
 }
 
+export function formatAngularDiameter(radians: number): string {
+  const arcsec = radians * (180 / Math.PI) * 3600;
+  if (arcsec < 60) return `${arcsec.toFixed(1)}″`;
+  const arcmin = arcsec / 60;
+  if (arcmin < 60) return `${arcmin.toFixed(1)}′`;
+  return `${(arcmin / 60).toFixed(2)}°`;
+}
+
 const utcFormat = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium",
   timeStyle: "medium",

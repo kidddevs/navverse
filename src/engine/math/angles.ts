@@ -2,6 +2,11 @@ export const DEG2RAD = Math.PI / 180;
 export const RAD2DEG = 180 / Math.PI;
 export const ARCSEC2RAD = DEG2RAD / 3600;
 
+/** Apparent angular diameter of a sphere: 2 * atan(radius / distance), radians. */
+export function angularDiameter(radius: number, distance: number): number {
+  return 2 * Math.atan(radius / Math.max(distance, 1));
+}
+
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }

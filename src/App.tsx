@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BodyBrowser } from "./components/BodyBrowser";
 import { InfoPanel } from "./components/InfoPanel";
+import { ShortcutsPanel } from "./components/ShortcutsPanel";
 import { TimeControls } from "./components/TimeControls";
 import { BodyId } from "./data/bodies";
 import { NavverseScene, ScaleMode, TickInfo } from "./engine/render/scene";
@@ -18,6 +19,7 @@ export default function App() {
   const [scaleMode, setScaleMode] = useState<ScaleMode>("map");
   const [tick, setTick] = useState<TickInfo | null>(null);
   const [browserOpen, setBrowserOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -54,12 +56,62 @@ export default function App() {
 
   const focusOn = useCallback((id: BodyId) => {
     setFocus(id);
+    setTick(null);
     setBrowserOpen(false);
     sceneRef.current?.focusBody(id);
   }, []);
 
   const goNow = useCallback(() => {
     seek(jdNow());
+  }, [seek]);
+
+  // Keyboard navigation. jd lives in a ref so the listener isn't re-bound every tick.
+  const jdRef = useRef(jd);
+  jdRef.current = jd;
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const typing =
+        !!target &&
+        (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable);
+      if (event.key === "Escape") {
+        setBrowserOpen(false);
+        setHelpOpen(false);
+        return;
+      }
+      if (typing) return;
+      switch (event.key) {
+        case " ":
+          event.preventDefault();
+          setPlaying((value) => !value);
+          break;
+        case "ArrowLeft":
+          event.preventDefault();
+          seek(jdRef.current - (event.shiftKey ? 30 : 1));
+          break;
+        case "ArrowRight":
+          event.preventDefault();
+          seek(jdRef.current + (event.shiftKey ? 30 : 1));
+          break;
+        case "+":
+        case "=":
+          sceneRef.current?.zoomBy(0.72);
+          break;
+        case "-":
+        case "_":
+          sceneRef.current?.zoomBy(1.38);
+          break;
+        case "f":
+        case "F":
+          setBrowserOpen(true);
+          break;
+        case "?":
+          setHelpOpen((value) => !value);
+          break;
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [seek]);
 
   return (
@@ -78,6 +130,7 @@ export default function App() {
                 className={scaleMode === "map" ? "is-active" : ""}
                 onClick={() => setScaleMode("map")}
                 title="Distant bodies stay visible"
+                aria-pressed={scaleMode === "map"}
               >
                 Map
               </button>
@@ -86,12 +139,28 @@ export default function App() {
                 className={scaleMode === "true" ? "is-active" : ""}
                 onClick={() => setScaleMode("true")}
                 title="Physically exact sizes"
+                aria-pressed={scaleMode === "true"}
               >
                 True
               </button>
             </div>
-            <button type="button" className="pill" onClick={() => setBrowserOpen((open) => !open)}>
+            <button
+              type="button"
+              className="pill"
+              onClick={() => setBrowserOpen((open) => !open)}
+              aria-expanded={browserOpen}
+              aria-controls="body-browser"
+            >
               Browse
+            </button>
+            <button
+              type="button"
+              className="pill pill-icon"
+              onClick={() => setHelpOpen((open) => !open)}
+              aria-label="Keyboard shortcuts"
+              aria-expanded={helpOpen}
+            >
+              ?
             </button>
           </div>
         </header>
@@ -101,10 +170,11 @@ export default function App() {
           {browserOpen ? (
             <BodyBrowser focus={focus} onSelect={focusOn} onClose={() => setBrowserOpen(false)} />
           ) : null}
+          {helpOpen ? <ShortcutsPanel onClose={() => setHelpOpen(false)} /> : null}
         </div>
 
         <footer className="hud-bottom">
-          <p className="hint">Drag to orbit · scroll or pinch to zoom · tap a name to fly there</p>
+          <p className="hint">Drag to orbit · scroll or pinch to zoom · tap a name to fly there · press ? for keys</p>
           <TimeControls
             jd={jd}
             playing={playing}
