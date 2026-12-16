@@ -8,6 +8,7 @@ import {
   ConeGeometry,
   DoubleSide,
   Float32BufferAttribute,
+  Line,
   LineBasicMaterial,
   LineLoop,
   Material,
@@ -48,7 +49,7 @@ import {
 import { eclipticToEquatorial, greenwichMeanSiderealTimeDeg, raDecToUnit } from "../frames/equatorial";
 import { DEG2RAD, RAD2DEG, angularDiameter, clamp } from "../math/angles";
 import { Vec3d } from "../math/vec3d";
-import { jdNow, jdUtcToTt } from "../time/julian";
+import { J2000_JD, jdNow, jdUtcToTt } from "../time/julian";
 import { createBodyGeometry } from "./bodyGeometry";
 import { createStarLayer, StarLayer } from "./starLayer";
 
@@ -108,6 +109,7 @@ interface BodyView {
   mesh: Mesh;
   label: HTMLButtonElement;
   orbitRing?: LineLoop;
+  orbitPath?: Line;
   glow?: Sprite;
   atmosphere?: ShaderMaterial;
   surface?: ShaderMaterial;
@@ -147,6 +149,7 @@ export class NavverseScene {
   /** Real time by default: one simulated second per wall-clock second. */
   private daysPerSecond = 1 / 86400;
   private labelsVisible = true;
+  private orbitsVisible = true;
   private dragging = false;
   private dragVelocity = { x: 0, y: 0 };
   private lastPointerMs = 0;
@@ -158,6 +161,10 @@ export class NavverseScene {
   private eye = new Vec3d();
   private focusPos = new Vec3d();
   private tween: Tween | null = null;
+  /** Body the camera is following; null means free navigation in space. */
+  private lock: BodyId | null = null;
+  /** Fixed world point the free camera orbits around. */
+  private freeTarget = new Vec3d();
   private worldPositions = new Map<BodyId, Vec3d>();
 
   private raf = 0;
@@ -189,6 +196,11 @@ export class NavverseScene {
     this.renderer.toneMappingExposure = 1.15;
     this.renderer.setClearColor(0x02030a, 1);
     container.appendChild(this.renderer.domElement);
+    this.renderer.domElement.setAttribute("role", "img");
+    this.renderer.domElement.setAttribute(
+      "aria-label",
+      "Interactive 3D map of the solar system. Use the Browse panel or the on-screen labels to select a body.",
+    );
 
     this.camera = new PerspectiveCamera(this.isCoarsePointer ? 62 : 50, 1, 1e-4, 2e7);
     this.camera.up.set(0, 0, 1);
@@ -202,6 +214,18 @@ export class NavverseScene {
     this.starLayer.points.geometry.setDrawRange(0, qualityStars);
     this.starLayer.setTwinkle(this.reducedMotion ? 0 : 1);
     this.scene.add(this.starLayer.points);
+    if (!this.isCoarsePointer) {
+      // Code-split quality tier: the 41k-star catalog is its own lazy chunk.
+      import("../../data/stars8.json")
+        .then((module) => {
+          if (this.disposed) return;
+          const catalog = module.default as { magLimit: number; stars: number[][] };
+          this.starLayer.setCatalog(catalog.stars, catalog.magLimit);
+        })
+        .catch(() => {
+          // Optional tier: the base catalog stays in place.
+        });
+    }
 
     this.labelContainer = document.createElement("div");
     this.labelContainer.className = "navverse-labels";
@@ -216,6 +240,7 @@ export class NavverseScene {
     this.attachInput();
 
     this.eye = this.offsetDirection().scale(this.distanceM);
+    this.freeTarget = this.eye.add(this.offsetDirection().scale(-this.distanceM * 0.5));
     this.lastMs = performance.now();
     this.raf = requestAnimationFrame(this.tick);
   }
@@ -242,9 +267,55 @@ export class NavverseScene {
     this.labelsVisible = visible;
   }
 
+  setOrbitsVisible(visible: boolean): void {
+    this.orbitsVisible = visible;
+  }
+
+  setTwinkle(enabled: boolean): void {
+    this.starLayer.setTwinkle(enabled && !this.reducedMotion ? 1 : 0);
+  }
+
+  /**
+   * Stop following a body. Zooming then works around a fixed point in space,
+   * so you can fly past planets instead of being pulled into them.
+   */
+  clearFocus(): void {
+    this.cancelTween();
+    this.lock = null;
+    this.freeTarget = this.focusPos.clone();
+  }
+
   /** Zoom by a multiplicative factor (keyboard shortcuts, HUD buttons). */
   zoomBy(factor: number): void {
-    this.setDistance(this.distanceM * factor);
+    this.zoomAt(factor);
+  }
+
+  /**
+   * 3D zoom: in free space the orbit center slides toward the point under the
+   * cursor (Google-Earth style), so you can zoom into any part of the sky, not
+   * just the center axis. With a body locked, zoom stays radial toward it.
+   */
+  private zoomAt(factor: number, ndcX = 0, ndcY = 0): void {
+    this.cancelTween();
+    const current = this.distanceM;
+    const next = clamp(current * factor, this.minDistanceFor(this.lock), MAX_DISTANCE_M);
+    if (this.lock) {
+      this.distanceM = next;
+      return;
+    }
+    const travelled = 1 - next / current;
+    if (travelled !== 0 && (ndcX !== 0 || ndcY !== 0)) {
+      const forward = this.focusPos.sub(this.eye).normalize();
+      const right = forward.cross(new Vec3d(0, 0, 1)).normalize();
+      const up = right.cross(forward).normalize();
+      const halfHeight = current * Math.tan((this.camera.fov * DEG2RAD) / 2);
+      const halfWidth = halfHeight * this.camera.aspect;
+      const cursorOffset = right
+        .scale(ndcX * halfWidth)
+        .add(up.scale(ndcY * halfHeight));
+      this.freeTarget = this.freeTarget.add(cursorOffset.scale(travelled));
+    }
+    this.distanceM = next;
   }
 
   /** Smoothly flies to a body, keeping the current viewing direction. */
@@ -282,6 +353,8 @@ export class NavverseScene {
       material.dispose();
       view.orbitRing?.geometry.dispose();
       (view.orbitRing?.material as Material | undefined)?.dispose();
+      view.orbitPath?.geometry.dispose();
+      (view.orbitPath?.material as Material | undefined)?.dispose();
       view.glow?.material.map?.dispose();
       view.glow?.material.dispose();
       view.coma?.material.map?.dispose();
@@ -343,6 +416,7 @@ export class NavverseScene {
         if (textureUrl) this.loadTexture(mesh, textureUrl);
       }
       if (info.kind === "comet") this.addCometVisuals(view);
+      view.orbitPath = this.createOrbitPath(id);
     }
   }
 
@@ -410,6 +484,42 @@ export class NavverseScene {
     });
   }
 
+  /**
+   * Heliocentric orbit path sampled from the same position source as the
+   * body. Ephemeris tables only cover 2000-2050, so long-period planets get
+   * the arc the data supports; comets, propagated from elements, get the full
+   * ellipse.
+   */
+  private createOrbitPath(id: BodyId): Line | undefined {
+    const info = BODIES[id];
+    if (info.parent || info.moonOrbit) return undefined; // geocentric paths need their parent's frame
+    const period = info.cometOrbit?.periodDays ?? info.orbitalPeriodDays;
+    if (!period) return undefined;
+    const windowSpan = EPHEMERIS_END_JD - EPHEMERIS_START_JD - 20;
+    const span = info.cometOrbit ? period : Math.min(period, windowSpan);
+    const start = clamp(this.jd - span / 2, EPHEMERIS_START_JD + 10, EPHEMERIS_END_JD - span - 10);
+    const samples = 240;
+    const positions: number[] = [];
+    for (let i = 0; i <= samples; i++) {
+      const jd = start + (i / samples) * span;
+      const point = bodyPositionMeters(id, jd);
+      positions.push(point.x / METERS_PER_UNIT, point.y / METERS_PER_UNIT, point.z / METERS_PER_UNIT);
+    }
+    if (span >= period * 0.999) positions.push(positions[0], positions[1], positions[2]);
+    const geometry = new BufferGeometry();
+    geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
+    const material = new LineBasicMaterial({
+      color: new Color(info.color),
+      transparent: true,
+      opacity: 0.16,
+      depthWrite: false,
+    });
+    const line = new Line(geometry, material);
+    line.frustumCulled = false;
+    this.scene.add(line);
+    return line;
+  }
+
   private createMoonOrbit(info: BodyInfo): LineLoop {
     const radiusUnits = (info.moonOrbit!.semiMajorAxisKm * 1000) / METERS_PER_UNIT;
     const segments = 128;
@@ -460,14 +570,8 @@ export class NavverseScene {
       depthWrite: false,
     });
     const ring = new Mesh(geometry, material);
-    const info = BODIES[id];
-    if (info.poleRaDeg !== undefined && info.poleDecDeg !== undefined) {
-      const pole = raDecToUnit(info.poleRaDeg, info.poleDecDeg);
-      ring.quaternion.setFromUnitVectors(
-        new Vector3(0, 0, 1),
-        new Vector3(pole.x, pole.y, pole.z).normalize(),
-      );
-    }
+    // The planet mesh is oriented to its IAU pole, so the ring lies in its
+    // local equatorial (XY) plane.
     parent.add(ring);
   }
 
@@ -613,7 +717,8 @@ export class NavverseScene {
     return new Vec3d(cosPitch * Math.cos(this.yaw), cosPitch * Math.sin(this.yaw), Math.sin(this.pitch));
   }
 
-  private minDistanceM(id: BodyId): number {
+  private minDistanceFor(id: BodyId | null): number {
+    if (!id) return 1;
     return Math.max(BODIES[id].radiusKm * 1000 * 1.05, 5e4);
   }
 
@@ -622,12 +727,7 @@ export class NavverseScene {
     const radiusM = info.radiusKm * 1000;
     if (info.kind === "comet") return 0.04 * AU_M;
     const factor = info.kind === "star" ? 22 : info.kind === "moon" ? 9 : 6;
-    return Math.max(radiusM * factor, this.minDistanceM(id));
-  }
-
-  private setDistance(distanceM: number): void {
-    this.cancelTween();
-    this.distanceM = clamp(distanceM, this.minDistanceM(this.focus), MAX_DISTANCE_M);
+    return Math.max(radiusM * factor, this.minDistanceFor(id));
   }
 
   private cancelTween(): void {
@@ -635,11 +735,13 @@ export class NavverseScene {
     const target = this.tween.target;
     const targetPos = bodyPositionMeters(target, jdUtcToTt(this.jd));
     const offset = this.eye.sub(targetPos);
-    this.distanceM = clamp(offset.length(), this.minDistanceM(target), MAX_DISTANCE_M);
+    this.distanceM = clamp(offset.length(), this.minDistanceFor(target), MAX_DISTANCE_M);
     const dir = offset.normalize();
     this.yaw = Math.atan2(dir.y, dir.x);
     this.pitch = Math.asin(clamp(dir.z, -1, 1));
     this.focus = target;
+    this.lock = target;
+    this.focusPos = targetPos;
     this.tween = null;
   }
 
@@ -657,13 +759,17 @@ export class NavverseScene {
       this.distanceM = distance;
       if (raw >= 1) {
         this.focus = tween.target;
+        this.lock = tween.target;
         this.yaw = Math.atan2(tween.dir.y, tween.dir.x);
         this.pitch = Math.asin(clamp(tween.dir.z, -1, 1));
         this.tween = null;
       }
-    } else {
-      this.focusPos = bodyPositionMeters(this.focus, jdTdb);
+    } else if (this.lock) {
+      this.focusPos = bodyPositionMeters(this.lock, jdTdb);
       this.eye = this.focusPos.add(this.offsetDirection().scale(this.distanceM));
+    } else {
+      this.focusPos = this.freeTarget;
+      this.eye = this.freeTarget.add(this.offsetDirection().scale(this.distanceM));
     }
     const focusRender = this.focusPos.sub(this.eye).scale(1 / METERS_PER_UNIT);
     this.camera.position.set(0, 0, 0);
@@ -699,7 +805,6 @@ export class NavverseScene {
 
     const earth = this.views.get("earth");
     if (earth) {
-      earth.mesh.rotation.z = greenwichMeanSiderealTimeDeg(this.jd) * DEG2RAD;
       const clouds = earth.mesh.userData.clouds as Mesh | undefined;
       // Continuous slow drift: no seam when the simulated day rolls over.
       if (clouds) clouds.rotation.z = this.reducedMotion ? 0 : Math.sin(this.jd * 0.7) * 0.03;
@@ -740,26 +845,61 @@ export class NavverseScene {
       }
     }
 
-    const moon = this.views.get("moon");
-    const moonWorld = this.worldPositions.get("moon");
-    const earthWorld = this.worldPositions.get("earth");
-    if (moon && moonWorld && earthWorld) {
-      const toEarth = earthWorld.sub(moonWorld);
-      moon.mesh.rotation.z = Math.atan2(toEarth.y, toEarth.x);
-    }
+    for (const view of this.views.values()) this.applyOrientation(view, jdTdb);
 
     for (const view of this.views.values()) {
+      if (view.orbitPath) {
+        const sunMesh = this.views.get("sun")?.mesh;
+        if (sunMesh) view.orbitPath.position.copy(sunMesh.position);
+        view.orbitPath.visible = this.orbitsVisible;
+      }
       if (!view.orbitRing) continue;
       const parentId = BODIES[view.id].moonOrbit!.parent;
       const parentMesh = this.views.get(parentId)?.mesh;
       if (!parentMesh) continue;
       view.orbitRing.position.copy(parentMesh.position);
       const orbitRadiusUnits = (BODIES[view.id].moonOrbit!.semiMajorAxisKm * 1000) / METERS_PER_UNIT;
-      view.orbitRing.visible = parentMesh.position.length() < orbitRadiusUnits * 120;
+      view.orbitRing.visible = this.orbitsVisible && parentMesh.position.length() < orbitRadiusUnits * 120;
     }
     if (this.sunLight) {
       const sun = this.views.get("sun");
       if (sun) this.sunLight.position.copy(sun.mesh.position);
+    }
+  }
+
+  /**
+   * Real rotation: IAU pole direction plus sidereal rotation period (Earth
+   * uses GMST instead, which is exact for our frame). Moons without rotation
+   * data are tidally locked, facing their parent. Prime-meridian epoch offsets
+   * are not modeled, so texture longitude is approximate for non-Earth bodies.
+   */
+  private applyOrientation(view: BodyView, jdTdb: number): void {
+    const info = BODIES[view.id];
+    if (view.id === "earth") {
+      view.mesh.rotation.z = greenwichMeanSiderealTimeDeg(this.jd) * DEG2RAD;
+      return;
+    }
+    if (
+      info.rotationPeriodDays !== undefined &&
+      info.poleRaDeg !== undefined &&
+      info.poleDecDeg !== undefined
+    ) {
+      const pole = raDecToUnit(info.poleRaDeg, info.poleDecDeg);
+      const poleAxis = new Vector3(pole.x, pole.y, pole.z).normalize();
+      const poleQuaternion = new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), poleAxis);
+      const spin = (2 * Math.PI * (jdTdb - J2000_JD)) / info.rotationPeriodDays;
+      const spinQuaternion = new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), spin);
+      view.mesh.quaternion.copy(poleQuaternion).multiply(spinQuaternion);
+      return;
+    }
+    if (info.kind === "moon") {
+      const parentId = info.parent ?? info.moonOrbit?.parent;
+      const parentWorld = parentId ? this.worldPositions.get(parentId) : undefined;
+      const world = this.worldPositions.get(view.id);
+      if (parentWorld && world) {
+        const toParent = parentWorld.sub(world);
+        view.mesh.rotation.z = Math.atan2(toParent.y, toParent.x);
+      }
     }
   }
 
@@ -818,6 +958,9 @@ export class NavverseScene {
     }
 
     this.starLayer.setTime(nowMs / 1000);
+    // Real sky motion: proper motion over simulated years plus annual parallax.
+    this.starLayer.setYears((jdUtcToTt(this.jd) - J2000_JD) / 365.25);
+    this.starLayer.setObserver(this.eye.x / AU_M, this.eye.y / AU_M, this.eye.z / AU_M);
 
     // Inertial orbit after a drag, like a map that keeps gliding.
     if (!this.dragging && !this.tween) {
@@ -913,12 +1056,11 @@ export class NavverseScene {
     if (this.pointers.size === 2) {
       const spread = this.pointerSpread();
       if (this.pinchDistance > 0 && spread > 0) {
-        this.cancelTween();
-        this.distanceM = clamp(
-          this.distanceM * (this.pinchDistance / spread),
-          this.minDistanceM(this.focus),
-          MAX_DISTANCE_M,
-        );
+        const [a, b] = [...this.pointers.values()];
+        const rect = this.renderer.domElement.getBoundingClientRect();
+        const ndcX = (((a.x + b.x) / 2 - rect.left) / rect.width) * 2 - 1;
+        const ndcY = -(((a.y + b.y) / 2 - rect.top) / rect.height) * 2 + 1;
+        this.zoomAt(this.pinchDistance / spread, ndcX, ndcY);
       }
       this.pinchDistance = spread;
       return;
@@ -947,11 +1089,18 @@ export class NavverseScene {
     // stronger zoom, the way map apps do.
     const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1);
     const sensitivity = event.ctrlKey ? 0.0045 : 0.0016;
-    this.setDistance(this.distanceM * Math.exp(clamp(pixels, -240, 240) * sensitivity));
+    const factor = Math.exp(clamp(pixels, -240, 240) * sensitivity);
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    const ndcX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    const ndcY = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+    this.zoomAt(factor, ndcX, ndcY);
   };
 
-  private onDoubleClick = (): void => {
-    this.zoomBy(0.55);
+  private onDoubleClick = (event: MouseEvent): void => {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    const ndcX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    const ndcY = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+    this.zoomAt(0.55, ndcX, ndcY);
   };
 
   private pointerSpread(): number {

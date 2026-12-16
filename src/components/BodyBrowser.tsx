@@ -66,7 +66,7 @@ export function BodyBrowser({ focus, onSelect, onClose }: BodyBrowserProps) {
       ))}
       {groups.length === 0 ? <p className="browser-empty">No bodies match “{query}”.</p> : null}
       <p className="browser-credits">
-        Ephemerides: NASA/JPL Horizons · Stars: d3-celestial (Hipparcos, BSD-3-Clause) · Textures: NASA/three.js
+        Ephemerides: NASA/JPL Horizons · Stars: HYG (CC BY-SA 4.0) · Textures: NASA, Solar System Scope/three.js
       </p>
     </aside>
   );

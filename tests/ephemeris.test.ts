@@ -18,7 +18,7 @@ const SAMPLE_JD = jdUtcToTt(J2000_JD + 9500); // ~2026
 describe("ephemeris tables", () => {
   const earth = new EphemerisTable(earthRaw);
   it("passes exactly through its stored samples", () => {
-    for (const k of [1, 100, 5000, 12_000]) {
+    for (const k of [1, 100, Math.floor(earth.count / 2), earth.count - 3]) {
       const jd = earth.startJd + earth.stepDays * k;
       const stored = new Vec3d(earthRaw.xyz[k * 3], earthRaw.xyz[k * 3 + 1], earthRaw.xyz[k * 3 + 2]);
       expect(earth.positionKm(jd).sub(stored).length()).toBeLessThan(1e-6);

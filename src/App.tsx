@@ -3,7 +3,7 @@ import { BodyBrowser } from "./components/BodyBrowser";
 import { InfoPanel } from "./components/InfoPanel";
 import { ShortcutsPanel } from "./components/ShortcutsPanel";
 import { TimeControls } from "./components/TimeControls";
-import { BodyId } from "./data/bodies";
+import { BODIES, BodyId } from "./data/bodies";
 import { NavverseScene, ScaleMode, TickInfo } from "./engine/render/scene";
 import { EPHEMERIS_END_JD, EPHEMERIS_START_JD } from "./engine/ephemeris/solarSystem";
 import { clamp } from "./engine/math/angles";
@@ -21,10 +21,15 @@ export default function App() {
   const [focus, setFocus] = useState<BodyId>("sun");
   const [scaleMode, setScaleMode] = useState<ScaleMode>("map");
   const [labelsVisible, setLabelsVisible] = useState(true);
+  const [orbitsVisible, setOrbitsVisible] = useState(true);
+  const [twinkle, setTwinkle] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [infoOpen, setInfoOpen] = useState(true);
+  const [timeOpen, setTimeOpen] = useState(true);
   const [tick, setTick] = useState<TickInfo | null>(null);
   const [browserOpen, setBrowserOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
+  const browseRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -61,6 +66,14 @@ export default function App() {
     sceneRef.current?.setLabelsVisible(labelsVisible);
   }, [labelsVisible]);
 
+  useEffect(() => {
+    sceneRef.current?.setOrbitsVisible(orbitsVisible);
+  }, [orbitsVisible]);
+
+  useEffect(() => {
+    sceneRef.current?.setTwinkle(twinkle);
+  }, [twinkle]);
+
   const seek = useCallback((nextJd: number) => {
     const clamped = clamp(nextJd, EPHEMERIS_START_JD + 1, EPHEMERIS_END_JD - 1);
     setJd(clamped);
@@ -73,6 +86,19 @@ export default function App() {
     setInfoOpen(true);
     setBrowserOpen(false);
     sceneRef.current?.focusBody(id);
+    setAnnouncement(`Focused on ${BODIES[id].name}.`);
+  }, []);
+
+  /** Closing the info panel releases the camera lock: zoom returns to free space. */
+  const closeInfo = useCallback(() => {
+    setInfoOpen(false);
+    sceneRef.current?.clearFocus();
+    setAnnouncement("Free navigation. Zooming no longer follows a body.");
+  }, []);
+
+  const closeBrowser = useCallback(() => {
+    setBrowserOpen(false);
+    browseRef.current?.focus();
   }, []);
 
   const goNow = useCallback(() => {
@@ -147,6 +173,9 @@ export default function App() {
 
   return (
     <main className="app">
+      <p className="sr-only" aria-live="polite">
+        {announcement}
+      </p>
       <div ref={containerRef} className="scene" />
       <div className="hud">
         <header className="hud-top">
@@ -159,7 +188,10 @@ export default function App() {
               <button
                 type="button"
                 className={scaleMode === "map" ? "is-active" : ""}
-                onClick={() => setScaleMode("map")}
+                onClick={() => {
+                  setScaleMode("map");
+                  setAnnouncement("Map scale: distant bodies stay visible.");
+                }}
                 title="Distant bodies stay visible"
                 aria-pressed={scaleMode === "map"}
               >
@@ -168,7 +200,10 @@ export default function App() {
               <button
                 type="button"
                 className={scaleMode === "true" ? "is-active" : ""}
-                onClick={() => setScaleMode("true")}
+                onClick={() => {
+                  setScaleMode("true");
+                  setAnnouncement("True scale: physically exact sizes.");
+                }}
                 title="Physically exact sizes"
                 aria-pressed={scaleMode === "true"}
               >
@@ -187,18 +222,47 @@ export default function App() {
             <button
               type="button"
               className="pill"
-              onClick={() => setInfoOpen((open) => !open)}
+              onClick={() => setOrbitsVisible((visible) => !visible)}
+              aria-pressed={orbitsVisible}
+              title="Show or hide orbit lines"
+            >
+              Orbits
+            </button>
+            <button
+              type="button"
+              className="pill"
+              onClick={() => setTwinkle((enabled) => !enabled)}
+              aria-pressed={twinkle}
+              title="Show or hide star scintillation"
+            >
+              Twinkle
+            </button>
+            <button
+              type="button"
+              className="pill"
+              onClick={() => setInfoOpen(true)}
               aria-pressed={infoOpen}
-              title="Show or hide the info panel"
+              title="Show the info panel"
             >
               Info
             </button>
             <button
               type="button"
               className="pill"
+              onClick={() => setTimeOpen((open) => !open)}
+              aria-pressed={timeOpen}
+              title="Show or hide the time controls"
+            >
+              Time
+            </button>
+            <button
+              ref={browseRef}
+              type="button"
+              className="pill"
               onClick={() => setBrowserOpen((open) => !open)}
               aria-expanded={browserOpen}
               aria-controls="body-browser"
+              aria-keyshortcuts="F"
             >
               Browse
             </button>
@@ -216,10 +280,10 @@ export default function App() {
 
         <div className="hud-middle">
           {infoOpen ? (
-            <InfoPanel bodyId={focus} tick={tick} onSelect={focusOn} onClose={() => setInfoOpen(false)} />
+            <InfoPanel bodyId={focus} tick={tick} onSelect={focusOn} onClose={closeInfo} />
           ) : null}
           {browserOpen ? (
-            <BodyBrowser focus={focus} onSelect={focusOn} onClose={() => setBrowserOpen(false)} />
+            <BodyBrowser focus={focus} onSelect={focusOn} onClose={closeBrowser} />
           ) : null}
           {helpOpen ? <ShortcutsPanel onClose={() => setHelpOpen(false)} /> : null}
         </div>
@@ -227,16 +291,19 @@ export default function App() {
         <footer className="hud-bottom">
           {eventLabel ? <p className="event-badge" role="status">{eventLabel}</p> : null}
           <p className="hint">Drag to orbit · scroll or pinch to zoom · double-click to dive · press ? for keys</p>
-          <TimeControls
-            jd={jd}
-            playing={playing}
-            daysPerSecond={daysPerSecond}
-            onTogglePlay={() => setPlaying((value) => !value)}
-            onSpeed={setDaysPerSecond}
-            onSeek={seek}
-            onNow={goNow}
-            onLive={goLive}
-          />
+          {timeOpen ? (
+            <TimeControls
+              jd={jd}
+              playing={playing}
+              daysPerSecond={daysPerSecond}
+              onTogglePlay={() => setPlaying((value) => !value)}
+              onSpeed={setDaysPerSecond}
+              onSeek={seek}
+              onNow={goNow}
+              onLive={goLive}
+              onClose={() => setTimeOpen(false)}
+            />
+          ) : null}
         </footer>
       </div>
 

@@ -7,20 +7,24 @@ import {
 } from "three";
 import starsRaw from "../../data/stars6.json";
 import { raDecToUnit } from "../frames/equatorial";
+import { starMotionVector } from "../frames/properMotion";
 
 /**
  * The naked-eye sky as direction-only points, drawn first with depth testing
- * off: a true skybox that never parallaxes, because the camera stays at the
- * floating origin.
+ * off: a true skybox that never parallaxes at the origin, because the camera
+ * always sits at the floating origin.
  *
- * Stars scintillate (twinkle) with a per-star phase and frequency. The
- * amplitude is a uniform so it can be disabled for reduced-motion users.
+ * Stars move for real: HYG proper motions are applied in the vertex shader as
+ * a tangent velocity over time, and annual parallax shifts them against the
+ * observer's position in AU. Twinkle (scintillation) is a separate, toggleable
+ * visual layer with per-star phase and frequency.
  */
 
 /** Scene units are arbitrary at this radius: only the direction matters. */
 const SKY_RADIUS_UNITS = 10_000;
 
-type StarRecord = [ra: number, dec: number, mag: number, bv: number];
+/** [ra, dec, mag, bv, pmRaMasYr, pmDecMasYr, distPc] */
+type StarRecord = readonly number[];
 
 /** Approximate blackbody tint from the B-V color index. */
 const COLOR_RAMP: { bv: number; rgb: [number, number, number] }[] = [
@@ -54,57 +58,82 @@ function bvToRgb(bv: number): [number, number, number] {
 
 export interface StarLayer {
   points: Points;
-  maxCount: number;
+  readonly maxCount: number;
   /** Advance the scintillation clock, in seconds. */
   setTime(seconds: number): void;
   /** 0 disables twinkle entirely (reduced motion), 1 is the designed amplitude. */
   setTwinkle(amount: number): void;
+  /** Years since the J2000 catalog epoch, for proper motion. */
+  setYears(years: number): void;
+  /** Observer position in AU (equatorial frame), for annual parallax. */
+  setObserver(x: number, y: number, z: number): void;
+  /** Swap in a denser catalog (the desktop quality tier) without a reload. */
+  setCatalog(stars: ReadonlyArray<StarRecord>, magLimit: number): void;
 }
 
 export function createStarLayer(pixelRatio: number): StarLayer {
-  const stars = starsRaw.stars as StarRecord[];
-  const positions = new Float32Array(stars.length * 3);
-  const sizes = new Float32Array(stars.length);
-  const colors = new Float32Array(stars.length * 3);
-  const twinkle = new Float32Array(stars.length);
-  const magLimit = starsRaw.magLimit;
-
-  stars.forEach(([ra, dec, mag, bv], index) => {
-    const unit = raDecToUnit(ra, dec).scale(SKY_RADIUS_UNITS);
-    positions[index * 3] = unit.x;
-    positions[index * 3 + 1] = unit.y;
-    positions[index * 3 + 2] = unit.z;
-    // Brighter stars draw larger; catalog sorted brightest-first lets a quality
-    // tier simply lower the draw range.
-    sizes[index] = Math.max(0.7, Math.min(4.6, 0.7 + (magLimit - mag) * 0.55));
-    const [r, g, b] = bvToRgb(bv);
-    colors[index * 3] = r;
-    colors[index * 3 + 1] = g;
-    colors[index * 3 + 2] = b;
-    // Deterministic pseudo-random phase per star index.
-    twinkle[index] = (Math.sin(index * 12.9898) * 43758.5453) % 1;
-    twinkle[index] = Math.abs(twinkle[index]);
-  });
-
   const geometry = new BufferGeometry();
-  geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
-  geometry.setAttribute("aSize", new Float32BufferAttribute(sizes, 1));
-  geometry.setAttribute("aColor", new Float32BufferAttribute(colors, 3));
-  geometry.setAttribute("aTwinkle", new Float32BufferAttribute(twinkle, 1));
+  let count = 0;
+
+  const applyCatalog = (stars: ReadonlyArray<StarRecord>, magLimit: number): void => {
+    const positions = new Float32Array(stars.length * 3);
+    const sizes = new Float32Array(stars.length);
+    const colors = new Float32Array(stars.length * 3);
+    const twinkle = new Float32Array(stars.length);
+    const motion = new Float32Array(stars.length * 3);
+    const parallax = new Float32Array(stars.length);
+    stars.forEach((star, index) => {
+      const [ra, dec, mag, bv, pmRa, pmDec, distPc] = star;
+      const unit = raDecToUnit(ra, dec).scale(SKY_RADIUS_UNITS);
+      positions[index * 3] = unit.x;
+      positions[index * 3 + 1] = unit.y;
+      positions[index * 3 + 2] = unit.z;
+      // Brighter stars draw larger; catalogs are sorted brightest-first so a
+      // quality tier can also lower the draw range.
+      sizes[index] = Math.max(0.7, Math.min(4.6, 0.7 + (magLimit - mag) * 0.55));
+      const [r, g, b] = bvToRgb(bv);
+      colors[index * 3] = r;
+      colors[index * 3 + 1] = g;
+      colors[index * 3 + 2] = b;
+      // Deterministic pseudo-random phase per star index.
+      twinkle[index] = Math.abs((Math.sin(index * 12.9898) * 43758.5453) % 1);
+      const velocity = starMotionVector(ra, dec, pmRa ?? 0, pmDec ?? 0);
+      motion[index * 3] = velocity.x;
+      motion[index * 3 + 1] = velocity.y;
+      motion[index * 3 + 2] = velocity.z;
+      parallax[index] = distPc && distPc > 0 ? 1 / distPc : 0;
+    });
+    geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
+    geometry.setAttribute("aSize", new Float32BufferAttribute(sizes, 1));
+    geometry.setAttribute("aColor", new Float32BufferAttribute(colors, 3));
+    geometry.setAttribute("aTwinkle", new Float32BufferAttribute(twinkle, 1));
+    geometry.setAttribute("aMotion", new Float32BufferAttribute(motion, 3));
+    geometry.setAttribute("aParallax", new Float32BufferAttribute(parallax, 1));
+    geometry.setDrawRange(0, stars.length);
+    count = stars.length;
+  };
+
+  applyCatalog(starsRaw.stars, starsRaw.magLimit);
 
   const material = new ShaderMaterial({
     uniforms: {
       uPixelRatio: { value: pixelRatio },
       uTime: { value: 0 },
       uTwinkle: { value: 1 },
+      uYears: { value: 0 },
+      uObserverAu: { value: { x: 0, y: 0, z: 0 } },
     },
     vertexShader: `
       uniform float uPixelRatio;
       uniform float uTime;
       uniform float uTwinkle;
+      uniform float uYears;
+      uniform vec3 uObserverAu;
       attribute float aSize;
       attribute vec3 aColor;
       attribute float aTwinkle;
+      attribute vec3 aMotion;
+      attribute float aParallax;
       varying vec3 vColor;
       varying float vBrightness;
       void main() {
@@ -112,7 +141,17 @@ export function createStarLayer(pixelRatio: number): StarLayer {
         float phase = aTwinkle * 6.28318;
         float speed = 1.7 + aTwinkle * 2.6;
         vBrightness = 1.0 - uTwinkle * 0.38 * (0.5 + 0.5 * sin(uTime * speed + phase));
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+
+        vec3 dir = normalize(position);
+        // Proper motion: tangent velocity in radians/year.
+        vec3 moved = dir + aMotion * uYears;
+        // Annual parallax: the observer's displacement perpendicular to the
+        // line of sight, scaled by 1/distance (arcsec) and AU-to-radians.
+        vec3 observerTangent = uObserverAu - dot(uObserverAu, dir) * dir;
+        moved += observerTangent * aParallax * 4.8481368e-6;
+
+        vec3 finalDir = normalize(moved);
+        gl_Position = projectionMatrix * viewMatrix * vec4(finalDir * 10000.0, 1.0);
         gl_PointSize = aSize * uPixelRatio;
       }
     `,
@@ -138,12 +177,23 @@ export function createStarLayer(pixelRatio: number): StarLayer {
   points.frustumCulled = false;
   return {
     points,
-    maxCount: stars.length,
+    get maxCount() {
+      return count;
+    },
     setTime(seconds: number) {
       material.uniforms.uTime.value = seconds;
     },
     setTwinkle(amount: number) {
       material.uniforms.uTwinkle.value = amount;
+    },
+    setYears(years: number) {
+      material.uniforms.uYears.value = years;
+    },
+    setObserver(x: number, y: number, z: number) {
+      material.uniforms.uObserverAu.value = { x, y, z };
+    },
+    setCatalog(stars: ReadonlyArray<StarRecord>, magLimit: number) {
+      applyCatalog(stars, magLimit);
     },
   };
 }

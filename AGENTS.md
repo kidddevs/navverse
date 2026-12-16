@@ -11,6 +11,7 @@ Internal engineering notes for Navverse. Buyer-facing docs do not belong here.
 - `node scripts/fetch-ephemeris.mjs` - refresh JPL Horizons tables (skips bodies already on disk; `EPH_FORCE=1` refetches)
 - `npm run stars` - rebuild `src/data/stars6.json` / `stars8.json` from `data/raw`
 - `node scripts/mobile-check.mjs` - 390x844 Chrome emulation audit (dev server must be running)
+- `node scripts/compress-ephemeris.mjs` - decimate ephemerides; verifies interpolation error against full tables in `data/raw/ephemeris-full`
 
 ## Architecture rules
 

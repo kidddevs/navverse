@@ -12,6 +12,7 @@ interface InfoPanelProps {
 export function InfoPanel({ bodyId, tick, onSelect, onClose }: InfoPanelProps) {
   const body = BODIES[bodyId];
   const parent = body.parent ?? body.moonOrbit?.parent;
+  const moons = Object.values(BODIES).filter((candidate) => candidate.parent === bodyId || candidate.moonOrbit?.parent === bodyId);
   return (
     <section className="panel info-panel" aria-label={`About ${body.name}`}>
       <header className="info-head">
@@ -65,6 +66,16 @@ export function InfoPanel({ bodyId, tick, onSelect, onClose }: InfoPanelProps) {
           </div>
         ))}
       </dl>
+      {moons.length > 0 ? (
+        <div className="info-moons">
+          <span className="info-moons-label">Moons</span>
+          {moons.map((moon) => (
+            <button key={moon.id} type="button" className="link-button" onClick={() => onSelect(moon.id)}>
+              {moon.name}
+            </button>
+          ))}
+        </div>
+      ) : null}
       <h3>Worth knowing</h3>
       <ul className="info-facts">
         {body.facts.map((fact) => (

@@ -89,6 +89,10 @@ export interface BodyInfo {
   /** IAU pole direction, for orienting rings and other equatorial features. */
   poleRaDeg?: number;
   poleDecDeg?: number;
+  /** Sidereal rotation period in days. Negative means retrograde. */
+  rotationPeriodDays?: number;
+  /** Sidereal orbital period in days, used to draw orbit paths. */
+  orbitalPeriodDays?: number;
   cometOrbit?: CometOrbit;
   stats: BodyStat[];
   facts: string[];
@@ -104,6 +108,9 @@ export const BODIES: Record<BodyId, BodyInfo> = {
     tagline: "The star that anchors everything",
     radiusKm: 695_700,
     color: "#fff3cf",
+    poleRaDeg: 286.13,
+    poleDecDeg: 63.87,
+    rotationPeriodDays: 25.38,
     stats: [
       stat("Radius", "695,700 km"),
       stat("Mass", "1.989 × 10³⁰ kg"),
@@ -126,6 +133,10 @@ export const BODIES: Record<BodyId, BodyInfo> = {
     tagline: "The swift, scorched smallest planet",
     radiusKm: 2_439.7,
     color: "#9c9186",
+    poleRaDeg: 281.01,
+    poleDecDeg: 61.42,
+    rotationPeriodDays: 58.646,
+    orbitalPeriodDays: 87.969,
     stats: [
       stat("Radius", "2,439.7 km"),
       stat("Year", "88 days"),
@@ -148,6 +159,10 @@ export const BODIES: Record<BodyId, BodyInfo> = {
     tagline: "Earth's twin gone wrong",
     radiusKm: 6_051.8,
     color: "#e8c88a",
+    poleRaDeg: 272.76,
+    poleDecDeg: 67.16,
+    rotationPeriodDays: -243.025,
+    orbitalPeriodDays: 224.701,
     stats: [
       stat("Radius", "6,051.8 km"),
       stat("Year", "225 days"),
@@ -170,6 +185,10 @@ export const BODIES: Record<BodyId, BodyInfo> = {
     tagline: "The only known living world",
     radiusKm: 6_371.0,
     color: "#3f7fd4",
+    poleRaDeg: 0,
+    poleDecDeg: 90,
+    rotationPeriodDays: 0.9972696,
+    orbitalPeriodDays: 365.256,
     stats: [
       stat("Radius", "6,371 km"),
       stat("Year", "365.25 days"),
@@ -193,6 +212,8 @@ export const BODIES: Record<BodyId, BodyInfo> = {
     radiusKm: 1_737.4,
     color: "#cfcfcf",
     parent: "earth",
+    rotationPeriodDays: 27.3217,
+    orbitalPeriodDays: 27.3217,
     stats: [
       stat("Radius", "1,737.4 km"),
       stat("Distance", "384,400 km"),
@@ -215,6 +236,10 @@ export const BODIES: Record<BodyId, BodyInfo> = {
     tagline: "The rusty world we keep coming back to",
     radiusKm: 3_389.5,
     color: "#c1440e",
+    poleRaDeg: 317.68,
+    poleDecDeg: 52.89,
+    rotationPeriodDays: 1.02595676,
+    orbitalPeriodDays: 686.98,
     stats: [
       stat("Radius", "3,389.5 km"),
       stat("Year", "687 days"),
@@ -277,6 +302,10 @@ export const BODIES: Record<BodyId, BodyInfo> = {
     tagline: "The giant that shapes the solar system",
     radiusKm: 69_911,
     color: "#d8b48d",
+    poleRaDeg: 268.06,
+    poleDecDeg: 64.5,
+    rotationPeriodDays: 0.41354,
+    orbitalPeriodDays: 4332.589,
     stats: [
       stat("Radius", "69,911 km"),
       stat("Year", "11.86 years"),
@@ -384,6 +413,8 @@ export const BODIES: Record<BodyId, BodyInfo> = {
     color: "#e3cfa5",
     poleRaDeg: 40.589,
     poleDecDeg: 83.537,
+    rotationPeriodDays: 0.44401,
+    orbitalPeriodDays: 10759.22,
     stats: [
       stat("Radius", "58,232 km"),
       stat("Year", "29.46 years"),
@@ -547,6 +578,8 @@ export const BODIES: Record<BodyId, BodyInfo> = {
     color: "#9fe3e6",
     poleRaDeg: 257.311,
     poleDecDeg: -15.175,
+    rotationPeriodDays: -0.71833,
+    orbitalPeriodDays: 30688.5,
     stats: [
       stat("Radius", "25,362 km"),
       stat("Year", "84 years"),
@@ -666,6 +699,10 @@ export const BODIES: Record<BodyId, BodyInfo> = {
     tagline: "The windy blue frontier",
     radiusKm: 24_622,
     color: "#4a6fe0",
+    poleRaDeg: 299.36,
+    poleDecDeg: 43.46,
+    rotationPeriodDays: 0.67125,
+    orbitalPeriodDays: 60182,
     stats: [
       stat("Radius", "24,622 km"),
       stat("Year", "164.8 years"),
@@ -709,6 +746,10 @@ export const BODIES: Record<BodyId, BodyInfo> = {
     tagline: "The Kuiper Belt's famous dwarf planet",
     radiusKm: 1_188.3,
     color: "#cbb59e",
+    poleRaDeg: 132.99,
+    poleDecDeg: -6.16,
+    rotationPeriodDays: -6.3872,
+    orbitalPeriodDays: 90560,
     stats: [
       stat("Radius", "1,188.3 km"),
       stat("Year", "248 years"),

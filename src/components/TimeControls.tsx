@@ -19,6 +19,7 @@ interface TimeControlsProps {
   onSeek: (jd: number) => void;
   onNow: () => void;
   onLive: () => void;
+  onClose: () => void;
 }
 
 export function TimeControls({
@@ -30,6 +31,7 @@ export function TimeControls({
   onSeek,
   onNow,
   onLive,
+  onClose,
 }: TimeControlsProps) {
   return (
     <div className="panel time-bar">
@@ -41,6 +43,9 @@ export function TimeControls({
           </button>
           <button type="button" className="pill" onClick={onLive} title="Follow real time">
             Live
+          </button>
+          <button type="button" className="icon-button" onClick={onClose} aria-label="Close time controls">
+            ×
           </button>
         </div>
       </div>
@@ -61,6 +66,7 @@ export function TimeControls({
           onClick={onTogglePlay}
           aria-label={playing ? "Pause time" : "Play time"}
           aria-pressed={playing}
+          aria-keyshortcuts="Space"
         >
           {playing ? "❚❚" : "▶"}
         </button>
