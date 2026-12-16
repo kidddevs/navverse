@@ -77,6 +77,8 @@ const BODY_TEXTURES: Partial<Record<BodyId, string>> = {
   neptune: neptuneTextureUrl,
 };
 const MAX_DISTANCE_M = 1e13;
+/** Below this distance in free space, zoom turns into forward flight. */
+const FLY_THRESHOLD_M = 1e6;
 const TWEEN_MS = 1200;
 const AU_M = 149_597_870_700;
 
@@ -298,7 +300,7 @@ export class NavverseScene {
   private zoomAt(factor: number, ndcX = 0, ndcY = 0): void {
     this.cancelTween();
     const current = this.distanceM;
-    const next = clamp(current * factor, this.minDistanceFor(this.lock), MAX_DISTANCE_M);
+    let next = clamp(current * factor, this.minDistanceFor(this.lock), MAX_DISTANCE_M);
     if (this.lock) {
       this.distanceM = next;
       return;
@@ -314,6 +316,13 @@ export class NavverseScene {
         .scale(ndcX * halfWidth)
         .add(up.scale(ndcY * halfHeight));
       this.freeTarget = this.freeTarget.add(cursorOffset.scale(travelled));
+    }
+    // Keep zooming in and you fly forward: the orbit center advances along the
+    // view axis instead of the camera stalling at a point.
+    if (factor < 1 && next < FLY_THRESHOLD_M) {
+      const forward = this.focusPos.sub(this.eye).normalize();
+      this.freeTarget = this.freeTarget.add(forward.scale(FLY_THRESHOLD_M - next));
+      next = FLY_THRESHOLD_M;
     }
     this.distanceM = next;
   }
@@ -340,7 +349,7 @@ export class NavverseScene {
     this.disposed = true;
     cancelAnimationFrame(this.raf);
     this.resizeObserver.disconnect();
-    const el = this.renderer.domElement;
+    const el = this.container;
     el.removeEventListener("pointerdown", this.onPointerDown);
     el.removeEventListener("pointermove", this.onPointerMove);
     el.removeEventListener("pointerup", this.onPointerUp);
@@ -375,7 +384,7 @@ export class NavverseScene {
       }
     });
     this.renderer.dispose();
-    el.remove();
+    this.renderer.domElement.remove();
     this.labelContainer.remove();
   }
 
@@ -1029,7 +1038,9 @@ export class NavverseScene {
   // --------------------------------------------------------------------- input
 
   private attachInput(): void {
-    const el = this.renderer.domElement;
+    // The container, not just the canvas: labels are buttons on top of the
+    // canvas, and a wheel over the Sun's own label must still zoom.
+    const el = this.container;
     el.style.touchAction = "none";
     el.addEventListener("pointerdown", this.onPointerDown);
     el.addEventListener("pointermove", this.onPointerMove);
@@ -1040,7 +1051,7 @@ export class NavverseScene {
   }
 
   private onPointerDown = (event: PointerEvent): void => {
-    this.renderer.domElement.setPointerCapture(event.pointerId);
+    this.container.setPointerCapture(event.pointerId);
     this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (this.pointers.size === 2) this.pinchDistance = this.pointerSpread();
     this.dragging = this.pointers.size === 1;
@@ -1057,7 +1068,7 @@ export class NavverseScene {
       const spread = this.pointerSpread();
       if (this.pinchDistance > 0 && spread > 0) {
         const [a, b] = [...this.pointers.values()];
-        const rect = this.renderer.domElement.getBoundingClientRect();
+        const rect = this.container.getBoundingClientRect();
         const ndcX = (((a.x + b.x) / 2 - rect.left) / rect.width) * 2 - 1;
         const ndcY = -(((a.y + b.y) / 2 - rect.top) / rect.height) * 2 + 1;
         this.zoomAt(this.pinchDistance / spread, ndcX, ndcY);
@@ -1090,14 +1101,14 @@ export class NavverseScene {
     const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1);
     const sensitivity = event.ctrlKey ? 0.0045 : 0.0016;
     const factor = Math.exp(clamp(pixels, -240, 240) * sensitivity);
-    const rect = this.renderer.domElement.getBoundingClientRect();
+    const rect = this.container.getBoundingClientRect();
     const ndcX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
     const ndcY = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
     this.zoomAt(factor, ndcX, ndcY);
   };
 
   private onDoubleClick = (event: MouseEvent): void => {
-    const rect = this.renderer.domElement.getBoundingClientRect();
+    const rect = this.container.getBoundingClientRect();
     const ndcX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
     const ndcY = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
     this.zoomAt(0.55, ndcX, ndcY);
