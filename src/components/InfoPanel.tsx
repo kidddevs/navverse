@@ -6,9 +6,10 @@ interface InfoPanelProps {
   bodyId: BodyId;
   tick: TickInfo | null;
   onSelect: (id: BodyId) => void;
+  onClose: () => void;
 }
 
-export function InfoPanel({ bodyId, tick, onSelect }: InfoPanelProps) {
+export function InfoPanel({ bodyId, tick, onSelect, onClose }: InfoPanelProps) {
   const body = BODIES[bodyId];
   const parent = body.parent ?? body.moonOrbit?.parent;
   return (
@@ -21,11 +22,16 @@ export function InfoPanel({ bodyId, tick, onSelect }: InfoPanelProps) {
             {parent ? ` · orbits ${BODIES[parent].name}` : ""}
           </p>
         </div>
-        {parent ? (
-          <button type="button" className="link-button" onClick={() => onSelect(parent)}>
-            Visit {BODIES[parent].name}
+        <div className="info-head-actions">
+          {parent ? (
+            <button type="button" className="link-button" onClick={() => onSelect(parent)}>
+              Visit {BODIES[parent].name}
+            </button>
+          ) : null}
+          <button type="button" className="icon-button" onClick={onClose} aria-label="Close info panel">
+            ×
           </button>
-        ) : null}
+        </div>
       </header>
       <p className="info-tagline">{body.tagline}</p>
       {tick ? (
@@ -47,6 +53,7 @@ export function InfoPanel({ bodyId, tick, onSelect }: InfoPanelProps) {
       {tick ? (
         <p className="info-live-extra">
           Apparent diameter {formatAngularDiameter(tick.angularDiameterRad)}
+          {tick.illumination !== null ? ` · ${Math.round(tick.illumination * 100)}% illuminated` : ""}
           {tick.distanceEarthM !== null ? ` · ${formatDistance(tick.distanceEarthM)} from Earth` : ""}
         </p>
       ) : null}

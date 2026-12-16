@@ -30,7 +30,15 @@ import {
 
 import earthCloudsUrl from "../../assets/textures/earth_clouds.png";
 import earthTextureUrl from "../../assets/textures/earth_day.jpg";
+import earthLightsUrl from "../../assets/textures/earth_lights.png";
 import moonTextureUrl from "../../assets/textures/moon.jpg";
+import jupiterTextureUrl from "../../assets/textures/planet_jupiter.jpg";
+import marsTextureUrl from "../../assets/textures/planet_mars.jpg";
+import mercuryTextureUrl from "../../assets/textures/planet_mercury.jpg";
+import neptuneTextureUrl from "../../assets/textures/planet_neptune.jpg";
+import saturnTextureUrl from "../../assets/textures/planet_saturn.jpg";
+import uranusTextureUrl from "../../assets/textures/planet_uranus.jpg";
+import venusTextureUrl from "../../assets/textures/planet_venus_surface.jpg";
 import { BODIES, BodyId, BodyInfo } from "../../data/bodies";
 import {
   EPHEMERIS_END_JD,
@@ -38,7 +46,7 @@ import {
   bodyPositionMeters,
 } from "../ephemeris/solarSystem";
 import { eclipticToEquatorial, greenwichMeanSiderealTimeDeg, raDecToUnit } from "../frames/equatorial";
-import { DEG2RAD, angularDiameter, clamp } from "../math/angles";
+import { DEG2RAD, RAD2DEG, angularDiameter, clamp } from "../math/angles";
 import { Vec3d } from "../math/vec3d";
 import { jdNow, jdUtcToTt } from "../time/julian";
 import { createBodyGeometry } from "./bodyGeometry";
@@ -55,6 +63,18 @@ const KM_PER_UNIT = 1_000;
 
 /** In "map" mode distant bodies never get smaller than this angular radius. */
 const MIN_ANGULAR_RADIUS_RAD = 0.0025;
+
+/** Equirectangular surface maps, keyed by body. Earth is special-cased. */
+const BODY_TEXTURES: Partial<Record<BodyId, string>> = {
+  moon: moonTextureUrl,
+  mercury: mercuryTextureUrl,
+  venus: venusTextureUrl,
+  mars: marsTextureUrl,
+  jupiter: jupiterTextureUrl,
+  saturn: saturnTextureUrl,
+  uranus: uranusTextureUrl,
+  neptune: neptuneTextureUrl,
+};
 const MAX_DISTANCE_M = 1e13;
 const TWEEN_MS = 1200;
 const AU_M = 149_597_870_700;
@@ -70,6 +90,10 @@ export interface TickInfo {
   distanceEarthM: number | null;
   /** Apparent angular diameter of the focused body from the camera, radians. */
   angularDiameterRad: number;
+  /** Illuminated fraction of the focused body as seen from the camera (null for the Sun and Earth). */
+  illumination: number | null;
+  /** Near Sun-Moon-Earth alignment, i.e. eclipse geometry. */
+  event: "solar-eclipse" | "lunar-eclipse" | null;
   fps: number;
 }
 
@@ -86,6 +110,7 @@ interface BodyView {
   orbitRing?: LineLoop;
   glow?: Sprite;
   atmosphere?: ShaderMaterial;
+  surface?: ShaderMaterial;
   clouds?: Mesh;
   coma?: Sprite;
   ionTail?: Mesh;
@@ -119,7 +144,12 @@ export class NavverseScene {
 
   private jd = 0;
   private playing = true;
-  private daysPerSecond = 1;
+  /** Real time by default: one simulated second per wall-clock second. */
+  private daysPerSecond = 1 / 86400;
+  private labelsVisible = true;
+  private dragging = false;
+  private dragVelocity = { x: 0, y: 0 };
+  private lastPointerMs = 0;
   private focus: BodyId = "sun";
   private scaleMode: ScaleMode = "map";
   private yaw = 0.9;
@@ -208,6 +238,10 @@ export class NavverseScene {
     this.scaleMode = mode;
   }
 
+  setLabelsVisible(visible: boolean): void {
+    this.labelsVisible = visible;
+  }
+
   /** Zoom by a multiplicative factor (keyboard shortcuts, HUD buttons). */
   zoomBy(factor: number): void {
     this.setDistance(this.distanceM * factor);
@@ -241,6 +275,7 @@ export class NavverseScene {
     el.removeEventListener("pointerup", this.onPointerUp);
     el.removeEventListener("pointercancel", this.onPointerUp);
     el.removeEventListener("wheel", this.onWheel);
+    el.removeEventListener("dblclick", this.onDoubleClick);
     for (const view of this.views.values()) {
       const material = view.mesh.material as Material & { map?: { dispose(): void } | null };
       material.map?.dispose();
@@ -251,6 +286,10 @@ export class NavverseScene {
       view.glow?.material.dispose();
       view.coma?.material.map?.dispose();
       view.coma?.material.dispose();
+      const surfaceTextures = [view.surface?.uniforms.uDayMap.value, view.surface?.uniforms.uNightMap.value];
+      for (const texture of surfaceTextures) {
+        (texture as { dispose?: () => void } | null)?.dispose?.();
+      }
       const clouds = view.mesh.userData.clouds as Mesh | undefined;
       (clouds?.material as MeshStandardMaterial | undefined)?.alphaMap?.dispose();
       view.label.remove();
@@ -295,17 +334,19 @@ export class NavverseScene {
       this.views.set(id, view);
 
       if (id === "saturn" || id === "uranus") this.addPlanetRing(mesh, id);
-      if (info.texture) this.loadTexture(mesh, info);
       if (id === "earth") {
+        this.addEarthSurface(mesh, view);
         this.addClouds(mesh);
         this.addAtmosphere(mesh, view);
+      } else {
+        const textureUrl = BODY_TEXTURES[id];
+        if (textureUrl) this.loadTexture(mesh, textureUrl);
       }
       if (info.kind === "comet") this.addCometVisuals(view);
     }
   }
 
-  private loadTexture(mesh: Mesh, info: BodyInfo): void {
-    const url = info.texture === "earth" ? earthTextureUrl : moonTextureUrl;
+  private loadTexture(mesh: Mesh, url: string): void {
     const material = mesh.material as MeshStandardMaterial;
     new TextureLoader().load(url, (texture) => {
       texture.colorSpace = SRGBColorSpace;
@@ -313,6 +354,59 @@ export class NavverseScene {
       material.map = texture;
       material.color.set(0xffffff);
       material.needsUpdate = true;
+    });
+  }
+
+  /**
+   * Earth's surface: real Blue Marble imagery by day, city lights by night,
+   * blended across the terminator from the actual Sun direction.
+   */
+  private addEarthSurface(earthMesh: Mesh, view: BodyView): void {
+    const material = new ShaderMaterial({
+      uniforms: {
+        uDayMap: { value: null },
+        uNightMap: { value: null },
+        uSunDirection: { value: new Vector3(1, 0, 0) },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        varying vec3 vWorldNormal;
+        void main() {
+          vUv = uv;
+          vWorldNormal = normalize(mat3(modelMatrix) * normal);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D uDayMap;
+        uniform sampler2D uNightMap;
+        uniform vec3 uSunDirection;
+        varying vec2 vUv;
+        varying vec3 vWorldNormal;
+        void main() {
+          vec3 n = normalize(vWorldNormal);
+          float sun = dot(n, uSunDirection);
+          float day = smoothstep(-0.12, 0.25, sun);
+          vec3 dayColor = texture2D(uDayMap, vUv).rgb * (0.06 + 0.94 * max(sun, 0.0));
+          vec3 nightColor = texture2D(uNightMap, vUv).rgb * (1.0 - day) * 1.15;
+          gl_FragColor = vec4(dayColor + nightColor, 1.0);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }
+      `,
+    });
+    (earthMesh.material as Material).dispose();
+    earthMesh.material = material;
+    view.surface = material;
+    const loader = new TextureLoader();
+    loader.load(earthTextureUrl, (texture) => {
+      texture.colorSpace = SRGBColorSpace;
+      texture.anisotropy = 4;
+      material.uniforms.uDayMap.value = texture;
+    });
+    loader.load(earthLightsUrl, (texture) => {
+      texture.colorSpace = SRGBColorSpace;
+      material.uniforms.uNightMap.value = texture;
     });
   }
 
@@ -609,12 +703,11 @@ export class NavverseScene {
       const clouds = earth.mesh.userData.clouds as Mesh | undefined;
       // Continuous slow drift: no seam when the simulated day rolls over.
       if (clouds) clouds.rotation.z = this.reducedMotion ? 0 : Math.sin(this.jd * 0.7) * 0.03;
-      if (earth.atmosphere) {
-        const sunRender = this.views.get("sun")?.mesh.position;
-        if (sunRender) {
-          const sunDir = new Vector3().subVectors(sunRender, earth.mesh.position).normalize();
-          earth.atmosphere.uniforms.uSunDirection.value.copy(sunDir);
-        }
+      const sunRender = this.views.get("sun")?.mesh.position;
+      if (sunRender) {
+        const sunDir = new Vector3().subVectors(sunRender, earth.mesh.position).normalize();
+        earth.atmosphere?.uniforms.uSunDirection.value.copy(sunDir);
+        earth.surface?.uniforms.uSunDirection.value.copy(sunDir);
       }
     }
 
@@ -673,6 +766,10 @@ export class NavverseScene {
   // -------------------------------------------------------------------- labels
 
   private updateLabels(): void {
+    if (!this.labelsVisible) {
+      for (const view of this.views.values()) view.label.classList.add("is-hidden");
+      return;
+    }
     const width = this.container.clientWidth;
     const height = this.container.clientHeight;
     const projected = new Vector3();
@@ -721,6 +818,19 @@ export class NavverseScene {
     }
 
     this.starLayer.setTime(nowMs / 1000);
+
+    // Inertial orbit after a drag, like a map that keeps gliding.
+    if (!this.dragging && !this.tween) {
+      const elapsedMs = dt * 1000;
+      const decay = Math.exp(-elapsedMs / 280);
+      this.yaw += this.dragVelocity.x * elapsedMs;
+      this.pitch = clamp(this.pitch + this.dragVelocity.y * elapsedMs, -1.55, 1.55);
+      this.dragVelocity.x *= decay;
+      this.dragVelocity.y *= decay;
+      if (Math.abs(this.dragVelocity.x) < 1e-6) this.dragVelocity.x = 0;
+      if (Math.abs(this.dragVelocity.y) < 1e-6) this.dragVelocity.y = 0;
+    }
+
     this.updateCamera(nowMs);
     this.updateBodies();
     this.updateLabels();
@@ -741,12 +851,33 @@ export class NavverseScene {
       const targetPos = this.worldPositions.get(target) ?? this.focusPos;
       const distanceM = this.eye.distanceTo(targetPos);
       const earthPos = this.worldPositions.get("earth");
+      const moonPos = this.worldPositions.get("moon");
       const radiusM = BODIES[target].radiusKm * 1000;
+
+      let illumination: number | null = null;
+      if (target !== "sun" && target !== "earth") {
+        const toSun = targetPos.scale(-1).normalize();
+        const toEye = this.eye.sub(targetPos).normalize();
+        illumination = (1 + clamp(toSun.dot(toEye), -1, 1)) / 2;
+      }
+
+      // Eclipse geometry: the Moon close to the Sun (or opposite it) as seen from Earth.
+      let event: TickInfo["event"] = null;
+      if (moonPos && earthPos) {
+        const moonDir = moonPos.sub(earthPos).normalize();
+        const sunDir = earthPos.scale(-1).normalize();
+        const separationDeg = Math.acos(clamp(moonDir.dot(sunDir), -1, 1)) * RAD2DEG;
+        if (separationDeg < 0.55) event = "solar-eclipse";
+        else if (separationDeg > 179.35) event = "lunar-eclipse";
+      }
+
       this.callbacks.onTick({
         distanceM,
         distanceSunM: targetPos.length(),
         distanceEarthM: target === "earth" || !earthPos ? null : targetPos.distanceTo(earthPos),
         angularDiameterRad: angularDiameter(radiusM, distanceM),
+        illumination,
+        event,
         fps: this.fps,
       });
     }
@@ -762,12 +893,17 @@ export class NavverseScene {
     el.addEventListener("pointerup", this.onPointerUp);
     el.addEventListener("pointercancel", this.onPointerUp);
     el.addEventListener("wheel", this.onWheel, { passive: false });
+    el.addEventListener("dblclick", this.onDoubleClick);
   }
 
   private onPointerDown = (event: PointerEvent): void => {
     this.renderer.domElement.setPointerCapture(event.pointerId);
     this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (this.pointers.size === 2) this.pinchDistance = this.pointerSpread();
+    this.dragging = this.pointers.size === 1;
+    this.dragVelocity.x = 0;
+    this.dragVelocity.y = 0;
+    this.lastPointerMs = event.timeStamp;
   };
 
   private onPointerMove = (event: PointerEvent): void => {
@@ -793,16 +929,29 @@ export class NavverseScene {
     this.cancelTween();
     this.yaw -= dx * 0.005;
     this.pitch = clamp(this.pitch + dy * 0.005, -1.55, 1.55);
+    const elapsedMs = Math.max(event.timeStamp - this.lastPointerMs, 8);
+    this.dragVelocity.x = (-dx * 0.005) / elapsedMs;
+    this.dragVelocity.y = (dy * 0.005) / elapsedMs;
+    this.lastPointerMs = event.timeStamp;
   };
 
   private onPointerUp = (event: PointerEvent): void => {
     this.pointers.delete(event.pointerId);
     if (this.pointers.size < 2) this.pinchDistance = 0;
+    this.dragging = this.pointers.size > 0;
   };
 
   private onWheel = (event: WheelEvent): void => {
     event.preventDefault();
-    this.setDistance(this.distanceM * Math.exp(event.deltaY * 0.0012));
+    // Normalize line/page deltas, and treat trackpad pinch (ctrl+wheel) as a
+    // stronger zoom, the way map apps do.
+    const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1);
+    const sensitivity = event.ctrlKey ? 0.0045 : 0.0016;
+    this.setDistance(this.distanceM * Math.exp(clamp(pixels, -240, 240) * sensitivity));
+  };
+
+  private onDoubleClick = (): void => {
+    this.zoomBy(0.55);
   };
 
   private pointerSpread(): number {

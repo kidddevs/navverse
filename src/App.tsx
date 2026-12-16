@@ -9,14 +9,19 @@ import { EPHEMERIS_END_JD, EPHEMERIS_START_JD } from "./engine/ephemeris/solarSy
 import { clamp } from "./engine/math/angles";
 import { jdNow } from "./engine/time/julian";
 
+const ONE_HOUR_PER_SECOND = 1 / 24;
+const REAL_TIME = 1 / 86400;
+
 export default function App() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const sceneRef = useRef<NavverseScene | null>(null);
   const [jd, setJd] = useState(() => clamp(jdNow(), EPHEMERIS_START_JD + 2, EPHEMERIS_END_JD - 2));
   const [playing, setPlaying] = useState(true);
-  const [daysPerSecond, setDaysPerSecond] = useState(1);
+  const [daysPerSecond, setDaysPerSecond] = useState(ONE_HOUR_PER_SECOND);
   const [focus, setFocus] = useState<BodyId>("sun");
   const [scaleMode, setScaleMode] = useState<ScaleMode>("map");
+  const [labelsVisible, setLabelsVisible] = useState(true);
+  const [infoOpen, setInfoOpen] = useState(true);
   const [tick, setTick] = useState<TickInfo | null>(null);
   const [browserOpen, setBrowserOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -30,6 +35,10 @@ export default function App() {
       onTick: setTick,
     });
     sceneRef.current = scene;
+    if (import.meta.env.DEV) {
+      // Test hook: lets browser verification read shader/engine state in dev.
+      (window as unknown as { __navverse?: NavverseScene }).__navverse = scene;
+    }
     return () => {
       scene.dispose();
       sceneRef.current = null;
@@ -48,6 +57,10 @@ export default function App() {
     sceneRef.current?.setScaleMode(scaleMode);
   }, [scaleMode]);
 
+  useEffect(() => {
+    sceneRef.current?.setLabelsVisible(labelsVisible);
+  }, [labelsVisible]);
+
   const seek = useCallback((nextJd: number) => {
     const clamped = clamp(nextJd, EPHEMERIS_START_JD + 1, EPHEMERIS_END_JD - 1);
     setJd(clamped);
@@ -57,6 +70,7 @@ export default function App() {
   const focusOn = useCallback((id: BodyId) => {
     setFocus(id);
     setTick(null);
+    setInfoOpen(true);
     setBrowserOpen(false);
     sceneRef.current?.focusBody(id);
   }, []);
@@ -64,6 +78,16 @@ export default function App() {
   const goNow = useCallback(() => {
     seek(jdNow());
   }, [seek]);
+
+  /** Follow real time: now, realtime rate, running. */
+  const goLive = useCallback(() => {
+    seek(jdNow());
+    setDaysPerSecond(REAL_TIME);
+    setPlaying(true);
+  }, [seek]);
+
+  const zoomIn = useCallback(() => sceneRef.current?.zoomBy(0.6), []);
+  const zoomOut = useCallback(() => sceneRef.current?.zoomBy(1 / 0.6), []);
 
   // Keyboard navigation. jd lives in a ref so the listener isn't re-bound every tick.
   const jdRef = useRef(jd);
@@ -95,11 +119,11 @@ export default function App() {
           break;
         case "+":
         case "=":
-          sceneRef.current?.zoomBy(0.72);
+          zoomIn();
           break;
         case "-":
         case "_":
-          sceneRef.current?.zoomBy(1.38);
+          zoomOut();
           break;
         case "f":
         case "F":
@@ -112,7 +136,14 @@ export default function App() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [seek]);
+  }, [seek, zoomIn, zoomOut]);
+
+  const eventLabel =
+    tick?.event === "solar-eclipse"
+      ? "Solar eclipse geometry: Moon between Earth and Sun"
+      : tick?.event === "lunar-eclipse"
+        ? "Lunar eclipse geometry: Moon opposite the Sun from Earth"
+        : null;
 
   return (
     <main className="app">
@@ -147,6 +178,24 @@ export default function App() {
             <button
               type="button"
               className="pill"
+              onClick={() => setLabelsVisible((visible) => !visible)}
+              aria-pressed={labelsVisible}
+              title="Show or hide object labels"
+            >
+              Labels
+            </button>
+            <button
+              type="button"
+              className="pill"
+              onClick={() => setInfoOpen((open) => !open)}
+              aria-pressed={infoOpen}
+              title="Show or hide the info panel"
+            >
+              Info
+            </button>
+            <button
+              type="button"
+              className="pill"
               onClick={() => setBrowserOpen((open) => !open)}
               aria-expanded={browserOpen}
               aria-controls="body-browser"
@@ -166,7 +215,9 @@ export default function App() {
         </header>
 
         <div className="hud-middle">
-          <InfoPanel bodyId={focus} tick={tick} onSelect={focusOn} />
+          {infoOpen ? (
+            <InfoPanel bodyId={focus} tick={tick} onSelect={focusOn} onClose={() => setInfoOpen(false)} />
+          ) : null}
           {browserOpen ? (
             <BodyBrowser focus={focus} onSelect={focusOn} onClose={() => setBrowserOpen(false)} />
           ) : null}
@@ -174,7 +225,8 @@ export default function App() {
         </div>
 
         <footer className="hud-bottom">
-          <p className="hint">Drag to orbit · scroll or pinch to zoom · tap a name to fly there · press ? for keys</p>
+          {eventLabel ? <p className="event-badge" role="status">{eventLabel}</p> : null}
+          <p className="hint">Drag to orbit · scroll or pinch to zoom · double-click to dive · press ? for keys</p>
           <TimeControls
             jd={jd}
             playing={playing}
@@ -183,8 +235,18 @@ export default function App() {
             onSpeed={setDaysPerSecond}
             onSeek={seek}
             onNow={goNow}
+            onLive={goLive}
           />
         </footer>
+      </div>
+
+      <div className="zoom-controls" role="group" aria-label="Zoom">
+        <button type="button" className="zoom-button" onClick={zoomIn} aria-label="Zoom in">
+          +
+        </button>
+        <button type="button" className="zoom-button" onClick={zoomOut} aria-label="Zoom out">
+          −
+        </button>
       </div>
     </main>
   );

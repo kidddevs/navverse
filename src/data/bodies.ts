@@ -86,7 +86,6 @@ export interface BodyInfo {
   color: string;
   parent?: BodyId;
   moonOrbit?: MoonOrbit;
-  texture?: "earth" | "moon";
   /** IAU pole direction, for orienting rings and other equatorial features. */
   poleRaDeg?: number;
   poleDecDeg?: number;
@@ -171,7 +170,6 @@ export const BODIES: Record<BodyId, BodyInfo> = {
     tagline: "The only known living world",
     radiusKm: 6_371.0,
     color: "#3f7fd4",
-    texture: "earth",
     stats: [
       stat("Radius", "6,371 km"),
       stat("Year", "365.25 days"),
@@ -195,7 +193,6 @@ export const BODIES: Record<BodyId, BodyInfo> = {
     radiusKm: 1_737.4,
     color: "#cfcfcf",
     parent: "earth",
-    texture: "moon",
     stats: [
       stat("Radius", "1,737.4 km"),
       stat("Distance", "384,400 km"),

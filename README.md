@@ -2,7 +2,7 @@
 
 An interactive, scientifically grounded map of the observable universe. **Phase 0: the Solar System.**
 
-Navigate from the Sun out to Pluto, fly to any planet, major moon or comet, scrub time across 50 years of JPL ephemerides, and switch between a navigable map scale and physically true scale. The sky twinkles, Earth's atmosphere and clouds move, and comet tails bloom as they approach the Sun.
+Navigate from the Sun out to Pluto, fly to any planet, major moon or comet, scrub time across 50 years of JPL ephemerides, and switch between a navigable map scale and physically true scale. The sky twinkles, Earth's atmosphere and clouds move, city lights glow on its night side, and comet tails bloom as they approach the Sun. Drag to orbit, scroll or pinch to zoom, double-click to dive, or use the on-screen zoom buttons.
 
 ## Stack
 
@@ -20,6 +20,7 @@ npm test         # Vitest: frames, time, ephemeris invariants
 npm run build    # typecheck + production build
 npm run preview  # preview the production build
 npm run stars    # rebuild the star catalog from data/raw/*
+node scripts/mobile-check.mjs   # real 390x844 Chrome emulation (needs the dev server)
 ```
 
 To refresh ephemerides from JPL Horizons: `node scripts/fetch-ephemeris.mjs` (delete a body's JSON or set `EPH_FORCE=1` to refetch).
@@ -45,7 +46,8 @@ To refresh ephemerides from JPL Horizons: `node scripts/fetch-ephemeris.mjs` (de
 - **Other major moons:** circular Keplerian orbits in the ecliptic plane around their parent. Distances and periods are real; **orbital phase, plane and eccentricity are approximations**, marked in the UI.
 - **Comets:** positions from JPL SBDB osculating elements, propagated with a Kepler solver (no perturbations or non-gravitational forces). Tails are illustrative: anti-solar, with length/brightness scaled by `1/r²` activity.
 - **Orientations:** Earth uses GMST (texture-accurate to ~seconds of rotation); the Moon is tidally locked; Saturn's and Uranus' rings use IAU pole directions; other bodies are not orientation-modeled yet.
-- **Stars:** Hipparcos-derived catalog positions at J2000, without proper motion. Bright-star colors come from B−V indices.
+- **Stars:** Hipparcos-derived catalog positions at J2000, without proper motion. Bright-star colors come from B−V indices, and scintillation is a visual effect (amplitude is disabled under reduced motion).
+- **Illumination and eclipse geometry:** derived live from the same ephemerides (phase angle from the camera, Moon-Sun-Earth alignment for the eclipse badge). A badge means the geometry is right, not that an eclipse is visible from your location.
 - **Light time:** displayed distances are instantaneous positions; "light time" shows how old the light from that body is.
 
 ## Data sources & credits
@@ -53,7 +55,8 @@ To refresh ephemerides from JPL Horizons: `node scripts/fetch-ephemeris.mjs` (de
 - Planetary, Pluto and lunar vectors: **NASA/JPL Horizons** (ssd.jpl.nasa.gov)
 - Comet orbital elements: **JPL Small-Body Database** (ssd.jpl.nasa.gov)
 - Star catalog: **d3-celestial** (Hipparcos-derived), Olaf Frohn
-- Earth and Moon textures: **three.js examples textures** (NASA-derived imagery)
+- Earth day/night/cloud textures: **three.js examples textures** (NASA-derived imagery)
+- Planet surface textures: **Solar System Scope** (CC-BY 4.0)
 - Physical data and facts: **NASA/JPL planetary fact sheets**, IAU, mission pages
 
 The Sun is the origin of the heliocentric frame; the solar barycenter wobble is not modeled. Ephemeris coverage is 2000–2050.

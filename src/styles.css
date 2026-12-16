@@ -438,6 +438,58 @@ button {
   line-height: 1.5;
 }
 
+.info-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zoom-controls {
+  position: absolute;
+  right: 16px;
+  bottom: 132px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.zoom-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.zoom-button:hover {
+  border-color: var(--line-strong);
+  background: rgba(26, 42, 74, 0.85);
+}
+
+.time-head-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.event-badge {
+  margin: 0;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 200, 120, 0.4);
+  border-radius: 999px;
+  background: rgba(40, 28, 10, 0.72);
+  color: #ffd9a0;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
 .hud-bottom {
   display: flex;
   flex-direction: column;
@@ -684,6 +736,21 @@ button {
 
   .time-bar {
     padding: 9px 11px 10px;
+  }
+
+  .zoom-controls {
+    right: 10px;
+    bottom: 154px;
+  }
+
+  .zoom-button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hud-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 
   .time-head time {
