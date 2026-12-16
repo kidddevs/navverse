@@ -1130,7 +1130,8 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     tagline: "A satellite galaxy of the Milky Way",
     radiusKm: 6.62e16,
     color: "#c9d6ff",
-    starPosition: { raDeg: 80.89, decDeg: -69.75, distancePc: 49_970 },
+    starPosition: { raDeg: 80.8938, decDeg: -69.7561, distancePc: 49_970 },
+    positionSource: "OpenNGC",
     stats: [
       stat("Distance", "163,000 ly"),
       stat("Type", "Magellanic spiral"),
@@ -1151,7 +1152,8 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     tagline: "The smaller companion galaxy",
     radiusKm: 3.31e16,
     color: "#d5dcff",
-    starPosition: { raDeg: 13.19, decDeg: -72.83, distancePc: 61_310 },
+    starPosition: { raDeg: 13.1866, decDeg: -72.8286, distancePc: 61_310 },
+    positionSource: "OpenNGC",
     stats: [
       stat("Distance", "200,000 ly"),
       stat("Type", "Dwarf irregular"),
