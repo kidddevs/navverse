@@ -184,6 +184,12 @@ describe("solar system positions", () => {
     expect(lightYears("sagittariusA") / 1000).toBeLessThan(27);
     expect(lightYears("andromeda") / 1e6).toBeGreaterThan(2.4);
     expect(lightYears("andromeda") / 1e6).toBeLessThan(2.7);
+    for (const m81Group of ["m81", "m82"] as BodyId[]) {
+      expect(lightYears(m81Group) / 1e6, m81Group).toBeGreaterThan(10);
+      expect(lightYears(m81Group) / 1e6, m81Group).toBeLessThan(14);
+    }
+    expect(lightYears("m51") / 1e6).toBeGreaterThan(20);
+    expect(lightYears("m51") / 1e6).toBeLessThan(26);
     for (const virgo of ["m49", "m60", "m84", "m86", "m87"] as BodyId[]) {
       expect(lightYears(virgo) / 1e6, virgo).toBeGreaterThan(50);
       expect(lightYears(virgo) / 1e6, virgo).toBeLessThan(57);

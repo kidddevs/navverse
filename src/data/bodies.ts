@@ -76,7 +76,10 @@ type PrimaryId =
   | "m49"
   | "m60"
   | "m84"
-  | "m86";
+  | "m86"
+  | "m81"
+  | "m82"
+  | "m51";
 
 export type BodyId = PrimaryId | MoonId | NamedStarId;
 
@@ -1210,7 +1213,8 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     tagline: "The Seven Sisters",
     radiusKm: 7.57e13,
     color: "#bcd2ff",
-    starPosition: { raDeg: 56.75, decDeg: 24.12, distancePc: 136.2 },
+    starPosition: { raDeg: 56.8692, decDeg: 24.1053, distancePc: 136.2 },
+    positionSource: "OpenNGC",
     stats: [
       stat("Distance", "444 ly"),
       stat("Type", "Open cluster"),
@@ -1544,6 +1548,73 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
       "X-ray observations show a long tail of gas stripped from it by the intracluster medium.",
     ],
   },
+  // M81 group and the Whirlpool, positions from OpenNGC (NGC 3031, 3034, 5194).
+  m81: {
+    id: "m81",
+    name: "M81",
+    kind: "galaxy",
+    tagline: "Bode's grand-design spiral",
+    radiusKm: 4.26e17,
+    color: "#e4dcc4",
+    starPosition: { raDeg: 148.8887, decDeg: 69.0653, distancePc: 3_770_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "12.3 Mly"),
+      stat("Type", "Grand-design spiral (NGC 3031)"),
+      stat("Diameter", "~90,000 ly"),
+      stat("Constellation", "Ursa Major"),
+      stat("Group", "M81 Group"),
+    ],
+    facts: [
+      "It is one of the brightest galaxies in Earth's sky and a favorite for amateur telescopes.",
+      "Gravitational tug-of-war with M82 and NGC 3077 has distorted all three.",
+      "It was discovered by Johann Elert Bode in 1774.",
+    ],
+  },
+  m82: {
+    id: "m82",
+    name: "M82",
+    kind: "galaxy",
+    tagline: "The Cigar Galaxy's superwind",
+    radiusKm: 1.89e17,
+    color: "#f0d8c8",
+    starPosition: { raDeg: 148.9697, decDeg: 69.6794, distancePc: 3_680_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "12.0 Mly"),
+      stat("Type", "Starburst (NGC 3034)"),
+      stat("Diameter", "~40,000 ly"),
+      stat("Constellation", "Ursa Major"),
+      stat("Group", "M81 Group"),
+    ],
+    facts: [
+      "It is seen edge-on, so its starburst and dust lanes read as a bright cigar.",
+      "Its superwind of hot gas streams thousands of light-years into the intergalactic medium.",
+      "Its close passage with M81 triggered the burst of star formation.",
+    ],
+  },
+  m51: {
+    id: "m51",
+    name: "M51",
+    kind: "galaxy",
+    tagline: "The Whirlpool Galaxy",
+    radiusKm: 3.6e17,
+    color: "#d6e0ff",
+    starPosition: { raDeg: 202.2196, decDeg: 47.1952, distancePc: 7_050_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "23 Mly"),
+      stat("Type", "Interacting spiral (NGC 5194)"),
+      stat("Diameter", "~76,000 ly"),
+      stat("Constellation", "Canes Venatici"),
+      stat("Companion", "NGC 5195"),
+    ],
+    facts: [
+      "It was the first object recognized as a spiral nebula, by Lord Rosse in 1845.",
+      "Its interaction with the companion NGC 5195 has amplified its spiral arms.",
+      "It is a classic target for observing star formation in spiral arms.",
+    ],
+  },
 };
 
 const PARENT_NAMES: Record<string, string> = {
@@ -1648,7 +1719,7 @@ export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
     label: "Deep sky",
     ids: [
       "milkyWay", "pleiades", "orionNebula", "crabNebula", "lmc", "smc",
-      "sagittariusA", "andromeda", "m32", "m110", "triangulum", "ngc6822", "ngc147", "ngc185", "ic10", "ic1613", "m49", "m60", "m84", "m86", "m87",
+      "sagittariusA", "andromeda", "m32", "m110", "triangulum", "ngc6822", "ngc147", "ngc185", "ic10", "ic1613", "m81", "m82", "m49", "m60", "m84", "m86", "m87", "m51",
     ],
   },
   ...Object.entries(PARENT_NAMES).map(([parent, name]) => ({
