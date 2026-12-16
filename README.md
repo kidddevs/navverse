@@ -1,0 +1,67 @@
+# Navverse
+
+An interactive, scientifically grounded map of the observable universe. **Phase 0: the Solar System.**
+
+Navigate from the Sun out to Pluto, fly to any planet or major moon, scrub time across 50 years of JPL ephemerides, and switch between a navigable map scale and physically true scale.
+
+## Stack
+
+- Vite + TypeScript + React for the HUD
+- three.js (WebGL2) for the scene, with a logarithmic depth buffer
+- Custom double-precision astronomy engine (no astronomy runtime dependency)
+- Data pipeline scripts in Node, sourced from JPL Horizons and public star catalogs
+
+## Commands
+
+```bash
+npm install      # install dependencies
+npm run dev      # dev server at http://127.0.0.1:5173
+npm test         # Vitest: frames, time, ephemeris invariants
+npm run build    # typecheck + production build
+npm run preview  # preview the production build
+npm run stars    # rebuild the star catalog from data/raw/*
+```
+
+To refresh ephemerides from JPL Horizons: `node scripts/fetch-ephemeris.mjs` (delete a body's JSON or set `EPH_FORCE=1` to refetch).
+
+## Architecture
+
+**Floating origin.** The camera always sits at the render-space origin. World positions are computed in Float64 meters, then converted to Float32 *relative to the camera* before touching the GPU. That is what lets a 1 km crater and a 30 AU orbit share one depth buffer without jitter.
+
+**Units.** 1 scene unit = 1,000 km. The engine's public APIs speak meters and Julian days.
+
+**Frames.** World frame is ICRS-aligned equatorial J2000 (X to the vernal equinox, Z to the celestial pole). Helpers convert to/from the ecliptic, precess between epochs, and compute GMST.
+
+**Time.** The app clock is UTC. Ephemerides are TDB (≈ TT), bridged explicitly with `jdUtcToTt` (69.184 s). The HUD's time scrubber covers the fetched range, 2000–2050.
+
+**Ephemerides.** JPL Horizons geometric ICRF vectors are stored as sampled position tables and interpolated with Catmull-Rom (fourth-order). Step sizes: 1 day for inner planets, 2 days for Jupiter/Saturn, 5 days for Uranus/Neptune/Pluto, 12 hours for the Moon.
+
+**Rendering.** Each body is a unit UV sphere scaled per frame; textures use a custom Z-up sphere so a body's prime meridian aligns with one Z rotation (Earth: GMST, Moon: tidally locked to Earth). "Map" scale keeps distant bodies at a minimum angular size (like map pins); "True" scale is physically exact.
+
+## Accuracy statement
+
+- **Planet positions:** NASA/JPL Horizons vectors. Interpolation error is far below the source sampling error; treat positions as good to well under ~1,000 km across 2000–2050.
+- **Moon:** same source, 12-hour cadence, geocentric then added to Earth.
+- **Other major moons:** circular Keplerian orbits in the ecliptic plane around their parent. Distances and periods are real; **orbital phase, plane and eccentricity are approximations**, marked in the UI.
+- **Orientations:** Earth uses GMST (texture-accurate to ~seconds of rotation); the Moon is tidally locked; other bodies are not orientation-modeled yet.
+- **Stars:** Hipparcos-derived catalog positions at J2000, without proper motion. Bright-star colors come from B−V indices.
+- **Light time:** displayed distances are instantaneous positions; "light time" shows how old the light from that body is.
+
+## Data sources & credits
+
+- Planetary, Pluto and lunar vectors: **NASA/JPL Horizons** (ssd.jpl.nasa.gov)
+- Star catalog: **d3-celestial** (Hipparcos-derived), Olaf Frohn
+- Earth and Moon textures: **three.js examples textures** (NASA-derived imagery)
+- Physical data and facts: **NASA/JPL planetary fact sheets**, IAU, mission pages
+
+The Sun is the origin of the heliocentric frame; the solar barycenter wobble is not modeled. Ephemeris coverage is 2000–2050.
+
+## Roadmap
+
+- **Phase 0 (now):** solar system vertical slice: precision engine, 31 bodies, time scrubber, scale toggle, info panels.
+- **Phase 1:** planet orientation models, rings/moons refinement, orbit paths, tours, mobile polish, texture set.
+- **Phase 2:** stellar neighborhood: Gaia subset, constellations, search across the sky.
+- **Phase 3:** Milky Way and Local Group.
+- **Phase 4:** cosmic web, CMB boundary, deep-time and deep-zoom experiences.
+
+See `AGENTS.md` for contributor conventions.

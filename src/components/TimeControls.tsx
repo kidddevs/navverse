@@ -1,0 +1,73 @@
+import { EPHEMERIS_END_JD, EPHEMERIS_START_JD } from "../engine/ephemeris/solarSystem";
+import { formatJdUtc } from "../lib/format";
+
+const SPEEDS: { label: string; daysPerSecond: number }[] = [
+  { label: "1 h/s", daysPerSecond: 1 / 24 },
+  { label: "1 d/s", daysPerSecond: 1 },
+  { label: "1 w/s", daysPerSecond: 7 },
+  { label: "1 mo/s", daysPerSecond: 30 },
+  { label: "1 yr/s", daysPerSecond: 365.25 },
+];
+
+interface TimeControlsProps {
+  jd: number;
+  playing: boolean;
+  daysPerSecond: number;
+  onTogglePlay: () => void;
+  onSpeed: (daysPerSecond: number) => void;
+  onSeek: (jd: number) => void;
+  onNow: () => void;
+}
+
+export function TimeControls({
+  jd,
+  playing,
+  daysPerSecond,
+  onTogglePlay,
+  onSpeed,
+  onSeek,
+  onNow,
+}: TimeControlsProps) {
+  return (
+    <div className="panel time-bar">
+      <div className="time-head">
+        <time>{formatJdUtc(jd)}</time>
+        <button type="button" className="pill" onClick={onNow}>
+          Now
+        </button>
+      </div>
+      <input
+        className="time-slider"
+        type="range"
+        min={EPHEMERIS_START_JD}
+        max={EPHEMERIS_END_JD}
+        step={0.01}
+        value={jd}
+        onChange={(event) => onSeek(Number(event.target.value))}
+        aria-label="Simulated date"
+      />
+      <div className="time-controls">
+        <button
+          type="button"
+          className="play-button"
+          onClick={onTogglePlay}
+          aria-label={playing ? "Pause time" : "Play time"}
+        >
+          {playing ? "❚❚" : "▶"}
+        </button>
+        <div className="speed-chips" role="group" aria-label="Time speed">
+          {SPEEDS.map((speed) => (
+            <button
+              key={speed.label}
+              type="button"
+              className={`chip${daysPerSecond === speed.daysPerSecond ? " is-active" : ""}`}
+              onClick={() => onSpeed(speed.daysPerSecond)}
+            >
+              {speed.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

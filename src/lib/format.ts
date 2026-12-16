@@ -1,0 +1,33 @@
+import { jdToDate } from "../engine/time/julian";
+
+export const AU_M = 149_597_870_700;
+export const LIGHT_SPEED_M_S = 299_792_458;
+
+export function formatDistance(meters: number): string {
+  const km = meters / 1000;
+  if (meters >= 0.1 * AU_M) return `${(meters / AU_M).toFixed(2)} AU`;
+  if (km >= 1e6) return `${(km / 1e6).toFixed(2)} million km`;
+  if (km >= 1e4) return `${Math.round(km).toLocaleString("en-US")} km`;
+  if (km >= 1) return `${km.toFixed(1)} km`;
+  return `${Math.round(meters)} m`;
+}
+
+export function formatLightTime(meters: number): string {
+  const seconds = meters / LIGHT_SPEED_M_S;
+  if (seconds < 60) return `${seconds.toFixed(1)} s`;
+  const minutes = seconds / 60;
+  if (minutes < 60) return `${minutes.toFixed(1)} min`;
+  const hours = minutes / 60;
+  if (hours < 48) return `${hours.toFixed(1)} h`;
+  return `${(hours / 24).toFixed(1)} days`;
+}
+
+const utcFormat = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "medium",
+  timeStyle: "medium",
+  timeZone: "UTC",
+});
+
+export function formatJdUtc(jd: number): string {
+  return `${utcFormat.format(jdToDate(jd))} UTC`;
+}

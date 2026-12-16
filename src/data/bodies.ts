@@ -1,0 +1,756 @@
+/**
+ * The Navverse body registry: identity, physical data and educational content
+ * for everything we render in the solar system layer.
+ *
+ * Data notes:
+ * - Planet/Pluto positions come from JPL Horizons vectors (see solarSystem.ts).
+ * - Major-moon orbits are rendered as circular Keplerian orbits around their
+ *   parent (clearly marked as approximate in the UI). Mass/radius data is real.
+ * - Names, figures and facts are curated from NASA/JPL fact sheets and IAU data.
+ */
+
+export type BodyId =
+  | "sun"
+  | "mercury"
+  | "venus"
+  | "earth"
+  | "moon"
+  | "mars"
+  | "phobos"
+  | "deimos"
+  | "jupiter"
+  | "io"
+  | "europa"
+  | "ganymede"
+  | "callisto"
+  | "saturn"
+  | "mimas"
+  | "enceladus"
+  | "tethys"
+  | "dione"
+  | "rhea"
+  | "titan"
+  | "iapetus"
+  | "uranus"
+  | "miranda"
+  | "ariel"
+  | "umbriel"
+  | "titania"
+  | "oberon"
+  | "neptune"
+  | "triton"
+  | "pluto"
+  | "charon";
+
+export type BodyKind = "star" | "planet" | "dwarf" | "moon";
+
+export interface MoonOrbit {
+  parent: BodyId;
+  /** Semi-major axis in km. */
+  semiMajorAxisKm: number;
+  /** Sidereal period in days. Negative means retrograde. */
+  periodDays: number;
+  /** Phase offset in degrees, so the system doesn't start aligned. */
+  phaseDeg: number;
+}
+
+export interface BodyStat {
+  label: string;
+  value: string;
+}
+
+export interface BodyInfo {
+  id: BodyId;
+  name: string;
+  kind: BodyKind;
+  tagline: string;
+  /** Mean radius in km. */
+  radiusKm: number;
+  /** Fallback material color (hex). */
+  color: string;
+  parent?: BodyId;
+  moonOrbit?: MoonOrbit;
+  texture?: "earth" | "moon";
+  stats: BodyStat[];
+  facts: string[];
+}
+
+const stat = (label: string, value: string): BodyStat => ({ label, value });
+
+export const BODIES: Record<BodyId, BodyInfo> = {
+  sun: {
+    id: "sun",
+    name: "Sun",
+    kind: "star",
+    tagline: "The star that anchors everything",
+    radiusKm: 695_700,
+    color: "#fff3cf",
+    stats: [
+      stat("Radius", "695,700 km"),
+      stat("Mass", "1.989 × 10³⁰ kg"),
+      stat("Surface", "5,505 °C"),
+      stat("Core", "15 million °C"),
+      stat("Age", "4.6 billion years"),
+      stat("Makeup", "73% hydrogen, 25% helium"),
+    ],
+    facts: [
+      "It holds 99.86% of the mass of the solar system.",
+      "Sunlight takes about 8 minutes 20 seconds to reach Earth.",
+      "It fuses roughly 600 million tonnes of hydrogen every second.",
+      "You could fit about 1.3 million Earths inside it.",
+    ],
+  },
+  mercury: {
+    id: "mercury",
+    name: "Mercury",
+    kind: "planet",
+    tagline: "The swift, scorched smallest planet",
+    radiusKm: 2_439.7,
+    color: "#9c9186",
+    stats: [
+      stat("Radius", "2,439.7 km"),
+      stat("Year", "88 days"),
+      stat("Day", "58.6 days"),
+      stat("Temperature", "−180 to 430 °C"),
+      stat("Moons", "0"),
+      stat("Gravity", "3.7 m/s²"),
+    ],
+    facts: [
+      "It has almost no atmosphere, only a thin exosphere, so it swings through the largest day-night temperature range of any planet.",
+      "Polar craters never see sunlight and hold water ice.",
+      "Its surface is heavily cratered and ancient, resembling the Moon.",
+      "ESA/JAXA's BepiColombo is arriving to study it in the late 2020s.",
+    ],
+  },
+  venus: {
+    id: "venus",
+    name: "Venus",
+    kind: "planet",
+    tagline: "Earth's twin gone wrong",
+    radiusKm: 6_051.8,
+    color: "#e8c88a",
+    stats: [
+      stat("Radius", "6,051.8 km"),
+      stat("Year", "225 days"),
+      stat("Day", "243 days, retrograde"),
+      stat("Surface", "465 °C"),
+      stat("Pressure", "92 bar"),
+      stat("Moons", "0"),
+    ],
+    facts: [
+      "It is the hottest planet even though Mercury is closer to the Sun: a runaway CO₂ greenhouse traps the heat.",
+      "It spins backwards, and its day is longer than its year.",
+      "Surface pressure equals being about 900 m underwater on Earth.",
+      "Its clouds are sulfuric acid, not water vapor.",
+    ],
+  },
+  earth: {
+    id: "earth",
+    name: "Earth",
+    kind: "planet",
+    tagline: "The only known living world",
+    radiusKm: 6_371.0,
+    color: "#3f7fd4",
+    texture: "earth",
+    stats: [
+      stat("Radius", "6,371 km"),
+      stat("Year", "365.25 days"),
+      stat("Day", "23 h 56 m"),
+      stat("Axial tilt", "23.4°"),
+      stat("Moons", "1"),
+      stat("Average temp", "15 °C"),
+    ],
+    facts: [
+      "The only place in the universe known to host life.",
+      "71% of its surface is water, and its atmosphere is 78% nitrogen and 21% oxygen.",
+      "Its magnetic field deflects much of the solar wind and protects the atmosphere.",
+      "The 23.4° tilt gives us seasons."
+    ],
+  },
+  moon: {
+    id: "moon",
+    name: "Moon",
+    kind: "moon",
+    tagline: "Our tidal partner and first off-world footprint",
+    radiusKm: 1_737.4,
+    color: "#cfcfcf",
+    parent: "earth",
+    texture: "moon",
+    stats: [
+      stat("Radius", "1,737.4 km"),
+      stat("Distance", "384,400 km"),
+      stat("Orbit", "27.3 days"),
+      stat("Gravity", "1.62 m/s²"),
+      stat("Temperature", "−173 to 127 °C"),
+      stat("Rotation", "Tidally locked"),
+    ],
+    facts: [
+      "Twelve humans have walked on it during Apollo 11-17.",
+      "Its gravity drives Earth's ocean tides and stabilizes our axial tilt.",
+      "It is most likely debris from a giant impact early in Earth's history.",
+      "Laser ranging shows it drifting about 3.8 cm farther from Earth each year.",
+    ],
+  },
+  mars: {
+    id: "mars",
+    name: "Mars",
+    kind: "planet",
+    tagline: "The rusty world we keep coming back to",
+    radiusKm: 3_389.5,
+    color: "#c1440e",
+    stats: [
+      stat("Radius", "3,389.5 km"),
+      stat("Year", "687 days"),
+      stat("Day", "24 h 37 m"),
+      stat("Moons", "2"),
+      stat("Atmosphere", "0.6% of Earth's"),
+      stat("Temperature", "−125 to 20 °C"),
+    ],
+    facts: [
+      "Olympus Mons is about 21.9 km high, nearly three times Everest.",
+      "Valles Marineris stretches over 4,000 km, as long as the USA is wide.",
+      "Iron oxide dust gives it the famous red color.",
+      "Robotic rovers and orbiters are mapping its water history right now.",
+    ],
+  },
+  phobos: {
+    id: "phobos",
+    name: "Phobos",
+    kind: "moon",
+    tagline: "Mars' doomed inner moon",
+    radiusKm: 11.3,
+    color: "#8a7f74",
+    parent: "mars",
+    moonOrbit: { parent: "mars", semiMajorAxisKm: 9_376, periodDays: 0.31891, phaseDeg: 10 },
+    stats: [
+      stat("Radius", "11.3 km"),
+      stat("Orbit", "7.7 hours"),
+      stat("Distance", "9,376 km"),
+      stat("Parent", "Mars"),
+    ],
+    facts: [
+      "It orbits faster than Mars rotates, so it rises in the west and sets in the east.",
+      "Its orbit is decaying: it will break up or crash into Mars in roughly 50 million years.",
+    ],
+  },
+  deimos: {
+    id: "deimos",
+    name: "Deimos",
+    kind: "moon",
+    tagline: "The quieter outer moon of Mars",
+    radiusKm: 6.2,
+    color: "#9a8d80",
+    parent: "mars",
+    moonOrbit: { parent: "mars", semiMajorAxisKm: 23_464, periodDays: 1.26244, phaseDeg: 130 },
+    stats: [
+      stat("Radius", "6.2 km"),
+      stat("Orbit", "30.3 hours"),
+      stat("Distance", "23,464 km"),
+      stat("Parent", "Mars"),
+    ],
+    facts: [
+      "It is small and lumpy, probably a captured asteroid or impact debris.",
+      "From Mars it would look like a bright star rising in the east."
+    ],
+  },
+  jupiter: {
+    id: "jupiter",
+    name: "Jupiter",
+    kind: "planet",
+    tagline: "The giant that shapes the solar system",
+    radiusKm: 69_911,
+    color: "#d8b48d",
+    stats: [
+      stat("Radius", "69,911 km"),
+      stat("Year", "11.86 years"),
+      stat("Day", "9 h 56 m"),
+      stat("Mass", "318 Earths"),
+      stat("Moons", "95+ known"),
+      stat("Cloud temp", "−110 °C"),
+    ],
+    facts: [
+      "It is more massive than all the other planets combined, about 2.5 times over.",
+      "The Great Red Spot is a storm wider than Earth.",
+      "Its magnetic field is the strongest of any planet, thousands of times Earth's.",
+      "Galileo spotted four of its moons in 1610, the first moons seen beyond ours.",
+    ],
+  },
+  io: {
+    id: "io",
+    name: "Io",
+    kind: "moon",
+    tagline: "The most volcanic world we know",
+    radiusKm: 1_821.6,
+    color: "#e6d06a",
+    parent: "jupiter",
+    moonOrbit: { parent: "jupiter", semiMajorAxisKm: 421_700, periodDays: 1.769, phaseDeg: 0 },
+    stats: [
+      stat("Radius", "1,821.6 km"),
+      stat("Orbit", "1.77 days"),
+      stat("Distance", "421,700 km"),
+      stat("Volcanoes", "400+"),
+    ],
+    facts: [
+      "Tidal squeezing from Jupiter and its sibling moons keeps its interior molten.",
+      "Its sulfur compounds paint it yellow, orange and white.",
+      "Its eruptions can shoot plumes hundreds of kilometers high.",
+    ],
+  },
+  europa: {
+    id: "europa",
+    name: "Europa",
+    kind: "moon",
+    tagline: "An ocean world in an icy shell",
+    radiusKm: 1_560.8,
+    color: "#d9cdb8",
+    parent: "jupiter",
+    moonOrbit: { parent: "jupiter", semiMajorAxisKm: 671_034, periodDays: 3.551, phaseDeg: 90 },
+    stats: [
+      stat("Radius", "1,560.8 km"),
+      stat("Orbit", "3.55 days"),
+      stat("Distance", "671,034 km"),
+      stat("Ice shell", "15-25 km"),
+    ],
+    facts: [
+      "A global ocean beneath its ice may hold more water than all of Earth's oceans.",
+      "Its cracked, young surface suggests the ice is constantly moving.",
+      "It is one of the best places to search for life beyond Earth: NASA's Europa Clipper is on its way.",
+    ],
+  },
+  ganymede: {
+    id: "ganymede",
+    name: "Ganymede",
+    kind: "moon",
+    tagline: "The largest moon in the solar system",
+    radiusKm: 2_634.1,
+    color: "#a89c8d",
+    parent: "jupiter",
+    moonOrbit: { parent: "jupiter", semiMajorAxisKm: 1_070_412, periodDays: 7.155, phaseDeg: 200 },
+    stats: [
+      stat("Radius", "2,634.1 km"),
+      stat("Orbit", "7.15 days"),
+      stat("Distance", "1,070,412 km"),
+      stat("Rank", "Largest moon"),
+    ],
+    facts: [
+      "It is bigger than Mercury.",
+      "It is the only moon known to have its own magnetic field.",
+      "Its surface mixes ancient dark terrain with brighter grooved ice.",
+    ],
+  },
+  callisto: {
+    id: "callisto",
+    name: "Callisto",
+    kind: "moon",
+    tagline: "The ancient, cratered outpost",
+    radiusKm: 2_410.3,
+    color: "#8d8478",
+    parent: "jupiter",
+    moonOrbit: { parent: "jupiter", semiMajorAxisKm: 1_882_709, periodDays: 16.689, phaseDeg: 300 },
+    stats: [
+      stat("Radius", "2,410.3 km"),
+      stat("Orbit", "16.69 days"),
+      stat("Distance", "1,882,709 km"),
+      stat("Radiation", "Lowest of the Galileans"),
+    ],
+    facts: [
+      "Its surface is one of the oldest in the solar system, saturated with craters.",
+      "It sits outside Jupiter's harshest radiation belts, making it a favored future base.",
+    ],
+  },
+  saturn: {
+    id: "saturn",
+    name: "Saturn",
+    kind: "planet",
+    tagline: "The ringed jewel",
+    radiusKm: 58_232,
+    color: "#e3cfa5",
+    stats: [
+      stat("Radius", "58,232 km"),
+      stat("Year", "29.46 years"),
+      stat("Day", "10 h 42 m"),
+      stat("Moons", "270+ known"),
+      stat("Rings span", "~282,000 km"),
+      stat("Cloud temp", "−140 °C"),
+    ],
+    facts: [
+      "Its rings are mostly water ice, and only tens of meters to about a kilometer thick.",
+      "Its average density is lower than water: it would float in a big enough ocean.",
+      "A hexagonal jet stream circles its north pole.",
+      "Cassini orbited it for 13 years before diving into the atmosphere in 2017.",
+    ],
+  },
+  mimas: {
+    id: "mimas",
+    name: "Mimas",
+    kind: "moon",
+    tagline: "Saturn's 'Death Star' moon",
+    radiusKm: 198.2,
+    color: "#cfcfcf",
+    parent: "saturn",
+    moonOrbit: { parent: "saturn", semiMajorAxisKm: 185_539, periodDays: 0.942, phaseDeg: 30 },
+    stats: [
+      stat("Radius", "198.2 km"),
+      stat("Orbit", "0.94 days"),
+      stat("Distance", "185,539 km"),
+      stat("Crater", "Herschel, 139 km"),
+    ],
+    facts: [
+      "The 139 km Herschel crater is about a third of Mimas' diameter, giving it its sci-fi look.",
+      "Recent evidence hints at a young ocean deep beneath the ice.",
+    ],
+  },
+  enceladus: {
+    id: "enceladus",
+    name: "Enceladus",
+    kind: "moon",
+    tagline: "The geyser moon",
+    radiusKm: 252.1,
+    color: "#f2f4f6",
+    parent: "saturn",
+    moonOrbit: { parent: "saturn", semiMajorAxisKm: 237_948, periodDays: 1.37, phaseDeg: 120 },
+    stats: [
+      stat("Radius", "252.1 km"),
+      stat("Orbit", "1.37 days"),
+      stat("Distance", "237,948 km"),
+      stat("Geysers", "South polar"),
+    ],
+    facts: [
+      "Water-ice geysers erupt from its south pole, feeding Saturn's E ring.",
+      "Cassini flew through the plumes and found salts, organics and hydrogen: a subsurface ocean with chemistry.",
+      "Its tiger-stripe fractures are warmer than the surrounding ice.",
+    ],
+  },
+  tethys: {
+    id: "tethys",
+    name: "Tethys",
+    kind: "moon",
+    tagline: "Ice with a giant scar",
+    radiusKm: 531.1,
+    color: "#d9dde0",
+    parent: "saturn",
+    moonOrbit: { parent: "saturn", semiMajorAxisKm: 294_619, periodDays: 1.888, phaseDeg: 210 },
+    stats: [
+      stat("Radius", "531.1 km"),
+      stat("Orbit", "1.89 days"),
+      stat("Distance", "294,619 km"),
+    ],
+    facts: [
+      "Ithaca Chasma is a canyon roughly 2,000 km long wrapping around it.",
+      "It is almost pure water ice with very little rock."
+    ],
+  },
+  dione: {
+    id: "dione",
+    name: "Dione",
+    kind: "moon",
+    tagline: "The wispy ice moon",
+    radiusKm: 561.4,
+    color: "#cdd2d6",
+    parent: "saturn",
+    moonOrbit: { parent: "saturn", semiMajorAxisKm: 377_396, periodDays: 2.737, phaseDeg: 300 },
+    stats: [
+      stat("Radius", "561.4 km"),
+      stat("Orbit", "2.74 days"),
+      stat("Distance", "377,396 km"),
+    ],
+    facts: [
+      "The bright 'wisps' seen by early spacecraft are ice cliffs, not clouds.",
+      "Evidence suggests a subsurface ocean or at least a deep water layer."
+    ],
+  },
+  rhea: {
+    id: "rhea",
+    name: "Rhea",
+    kind: "moon",
+    tagline: "Saturn's second-largest moon",
+    radiusKm: 763.8,
+    color: "#c6cacd",
+    parent: "saturn",
+    moonOrbit: { parent: "saturn", semiMajorAxisKm: 527_108, periodDays: 4.518, phaseDeg: 60 },
+    stats: [
+      stat("Radius", "763.8 km"),
+      stat("Orbit", "4.52 days"),
+      stat("Distance", "527,108 km"),
+    ],
+    facts: [
+      "It is a cold, cratered ball of ice and rock.",
+      "It may have a tenuous oxygen exosphere from ice breaking down under radiation."
+    ],
+  },
+  titan: {
+    id: "titan",
+    name: "Titan",
+    kind: "moon",
+    tagline: "A moon with weather and lakes",
+    radiusKm: 2_574.7,
+    color: "#e8a34c",
+    parent: "saturn",
+    moonOrbit: { parent: "saturn", semiMajorAxisKm: 1_221_870, periodDays: 15.945, phaseDeg: 150 },
+    stats: [
+      stat("Radius", "2,574.7 km"),
+      stat("Orbit", "15.95 days"),
+      stat("Distance", "1,221,870 km"),
+      stat("Atmosphere", "1.5 bar nitrogen"),
+    ],
+    facts: [
+      "It has rivers, rain and lakes, but made of liquid methane and ethane.",
+      "Its thick orange haze hid its surface until Cassini's radar mapped it; Huygens landed in 2005.",
+      "It is one of the few places beyond Earth with a substantial atmosphere."
+    ],
+  },
+  iapetus: {
+    id: "iapetus",
+    name: "Iapetus",
+    kind: "moon",
+    tagline: "The two-faced moon",
+    radiusKm: 734.5,
+    color: "#8b8378",
+    parent: "saturn",
+    moonOrbit: { parent: "saturn", semiMajorAxisKm: 3_560_820, periodDays: 79.3215, phaseDeg: 240 },
+    stats: [
+      stat("Radius", "734.5 km"),
+      stat("Orbit", "79.3 days"),
+      stat("Distance", "3,560,820 km"),
+    ],
+    facts: [
+      "One hemisphere is as bright as snow, the other as dark as coal.",
+      "A ridge up to 20 km high runs along its equator.",
+      "It orbits far out, tilted relative to Saturn's other moons."
+    ],
+  },
+  uranus: {
+    id: "uranus",
+    name: "Uranus",
+    kind: "planet",
+    tagline: "The ice giant on its side",
+    radiusKm: 25_362,
+    color: "#9fe3e6",
+    stats: [
+      stat("Radius", "25,362 km"),
+      stat("Year", "84 years"),
+      stat("Day", "17 h 14 m, retrograde"),
+      stat("Axial tilt", "97.8°"),
+      stat("Moons", "28"),
+      stat("Temp", "−224 °C"),
+    ],
+    facts: [
+      "It rotates on its side, probably after a giant impact, giving 42-year seasons.",
+      "Its atmosphere is the coldest in the solar system, around −224 °C.",
+      "It was the first planet discovered with a telescope, by William Herschel in 1781.",
+      "Its faint rings are nearly perpendicular to its orbit."
+    ],
+  },
+  miranda: {
+    id: "miranda",
+    name: "Miranda",
+    kind: "moon",
+    tagline: "A patchwork world of cliffs",
+    radiusKm: 235.8,
+    color: "#c2c2c2",
+    parent: "uranus",
+    moonOrbit: { parent: "uranus", semiMajorAxisKm: 129_390, periodDays: 1.413, phaseDeg: 0 },
+    stats: [
+      stat("Radius", "235.8 km"),
+      stat("Orbit", "1.41 days"),
+      stat("Distance", "129,390 km"),
+      stat("Cliff", "Verona Rupes, ~20 km"),
+    ],
+    facts: [
+      "Verona Rupes is one of the tallest known cliffs in the solar system. A fall would take minutes.",
+      "Its jumbled terrain suggests it was reassembled from debris, or resurfaced by tides."
+    ],
+  },
+  ariel: {
+    id: "ariel",
+    name: "Ariel",
+    kind: "moon",
+    tagline: "The brightest Uranian moon",
+    radiusKm: 578.9,
+    color: "#d6d6d6",
+    parent: "uranus",
+    moonOrbit: { parent: "uranus", semiMajorAxisKm: 190_900, periodDays: 2.52, phaseDeg: 72 },
+    stats: [
+      stat("Radius", "578.9 km"),
+      stat("Orbit", "2.52 days"),
+      stat("Distance", "190,900 km"),
+    ],
+    facts: [
+      "It has the youngest, brightest surface among Uranus' major moons.",
+      "Long canyons and flow-like features hint at past cryovolcanism."
+    ],
+  },
+  umbriel: {
+    id: "umbriel",
+    name: "Umbriel",
+    kind: "moon",
+    tagline: "The dark, quiet moon",
+    radiusKm: 584.7,
+    color: "#8a8a8a",
+    parent: "uranus",
+    moonOrbit: { parent: "uranus", semiMajorAxisKm: 266_000, periodDays: 4.144, phaseDeg: 144 },
+    stats: [
+      stat("Radius", "584.7 km"),
+      stat("Orbit", "4.14 days"),
+      stat("Distance", "266,000 km"),
+    ],
+    facts: [
+      "It is the darkest of Uranus' major moons.",
+      "A mysterious bright ring, Wunda, sits in one of its craters."
+    ],
+  },
+  titania: {
+    id: "titania",
+    name: "Titania",
+    kind: "moon",
+    tagline: "The queen of Uranus' moons",
+    radiusKm: 788.4,
+    color: "#b5b0ab",
+    parent: "uranus",
+    moonOrbit: { parent: "uranus", semiMajorAxisKm: 436_300, periodDays: 8.706, phaseDeg: 216 },
+    stats: [
+      stat("Radius", "788.4 km"),
+      stat("Orbit", "8.71 days"),
+      stat("Distance", "436,300 km"),
+      stat("Rank", "Largest Uranian moon"),
+    ],
+    facts: [
+      "It is the largest moon of Uranus.",
+      "Huge fault canyons cut its icy surface."
+    ],
+  },
+  oberon: {
+    id: "oberon",
+    name: "Oberon",
+    kind: "moon",
+    tagline: "The outer sentinel",
+    radiusKm: 761.4,
+    color: "#a29a94",
+    parent: "uranus",
+    moonOrbit: { parent: "uranus", semiMajorAxisKm: 583_500, periodDays: 13.463, phaseDeg: 288 },
+    stats: [
+      stat("Radius", "761.4 km"),
+      stat("Orbit", "13.46 days"),
+      stat("Distance", "583,500 km"),
+    ],
+    facts: [
+      "It is the outermost of Uranus' five major moons.",
+      "Its old, cratered face preserves billions of years of impacts."
+    ],
+  },
+  neptune: {
+    id: "neptune",
+    name: "Neptune",
+    kind: "planet",
+    tagline: "The windy blue frontier",
+    radiusKm: 24_622,
+    color: "#4a6fe0",
+    stats: [
+      stat("Radius", "24,622 km"),
+      stat("Year", "164.8 years"),
+      stat("Day", "16 h 6 m"),
+      stat("Moons", "16"),
+      stat("Winds", "up to 2,100 km/h"),
+      stat("Temp", "−214 °C"),
+    ],
+    facts: [
+      "It was predicted mathematically from Uranus' orbit and found in 1846.",
+      "It has the fastest winds measured on any planet.",
+      "Voyager 2 saw a Great Dark Spot in 1989; it had vanished by the 1990s.",
+      "Its moon Triton orbits backwards, a hint that it was captured.",
+    ],
+  },
+  triton: {
+    id: "triton",
+    name: "Triton",
+    kind: "moon",
+    tagline: "A captured world going the wrong way",
+    radiusKm: 1_353.4,
+    color: "#d8c9c0",
+    parent: "neptune",
+    moonOrbit: { parent: "neptune", semiMajorAxisKm: 354_759, periodDays: -5.877, phaseDeg: 45 },
+    stats: [
+      stat("Radius", "1,353.4 km"),
+      stat("Orbit", "5.88 days, retrograde"),
+      stat("Distance", "354,759 km"),
+      stat("Surface", "−235 °C"),
+    ],
+    facts: [
+      "Its backward orbit means it was probably captured from the Kuiper Belt.",
+      "Voyager 2 saw nitrogen geysers erupting from its surface.",
+      "Tidal forces are slowly dragging it toward Neptune."
+    ],
+  },
+  pluto: {
+    id: "pluto",
+    name: "Pluto",
+    kind: "dwarf",
+    tagline: "The Kuiper Belt's famous dwarf planet",
+    radiusKm: 1_188.3,
+    color: "#cbb59e",
+    stats: [
+      stat("Radius", "1,188.3 km"),
+      stat("Year", "248 years"),
+      stat("Day", "6.4 days"),
+      stat("Moons", "5"),
+      stat("Temp", "−229 °C"),
+      stat("Distance", "29.7-49.3 AU"),
+    ],
+    facts: [
+      "It was reclassified as a dwarf planet in 2006, a decision many still argue about.",
+      "Its heart-shaped nitrogen glacier, Tombaugh Regio, was revealed by New Horizons in 2015.",
+      "Its orbit is so elliptical it sometimes comes closer to the Sun than Neptune.",
+      "It shares its neighborhood with countless Kuiper Belt objects, one reason it is not a planet."
+    ],
+  },
+  charon: {
+    id: "charon",
+    name: "Charon",
+    kind: "moon",
+    tagline: "Pluto's near-equal partner",
+    radiusKm: 606.0,
+    color: "#a7a7a7",
+    parent: "pluto",
+    moonOrbit: { parent: "pluto", semiMajorAxisKm: 19_591, periodDays: 6.387, phaseDeg: 0 },
+    stats: [
+      stat("Radius", "606 km"),
+      stat("Orbit", "6.39 days"),
+      stat("Distance", "19,591 km"),
+      stat("Share", "Half Pluto's diameter"),
+    ],
+    facts: [
+      "It is so large relative to Pluto that they are almost a double system, tidally locked to each other.",
+      "A reddish polar cap nicknamed Mordor Macula comes from methane escaping Pluto."
+    ],
+  },
+};
+
+export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
+  { label: "Star", ids: ["sun"] },
+  {
+    label: "Planets",
+    ids: ["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune"],
+  },
+  { label: "Dwarf planet", ids: ["pluto"] },
+  {
+    label: "Major moons",
+    ids: [
+      "moon", "phobos", "deimos",
+      "io", "europa", "ganymede", "callisto",
+      "mimas", "enceladus", "tethys", "dione", "rhea", "titan", "iapetus",
+      "miranda", "ariel", "umbriel", "titania", "oberon",
+      "triton", "charon",
+    ],
+  },
+];
+
+export const KIND_LABELS: Record<BodyKind, string> = {
+  star: "Star",
+  planet: "Planet",
+  dwarf: "Dwarf planet",
+  moon: "Moon",
+};
+
+export function isBodyId(value: string): value is BodyId {
+  return value in BODIES;
+}

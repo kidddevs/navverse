@@ -1,0 +1,122 @@
+import { describe, expect, it } from "vitest";
+import { BODIES, BODY_GROUPS, BodyId } from "../src/data/bodies";
+import {
+  EPHEMERIS_END_JD,
+  EPHEMERIS_START_JD,
+  bodyPositionMeters,
+  distanceToSunMeters,
+  isWithinEphemerisRange,
+} from "../src/engine/ephemeris/solarSystem";
+import { EphemerisTable } from "../src/engine/ephemeris/table";
+import { Vec3d } from "../src/engine/math/vec3d";
+import { J2000_JD, jdUtcToTt } from "../src/engine/time/julian";
+import earthRaw from "../src/data/ephemeris/earth.json";
+
+const AU_M = 149_597_870_700;
+const SAMPLE_JD = jdUtcToTt(J2000_JD + 9500); // ~2026
+
+describe("ephemeris tables", () => {
+  const earth = new EphemerisTable(earthRaw);
+  it("passes exactly through its stored samples", () => {
+    for (const k of [1, 100, 5000, 12_000]) {
+      const jd = earth.startJd + earth.stepDays * k;
+      const stored = new Vec3d(earthRaw.xyz[k * 3], earthRaw.xyz[k * 3 + 1], earthRaw.xyz[k * 3 + 2]);
+      expect(earth.positionKm(jd).sub(stored).length()).toBeLessThan(1e-6);
+    }
+  });
+
+  it("clamps outside its range instead of extrapolating wildly", () => {
+    const first = earth.positionKm(earth.startJd);
+    const below = earth.positionKm(earth.startJd - 500);
+    expect(below.sub(first).length()).toBeLessThan(1e-6);
+    const last = earth.positionKm(earth.endJd);
+    const above = earth.positionKm(earth.endJd + 500);
+    expect(above.sub(last).length()).toBeLessThan(1e-6);
+  });
+
+  it("implies Earth's real orbital speed between samples", () => {
+    const jd = earth.startJd + 2000;
+    const kmPerSecond = earth.positionKm(jd).distanceTo(earth.positionKm(jd + 0.01)) / (0.01 * 86400);
+    expect(kmPerSecond).toBeGreaterThan(27);
+    expect(kmPerSecond).toBeLessThan(33);
+  });
+});
+
+describe("solar system positions", () => {
+  it("covers the present day", () => {
+    expect(isWithinEphemerisRange(SAMPLE_JD)).toBe(true);
+    expect(EPHEMERIS_END_JD - EPHEMERIS_START_JD).toBeGreaterThan(18_000);
+  });
+
+  it("resolves every registered body to a finite position", () => {
+    for (const id of Object.keys(BODIES) as BodyId[]) {
+      const p = bodyPositionMeters(id, SAMPLE_JD);
+      expect(Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z), id).toBe(true);
+    }
+  });
+
+  it("keeps Earth between 0.98 and 1.02 AU from the Sun across 50 years", () => {
+    for (let jd = EPHEMERIS_START_JD + 2; jd < EPHEMERIS_END_JD - 2; jd += 365) {
+      const au = distanceToSunMeters("earth", jd) / AU_M;
+      expect(au).toBeGreaterThan(0.98);
+      expect(au).toBeLessThan(1.02);
+    }
+  });
+
+  it("keeps the Moon within 350,000-410,000 km of Earth", () => {
+    for (let jd = EPHEMERIS_START_JD + 2; jd < EPHEMERIS_END_JD - 2; jd += 45) {
+      const d = bodyPositionMeters("moon", jd).sub(bodyPositionMeters("earth", jd)).length();
+      expect(d).toBeGreaterThan(3.5e8);
+      expect(d).toBeLessThan(4.1e8);
+    }
+  });
+
+  it("returns the Moon near its starting point after one sidereal month", () => {
+    const start = bodyPositionMeters("moon", SAMPLE_JD).sub(bodyPositionMeters("earth", SAMPLE_JD)).normalize();
+    const later = bodyPositionMeters("moon", SAMPLE_JD + 27.3216).sub(bodyPositionMeters("earth", SAMPLE_JD + 27.3216)).normalize();
+    expect(start.dot(later)).toBeGreaterThan(0.98);
+  });
+
+  it("orders the planets outwards from the Sun", () => {
+    const mean = (id: BodyId) => {
+      let sum = 0;
+      let n = 0;
+      for (let jd = EPHEMERIS_START_JD + 10; jd < EPHEMERIS_END_JD - 10; jd += 365) {
+        sum += distanceToSunMeters(id, jd);
+        n++;
+      }
+      return sum / n;
+    };
+    const order: BodyId[] = ["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune"];
+    const distances = order.map(mean);
+    for (let i = 1; i < distances.length; i++) {
+      expect(distances[i]).toBeGreaterThan(distances[i - 1]);
+    }
+    expect(mean("pluto")).toBeGreaterThan(mean("neptune"));
+  });
+
+  it("keeps moons bound to their parents", () => {
+    for (const group of BODY_GROUPS) {
+      for (const id of group.ids) {
+        const info = BODIES[id];
+        if (!info.moonOrbit) continue;
+        const parent = bodyPositionMeters(info.moonOrbit.parent, SAMPLE_JD);
+        const moon = bodyPositionMeters(id, SAMPLE_JD);
+        const a = info.moonOrbit.semiMajorAxisKm * 1000;
+        expect(moon.distanceTo(parent)).toBeCloseTo(a, 0);
+      }
+    }
+  });
+
+  it("lists every body exactly once in the browser groups", () => {
+    const seen = new Set<string>();
+    for (const group of BODY_GROUPS) {
+      for (const id of group.ids) {
+        expect(seen.has(id), id).toBe(false);
+        expect(BODIES[id].id).toBe(id);
+        seen.add(id);
+      }
+    }
+    expect(seen.size).toBe(Object.keys(BODIES).length);
+  });
+});
