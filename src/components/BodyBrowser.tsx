@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { BODIES, BODY_GROUPS, BodyId, KIND_LABELS } from "../data/bodies";
+import { bodyMatches } from "../lib/search";
 
 interface BodyBrowserProps {
   focus: BodyId;
@@ -18,7 +19,7 @@ export function BodyBrowser({ focus, onSelect, onClose }: BodyBrowserProps) {
   const needle = query.trim().toLowerCase();
   const groups = BODY_GROUPS.map((group) => ({
     label: group.label,
-    ids: group.ids.filter((id) => needle === "" || BODIES[id].name.toLowerCase().includes(needle)),
+    ids: group.ids.filter((id) => bodyMatches(BODIES[id], needle)),
   })).filter((group) => group.ids.length > 0);
 
   return (

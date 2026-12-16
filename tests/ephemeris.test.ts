@@ -194,6 +194,10 @@ describe("solar system positions", () => {
       expect(lightYears(nearby) / 1e6, nearby).toBeGreaterThan(8);
       expect(lightYears(nearby) / 1e6, nearby).toBeLessThan(24);
     }
+    expect(lightYears("m104") / 1e6).toBeGreaterThan(28);
+    expect(lightYears("m104") / 1e6).toBeLessThan(34);
+    expect(lightYears("m106") / 1e6).toBeGreaterThan(21);
+    expect(lightYears("m106") / 1e6).toBeLessThan(27);
     for (const virgo of ["m49", "m60", "m84", "m86", "m87"] as BodyId[]) {
       expect(lightYears(virgo) / 1e6, virgo).toBeGreaterThan(50);
       expect(lightYears(virgo) / 1e6, virgo).toBeLessThan(57);

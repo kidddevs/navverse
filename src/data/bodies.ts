@@ -82,7 +82,9 @@ type PrimaryId =
   | "m51"
   | "ic342"
   | "ngc253"
-  | "m101";
+  | "m101"
+  | "m104"
+  | "m106";
 
 export type BodyId = PrimaryId | MoonId | NamedStarId;
 
@@ -148,6 +150,8 @@ export interface BodyInfo {
   };
   /** Catalog the fixed position came from, when it is not approximate. */
   positionSource?: string;
+  /** Alternate designations for search (Messier, NGC, common names). */
+  aliases?: string[];
   /** Real mean orbital elements for a planetary moon (JPL SSD). */
   moonElements?: MoonElements;
   cometOrbit?: CometOrbit;
@@ -1108,6 +1112,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     id: "andromeda",
     name: "Andromeda",
     kind: "galaxy",
+    aliases: ["M31", "NGC 224"],
     tagline: "The nearest large galaxy",
     radiusKm: 4.73e17,
     color: "#cfd8ff",
@@ -1130,6 +1135,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     id: "lmc",
     name: "Large Magellanic Cloud",
     kind: "galaxy",
+    aliases: ["LMC", "ESO 56-115"],
     tagline: "A satellite galaxy of the Milky Way",
     radiusKm: 6.62e16,
     color: "#c9d6ff",
@@ -1152,6 +1158,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     id: "smc",
     name: "Small Magellanic Cloud",
     kind: "galaxy",
+    aliases: ["SMC", "NGC 292"],
     tagline: "The smaller companion galaxy",
     radiusKm: 3.31e16,
     color: "#d5dcff",
@@ -1172,6 +1179,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     id: "sagittariusA",
     name: "Sagittarius A*",
     kind: "blackhole",
+    aliases: ["Sgr A*", "Galactic Center black hole"],
     tagline: "The supermassive black hole at the Milky Way's heart",
     radiusKm: 1e8,
     color: "#ffb066",
@@ -1215,6 +1223,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     id: "pleiades",
     name: "Pleiades",
     kind: "cluster",
+    aliases: ["M45", "Seven Sisters", "Melotte 22"],
     tagline: "The Seven Sisters",
     radiusKm: 7.57e13,
     color: "#bcd2ff",
@@ -1237,6 +1246,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     id: "orionNebula",
     name: "Orion Nebula",
     kind: "nebula",
+    aliases: ["M42", "NGC 1976"],
     tagline: "A stellar nursery in Orion's sword",
     radiusKm: 1.14e14,
     color: "#9fc3ff",
@@ -1259,6 +1269,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     id: "crabNebula",
     name: "Crab Nebula",
     kind: "nebula",
+    aliases: ["M1", "NGC 1952"],
     tagline: "The wreck of a recorded supernova",
     radiusKm: 5.2e13,
     color: "#ffb28a",
@@ -1281,6 +1292,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     id: "milkyWay",
     name: "Milky Way",
     kind: "galaxy",
+    aliases: ["Galactic Center", "Home"],
     tagline: "Our home galaxy",
     radiusKm: 9.4607e15,
     color: "#d8d4ff",
@@ -1303,6 +1315,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     id: "triangulum",
     name: "Triangulum",
     kind: "galaxy",
+    aliases: ["M33", "NGC 598"],
     tagline: "The Local Group's third spiral",
     radiusKm: 2.838e17,
     color: "#d3dcff",
@@ -1602,6 +1615,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     id: "m51",
     name: "M51",
     kind: "galaxy",
+    aliases: ["Whirlpool Galaxy", "NGC 5194"],
     tagline: "The Whirlpool Galaxy",
     radiusKm: 3.6e17,
     color: "#d6e0ff",
@@ -1645,6 +1659,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     id: "ngc253",
     name: "Sculptor Galaxy",
     kind: "galaxy",
+    aliases: ["NGC 253", "Silver Coin"],
     tagline: "A starburst seen edge-on",
     radiusKm: 4.26e17,
     color: "#e9dcc6",
@@ -1666,6 +1681,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     id: "m101",
     name: "M101",
     kind: "galaxy",
+    aliases: ["Pinwheel Galaxy", "NGC 5457"],
     tagline: "The Pinwheel Galaxy",
     radiusKm: 8.0e17,
     color: "#d8e2ff",
@@ -1682,6 +1698,50 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
       "It is a grand-design spiral seen almost face-on, nearly twice the Milky Way's width.",
       "Gravitational encounters with companions have made it lopsided.",
       "It hosts thousands of HII regions and several recent supernovae.",
+    ],
+  },
+  m104: {
+    id: "m104",
+    name: "Sombrero Galaxy",
+    kind: "galaxy",
+    aliases: ["M104", "NGC 4594"],
+    tagline: "The hat-shaped galaxy",
+    radiusKm: 2.37e17,
+    color: "#e8ddc8",
+    starPosition: { raDeg: 189.9976, decDeg: -11.6231, distancePc: 9_550_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "31 Mly"),
+      stat("Type", "Lenticular/spiral (M104, NGC 4594)"),
+      stat("Diameter", "~50,000 ly"),
+      stat("Constellation", "Virgo"),
+      stat("Black hole", "~1 billion Suns"),
+    ],
+    facts: [
+      "It is seen almost edge-on, so its bulge and dust lane look like a sombrero.",
+      "It hosts a rich system of globular clusters and an active nucleus.",
+    ],
+  },
+  m106: {
+    id: "m106",
+    name: "M106",
+    kind: "galaxy",
+    aliases: ["NGC 4258"],
+    tagline: "The galaxy with a jet-powered heart",
+    radiusKm: 5.68e17,
+    color: "#d9e1ff",
+    starPosition: { raDeg: 184.7396, decDeg: 47.304, distancePc: 7_300_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "23.8 Mly"),
+      stat("Type", "Seyfert spiral (NGC 4258)"),
+      stat("Diameter", "~120,000 ly"),
+      stat("Constellation", "Canes Venatici"),
+      stat("Group", "M106 Group"),
+    ],
+    facts: [
+      "Its anomalous arms glow from jets launched by the active nucleus, not just starlight.",
+      "Water masers around its black hole gave one of the most precise extragalactic distances.",
     ],
   },
 };
@@ -1788,7 +1848,7 @@ export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
     label: "Deep sky",
     ids: [
       "milkyWay", "pleiades", "orionNebula", "crabNebula", "lmc", "smc",
-      "sagittariusA", "andromeda", "m32", "m110", "triangulum", "ngc6822", "ngc147", "ngc185", "ic10", "ic1613", "ic342", "m81", "m82", "m51", "ngc253", "m49", "m60", "m84", "m86", "m87", "m101",
+      "sagittariusA", "andromeda", "m32", "m110", "triangulum", "ngc6822", "ngc147", "ngc185", "ic10", "ic1613", "ic342", "m81", "m82", "m51", "ngc253", "m104", "m106", "m49", "m60", "m84", "m86", "m87", "m101",
     ],
   },
   ...Object.entries(PARENT_NAMES).map(([parent, name]) => ({
