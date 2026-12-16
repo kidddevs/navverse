@@ -55,6 +55,11 @@ await page.waitForTimeout(250);
 const helpOpen = await page.evaluate(() => !!document.querySelector(".shortcuts-panel"));
 await page.keyboard.press("Escape");
 
+const slider = await page.evaluate(() => {
+  const el = document.querySelector(".time-slider");
+  return { valueText: el?.getAttribute("aria-valuetext"), ariaLabel: el?.getAttribute("aria-label") };
+});
+
 const timeBefore = await page.textContent(".time-head time");
 await page.keyboard.press("ArrowRight");
 await page.waitForTimeout(250);
@@ -80,5 +85,6 @@ console.log(JSON.stringify({
   afterEscape,
   helpOpen,
   timeStep: { before: timeBefore, after: timeAfter },
+  timeSlider: slider,
   axTree: { buttons: buttons.length, unnamedButtons: unnamedButtons.length, ignoredNodes },
 }, null, 2));

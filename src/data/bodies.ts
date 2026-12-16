@@ -79,7 +79,10 @@ type PrimaryId =
   | "m86"
   | "m81"
   | "m82"
-  | "m51";
+  | "m51"
+  | "ic342"
+  | "ngc253"
+  | "m101";
 
 export type BodyId = PrimaryId | MoonId | NamedStarId;
 
@@ -1617,6 +1620,70 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
       "It is a classic target for observing star formation in spiral arms.",
     ],
   },
+  ic342: {
+    id: "ic342",
+    name: "IC 342",
+    kind: "galaxy",
+    tagline: "The hidden galaxy",
+    radiusKm: 2.37e17,
+    color: "#e6d9c4",
+    starPosition: { raDeg: 56.7021, decDeg: 68.0964, distancePc: 3_280_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "10.7 Mly"),
+      stat("Type", "Intermediate spiral"),
+      stat("Diameter", "~50,000 ly"),
+      stat("Constellation", "Camelopardalis"),
+      stat("Group", "IC 342/Maffei"),
+    ],
+    facts: [
+      "It is one of the nearest large spirals, but dust in the Milky Way hides it from view.",
+      "It anchors a nearby galaxy group that also includes Maffei 1 and 2.",
+    ],
+  },
+  ngc253: {
+    id: "ngc253",
+    name: "Sculptor Galaxy",
+    kind: "galaxy",
+    tagline: "A starburst seen edge-on",
+    radiusKm: 4.26e17,
+    color: "#e9dcc6",
+    starPosition: { raDeg: 11.888, decDeg: -25.2882, distancePc: 3_500_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "11.4 Mly"),
+      stat("Type", "Barred spiral/starburst (NGC 253)"),
+      stat("Diameter", "~90,000 ly"),
+      stat("Constellation", "Sculptor"),
+      stat("Group", "Sculptor Group"),
+    ],
+    facts: [
+      "It is the brightest member of the Sculptor Group and one of the closest starburst galaxies.",
+      "Its dusty disc is forming stars rapidly, visible as bright knots along the plane.",
+    ],
+  },
+  m101: {
+    id: "m101",
+    name: "M101",
+    kind: "galaxy",
+    tagline: "The Pinwheel Galaxy",
+    radiusKm: 8.0e17,
+    color: "#d8e2ff",
+    starPosition: { raDeg: 210.8022, decDeg: 54.3489, distancePc: 6_440_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "21 Mly"),
+      stat("Type", "Face-on spiral (NGC 5457)"),
+      stat("Diameter", "~170,000 ly"),
+      stat("Constellation", "Ursa Major"),
+      stat("Group", "M101 Group"),
+    ],
+    facts: [
+      "It is a grand-design spiral seen almost face-on, nearly twice the Milky Way's width.",
+      "Gravitational encounters with companions have made it lopsided.",
+      "It hosts thousands of HII regions and several recent supernovae.",
+    ],
+  },
 };
 
 const PARENT_NAMES: Record<string, string> = {
@@ -1721,7 +1788,7 @@ export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
     label: "Deep sky",
     ids: [
       "milkyWay", "pleiades", "orionNebula", "crabNebula", "lmc", "smc",
-      "sagittariusA", "andromeda", "m32", "m110", "triangulum", "ngc6822", "ngc147", "ngc185", "ic10", "ic1613", "m81", "m82", "m49", "m60", "m84", "m86", "m87", "m51",
+      "sagittariusA", "andromeda", "m32", "m110", "triangulum", "ngc6822", "ngc147", "ngc185", "ic10", "ic1613", "ic342", "m81", "m82", "m51", "ngc253", "m49", "m60", "m84", "m86", "m87", "m101",
     ],
   },
   ...Object.entries(PARENT_NAMES).map(([parent, name]) => ({

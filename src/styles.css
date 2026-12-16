@@ -51,6 +51,7 @@ button {
 .scene {
   position: absolute;
   inset: 0;
+  z-index: 0;
 }
 
 .scene canvas {
@@ -93,6 +94,7 @@ button {
 .hud {
   position: absolute;
   inset: 0;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 14px;

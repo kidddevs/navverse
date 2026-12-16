@@ -179,7 +179,6 @@ export default function App() {
       <p className="sr-only" aria-live="polite">
         {announcement}
       </p>
-      <div ref={containerRef} className="scene" />
       <div className="hud">
         <header className="hud-top">
           <div className="brand">
@@ -309,6 +308,8 @@ export default function App() {
           ) : null}
         </footer>
       </div>
+
+      <div ref={containerRef} className="scene" />
 
       <div className="zoom-controls" role="group" aria-label="Zoom">
         <button type="button" className="zoom-button" onClick={zoomIn} aria-label="Zoom in">

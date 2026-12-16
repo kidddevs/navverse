@@ -58,6 +58,7 @@ export function TimeControls({
         value={jd}
         onChange={(event) => onSeek(Number(event.target.value))}
         aria-label="Simulated date"
+        aria-valuetext={formatJdUtc(jd)}
       />
       <div className="time-controls">
         <button
