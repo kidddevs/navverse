@@ -84,7 +84,13 @@ type PrimaryId =
   | "ngc253"
   | "m101"
   | "m104"
-  | "m106";
+  | "m106"
+  | "ngc104"
+  | "rosetteNebula"
+  | "omegaCentauri"
+  | "m13"
+  | "veilNebula"
+  | "northAmericaNebula";
 
 export type BodyId = PrimaryId | MoonId | NamedStarId;
 
@@ -1744,6 +1750,133 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
       "Water masers around its black hole gave one of the most precise extragalactic distances.",
     ],
   },
+  // Nebulae and clusters inside the Milky Way, positions from OpenNGC.
+  ngc104: {
+    id: "ngc104",
+    name: "47 Tucanae",
+    kind: "cluster",
+    tagline: "The second-brightest globular cluster",
+    radiusKm: 5.68e14,
+    color: "#ffe6c0",
+    starPosition: { raDeg: 6.0223, decDeg: -72.0814, distancePc: 4_446 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "14,500 ly"),
+      stat("Type", "Globular cluster (NGC 104)"),
+      stat("Diameter", "~120 ly"),
+      stat("Constellation", "Tucana"),
+      stat("Age", "~12 billion years"),
+    ],
+    facts: [
+      "It is a dense ball of hundreds of thousands of ancient stars orbiting the Milky Way.",
+      "It hosts a large population of millisecond pulsars in its core.",
+    ],
+  },
+  rosetteNebula: {
+    id: "rosetteNebula",
+    name: "Rosette Nebula",
+    kind: "nebula",
+    tagline: "A stellar nursery shaped like a rose",
+    radiusKm: 6.15e14,
+    color: "#ff9fb0",
+    starPosition: { raDeg: 97.7275, decDeg: 5.0492, distancePc: 1_594 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "5,200 ly"),
+      stat("Type", "Emission nebula (NGC 2237)"),
+      stat("Diameter", "~130 ly"),
+      stat("Constellation", "Monoceros"),
+      stat("Exciting cluster", "NGC 2244"),
+    ],
+    facts: [
+      "The hot young cluster NGC 2244 at its center powers the glowing gas and sculpts the cavity.",
+      "It is one of the closest large star-forming regions to Earth.",
+    ],
+  },
+  omegaCentauri: {
+    id: "omegaCentauri",
+    name: "Omega Centauri",
+    kind: "cluster",
+    tagline: "The Milky Way's largest globular",
+    radiusKm: 8.14e14,
+    color: "#ffe2b8",
+    starPosition: { raDeg: 201.6912, decDeg: -47.4769, distancePc: 5_240 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "17,090 ly"),
+      stat("Type", "Globular cluster (NGC 5139)"),
+      stat("Diameter", "~170 ly"),
+      stat("Constellation", "Centaurus"),
+      stat("Stars", "~10 million"),
+    ],
+    facts: [
+      "It is the biggest and brightest globular cluster in the Milky Way.",
+      "Its stars span a wide range of ages and chemistry, hinting that it may be the remnant core of a swallowed dwarf galaxy.",
+    ],
+  },
+  m13: {
+    id: "m13",
+    name: "Hercules Cluster",
+    kind: "cluster",
+    tagline: "A swarm of a few hundred thousand suns",
+    radiusKm: 6.81e14,
+    color: "#ffe8c8",
+    starPosition: { raDeg: 250.4232, decDeg: 36.4613, distancePc: 6_807 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "22,200 ly"),
+      stat("Type", "Globular cluster (M13, NGC 6205)"),
+      stat("Diameter", "~145 ly"),
+      stat("Constellation", "Hercules"),
+      stat("Stars", "~300,000"),
+    ],
+    facts: [
+      "It is one of the finest globular clusters in the northern sky.",
+      "The 1974 Arecibo message, humanity's first deliberate radio greeting, was aimed in its direction.",
+    ],
+  },
+  veilNebula: {
+    id: "veilNebula",
+    name: "Veil Nebula",
+    kind: "nebula",
+    tagline: "The ghost of an ancient supernova",
+    radiusKm: 5.2e14,
+    color: "#9fe3d8",
+    starPosition: { raDeg: 311.4924, decDeg: 30.5951, distancePc: 736 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "2,400 ly"),
+      stat("Type", "Supernova remnant (NGC 6960)"),
+      stat("Diameter", "~110 ly"),
+      stat("Constellation", "Cygnus"),
+      stat("Explosion", "~10,000 years ago"),
+    ],
+    facts: [
+      "The visible filaments are shock-heated gas from a star that exploded thousands of years ago.",
+      "It is also called the Cygnus Loop, and its brightest arcs are the Witch's Broom and the Eastern Veil.",
+    ],
+  },
+  northAmericaNebula: {
+    id: "northAmericaNebula",
+    name: "North America Nebula",
+    kind: "nebula",
+    tagline: "A continent drawn in glowing gas",
+    radiusKm: 4.73e14,
+    color: "#ff8f7a",
+    starPosition: { raDeg: 314.8214, decDeg: 44.5288, distancePc: 794 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "2,590 ly"),
+      stat("Type", "Emission nebula (NGC 7000)"),
+      stat("Diameter", "~100 ly"),
+      stat("Constellation", "Cygnus"),
+      stat("Neighbor", "Pelican Nebula"),
+    ],
+    facts: [
+      "Its dust lanes give it the shape of the North American continent, complete with a Gulf of Mexico.",
+      "It and the Pelican Nebula are parts of one large star-forming complex.",
+    ],
+  },
 };
 
 const PARENT_NAMES: Record<string, string> = {
@@ -1849,6 +1982,7 @@ export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
     ids: [
       "milkyWay", "pleiades", "orionNebula", "crabNebula", "lmc", "smc",
       "sagittariusA", "andromeda", "m32", "m110", "triangulum", "ngc6822", "ngc147", "ngc185", "ic10", "ic1613", "ic342", "m81", "m82", "m51", "ngc253", "m104", "m106", "m49", "m60", "m84", "m86", "m87", "m101",
+      "ngc104", "rosetteNebula", "omegaCentauri", "m13", "veilNebula", "northAmericaNebula",
     ],
   },
   ...Object.entries(PARENT_NAMES).map(([parent, name]) => ({

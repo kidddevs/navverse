@@ -146,6 +146,17 @@ describe("solar system positions", () => {
     for (let i = 1; i < distances.length; i++) {
       expect(distances[i], nearest[i]).toBeGreaterThan(distances[i - 1]);
     }
+    for (const [id, minKly, maxKly] of [
+      ["ngc104", 12, 17],
+      ["rosetteNebula", 4, 6],
+      ["omegaCentauri", 15, 19],
+      ["m13", 20, 24],
+      ["veilNebula", 2, 3],
+      ["northAmericaNebula", 2, 3],
+    ] as [BodyId, number, number][]) {
+      expect(distanceLy(id) / 1000, id).toBeGreaterThan(minKly);
+      expect(distanceLy(id) / 1000, id).toBeLessThan(maxKly);
+    }
     // Fixed interstellar positions do not depend on the clock.
     const drift = bodyPositionMeters("proxima", SAMPLE_JD).sub(bodyPositionMeters("proxima", SAMPLE_JD + 500)).length();
     expect(drift).toBeLessThan(1e-6);
