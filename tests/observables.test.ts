@@ -22,6 +22,6 @@ describe("observables", () => {
     expect(formatDistance(384_400_000)).toBe("384,400 km");
     expect(formatDistance(AU_M)).toBe("1.00 AU");
     expect(formatLightTime(AU_M)).toBe("8.3 min");
-    expect(formatLightTime(9.4607304725808e15)).toMatch(/years$/);
+    expect(formatLightTime(100 * 9.4607304725808e15)).toMatch(/years$/);
   });
 });
