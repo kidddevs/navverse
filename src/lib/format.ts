@@ -1,10 +1,12 @@
 import { jdToDate } from "../engine/time/julian";
 
 export const AU_M = 149_597_870_700;
+export const LY_M = 9.4607304725808e15;
 export const LIGHT_SPEED_M_S = 299_792_458;
 
 export function formatDistance(meters: number): string {
   const km = meters / 1000;
+  if (meters >= 0.1 * LY_M) return `${(meters / LY_M).toFixed(2)} ly`;
   if (meters >= 0.1 * AU_M) return `${(meters / AU_M).toFixed(2)} AU`;
   if (km >= 1e6) return `${(km / 1e6).toFixed(2)} million km`;
   if (km >= 1e4) return `${Math.round(km).toLocaleString("en-US")} km`;

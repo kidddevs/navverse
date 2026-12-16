@@ -76,7 +76,9 @@ const BODY_TEXTURES: Partial<Record<BodyId, string>> = {
   uranus: uranusTextureUrl,
   neptune: neptuneTextureUrl,
 };
-const MAX_DISTANCE_M = 1e13;
+const MAX_DISTANCE_M = 2e18;
+/** Map-scale pin growth is capped so a light-year-distant star stays sane. */
+const MAP_FACTOR_CAP = 10_000;
 /** Below this distance in free space, zoom turns into forward flight. */
 const FLY_THRESHOLD_M = 1e6;
 const TWEEN_MS = 1200;
@@ -204,7 +206,8 @@ export class NavverseScene {
       "Interactive 3D map of the solar system. Use the Browse panel or the on-screen labels to select a body.",
     );
 
-    this.camera = new PerspectiveCamera(this.isCoarsePointer ? 62 : 50, 1, 1e-4, 2e7);
+    // Far plane reaches ~5,000 ly; logarithmic depth keeps the near field precise.
+    this.camera = new PerspectiveCamera(this.isCoarsePointer ? 62 : 50, 1, 1e-4, 5e13);
     this.camera.up.set(0, 0, 1);
 
     this.scene.add(new AmbientLight(0x8899bb, 0.35));
@@ -800,7 +803,7 @@ export class NavverseScene {
       const radiusUnits = BODIES[view.id].radiusKm / KM_PER_UNIT;
       const factor =
         this.scaleMode === "map" && BODIES[view.id].kind !== "comet"
-          ? Math.max(1, (distanceUnits * MIN_ANGULAR_RADIUS_RAD) / radiusUnits)
+          ? Math.min(MAP_FACTOR_CAP, Math.max(1, (distanceUnits * MIN_ANGULAR_RADIUS_RAD) / radiusUnits))
           : 1;
       view.mesh.scale.setScalar(radiusUnits * factor);
 

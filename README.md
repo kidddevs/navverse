@@ -2,7 +2,7 @@
 
 An interactive, scientifically grounded map of the observable universe. **Phase 0: the Solar System.**
 
-Navigate from the Sun out to Pluto, fly to any planet, major moon or comet, scrub time across 50 years of JPL ephemerides, and switch between a navigable map scale and physically true scale. The sky twinkles, Earth's atmosphere and clouds move, city lights glow on its night side, and comet tails bloom as they approach the Sun. Drag to orbit, scroll or pinch to zoom, double-click to dive, or use the on-screen zoom buttons.
+Navigate from the Sun out to Pluto, fly to any planet, major moon or comet, hop to the nearest stars, scrub time across 50 years of JPL ephemerides, and switch between a navigable map scale and physically true scale. The sky twinkles, Earth's atmosphere and clouds move, city lights glow on its night side, and comet tails bloom as they approach the Sun. Drag to orbit, scroll or pinch to zoom, double-click to dive, or use the on-screen zoom buttons.
 
 ## Stack
 
@@ -45,6 +45,7 @@ To refresh ephemerides from JPL Horizons: `node scripts/fetch-ephemeris.mjs` (de
 - **Planet positions:** NASA/JPL Horizons vectors. Interpolation error is far below the source sampling error; treat positions as good to well under ~1,000 km across 2000–2050.
 - **Moon:** same source, 12-hour cadence, geocentric then added to Earth.
 - **Other major moons:** circular Keplerian orbits in the ecliptic plane around their parent. Distances and periods are real; **orbital phase, plane and eccentricity are approximations**, marked in the UI.
+- **Interstellar targets:** fixed ICRS positions and distances from the HYG catalog (heliocentric, Sun at the origin). These are the nearest named stars, not a complete stellar census; the renderer's far plane reaches ~5,000 ly, and map-scale markers are capped so a light-year-distant star stays a sane size.
 - **Comets:** positions from JPL SBDB osculating elements, propagated with a Kepler solver (no perturbations or non-gravitational forces). Tails are illustrative: anti-solar, with length/brightness scaled by `1/r²` activity.
 - **Orientations:** Earth uses GMST (texture-accurate to ~seconds of rotation); the Moon is tidally locked; Saturn's and Uranus' rings use IAU pole directions; other bodies are not orientation-modeled yet.
 - **Stars:** HYG catalog positions at J2000 with real proper motions and distances. Proper motion and annual parallax are applied over simulated time; bright-star colors come from B−V indices. Scintillation is a visual effect (amplitude is disabled under reduced motion).
@@ -66,7 +67,7 @@ The Sun is the origin of the heliocentric frame; the solar barycenter wobble is 
 
 - **Phase 0 (now):** solar system vertical slice: precision engine, 33 bodies incl. comets, time scrubber, scale toggle, info panels, twinkling sky, Earth atmosphere/clouds, keyboard navigation and search.
 - **Phase 1:** planet orientation models, comet orbit paths, tours, mobile device pass, full texture set, Earth night lights.
-- **Phase 2:** stellar neighborhood: Gaia subset, constellations, search across the sky.
+- **Phase 2 (started):** stellar neighborhood: nearest stars are navigable; next: Gaia subset, constellations, search across the sky.
 - **Phase 3:** Milky Way and Local Group.
 - **Phase 4:** cosmic web, CMB boundary, deep-time and deep-zoom experiences.
 

@@ -42,7 +42,17 @@ export type BodyId =
   | "pluto"
   | "charon"
   | "halley"
-  | "encke";
+  | "encke"
+  | "proxima"
+  | "alphaCentauriA"
+  | "alphaCentauriB"
+  | "barnardsStar"
+  | "wolf359"
+  | "lalande21185"
+  | "sirius"
+  | "procyon"
+  | "epsilonEridani"
+  | "cygni61A";
 
 export type BodyKind = "star" | "planet" | "dwarf" | "moon" | "comet";
 
@@ -93,6 +103,11 @@ export interface BodyInfo {
   rotationPeriodDays?: number;
   /** Sidereal orbital period in days, used to draw orbit paths. */
   orbitalPeriodDays?: number;
+  /**
+   * Fixed ICRS position for interstellar targets (HYG catalog). Positions are
+   * heliocentric: the Sun sits at the origin.
+   */
+  starPosition?: { raDeg: number; decDeg: number; distancePc: number };
   cometOrbit?: CometOrbit;
   stats: BodyStat[];
   facts: string[];
@@ -833,6 +848,220 @@ export const BODIES: Record<BodyId, BodyInfo> = {
       "It passes close to the Sun, so its ices sublimate fast and its tail can flare dramatically.",
     ],
   },
+  proxima: {
+    id: "proxima",
+    name: "Proxima Centauri",
+    kind: "star",
+    tagline: "The closest star to the Sun",
+    radiusKm: 104_000,
+    color: "#ff8a6b",
+    starPosition: { raDeg: 14.495985, decDeg: -62.679485, distancePc: 1.2959 },
+    stats: [
+      stat("Distance", "4.23 ly"),
+      stat("Spectral type", "M5.5Ve"),
+      stat("Apparent mag", "11.0"),
+      stat("Radius", "≈ 0.15 R☉"),
+      stat("Constellation", "Centaurus"),
+      stat("Planets", "Proxima b"),
+    ],
+    facts: [
+      "It is the nearest known star to the Sun, a faint red dwarf in the Alpha Centauri system.",
+      "It hosts Proxima b, a roughly Earth-mass planet in the habitable zone.",
+      "Violent flares make its neighborhood harsh for life as we know it.",
+    ],
+  },
+  alphaCentauriA: {
+    id: "alphaCentauriA",
+    name: "Alpha Centauri A",
+    kind: "star",
+    tagline: "The Sun's nearest Sun-like neighbor",
+    radiusKm: 849_000,
+    color: "#ffe9b0",
+    starPosition: { raDeg: 14.660765, decDeg: -60.833976, distancePc: 1.3248 },
+    stats: [
+      stat("Distance", "4.32 ly"),
+      stat("Spectral type", "G2V"),
+      stat("Apparent mag", "-0.01"),
+      stat("Radius", "≈ 1.22 R☉"),
+      stat("Constellation", "Centaurus"),
+      stat("Companion", "Alpha Centauri B"),
+    ],
+    facts: [
+      "It is almost a twin of the Sun in color and mass, and the closest Sun-like star.",
+      "With Alpha Centauri B it orbits a common center every ~80 years.",
+      "Together with Proxima Centauri it forms a triple system.",
+    ],
+  },
+  alphaCentauriB: {
+    id: "alphaCentauriB",
+    name: "Alpha Centauri B",
+    kind: "star",
+    tagline: "The orange dwarf beside the Sun's twin",
+    radiusKm: 599_000,
+    color: "#ffc27a",
+    starPosition: { raDeg: 14.660346, decDeg: -60.8383, distancePc: 1.3248 },
+    stats: [
+      stat("Distance", "4.32 ly"),
+      stat("Spectral type", "K1V"),
+      stat("Apparent mag", "1.35"),
+      stat("Radius", "≈ 0.86 R☉"),
+      stat("Constellation", "Centaurus"),
+      stat("Companion", "Alpha Centauri A"),
+    ],
+    facts: [
+      "It is a K-type orange dwarf, slightly cooler and less massive than the Sun.",
+      "Its orbit with Alpha Centauri A brings them as close as ~11 AU.",
+    ],
+  },
+  barnardsStar: {
+    id: "barnardsStar",
+    name: "Barnard's Star",
+    kind: "star",
+    tagline: "The fastest-moving star in Earth's sky",
+    radiusKm: 139_000,
+    color: "#ff9d7a",
+    starPosition: { raDeg: 17.963472, decDeg: 4.693388, distancePc: 1.8238 },
+    stats: [
+      stat("Distance", "5.95 ly"),
+      stat("Spectral type", "M4V"),
+      stat("Apparent mag", "9.5"),
+      stat("Radius", "≈ 0.2 R☉"),
+      stat("Constellation", "Ophiuchus"),
+      stat("Proper motion", "~10.3″/yr"),
+    ],
+    facts: [
+      "Its proper motion is the largest seen from Earth: it crosses a Moon-width every ~190 years.",
+      "It has been a favorite target in the search for nearby exoplanets for a century.",
+    ],
+  },
+  wolf359: {
+    id: "wolf359",
+    name: "Wolf 359",
+    kind: "star",
+    tagline: "A dim ember next door",
+    radiusKm: 111_000,
+    color: "#ff7d5c",
+    starPosition: { raDeg: 10.941484, decDeg: 7.01532, distancePc: 2.3906 },
+    stats: [
+      stat("Distance", "7.80 ly"),
+      stat("Spectral type", "M6V"),
+      stat("Apparent mag", "13.5"),
+      stat("Radius", "≈ 0.16 R☉"),
+      stat("Constellation", "Leo"),
+      stat("Planets", "Multiple candidates"),
+    ],
+    facts: [
+      "It is one of the faintest stars within 10 light-years, far too dim to see without a telescope.",
+      "Its hostile flares and close-in planet candidates make it a benchmark for red-dwarf habitability studies.",
+    ],
+  },
+  lalande21185: {
+    id: "lalande21185",
+    name: "Lalande 21185",
+    kind: "star",
+    tagline: "A red dwarf in the Big Dipper's neighborhood",
+    radiusKm: 271_000,
+    color: "#ffab7d",
+    starPosition: { raDeg: 11.055632, decDeg: 35.969877, distancePc: 2.5469 },
+    stats: [
+      stat("Distance", "8.31 ly"),
+      stat("Spectral type", "M2V"),
+      stat("Apparent mag", "7.5"),
+      stat("Radius", "≈ 0.39 R☉"),
+      stat("Constellation", "Ursa Major"),
+      stat("Planets", "Candidates reported"),
+    ],
+    facts: [
+      "It is one of the nearest red dwarfs and is visible in binoculars under dark skies.",
+      "Long-running astrometric surveys have reported planet candidates around it.",
+    ],
+  },
+  sirius: {
+    id: "sirius",
+    name: "Sirius",
+    kind: "star",
+    tagline: "The brightest star in Earth's night sky",
+    radiusKm: 1_190_000,
+    color: "#cfe4ff",
+    starPosition: { raDeg: 6.752481, decDeg: -16.716116, distancePc: 2.6371 },
+    stats: [
+      stat("Distance", "8.60 ly"),
+      stat("Spectral type", "A1V"),
+      stat("Apparent mag", "-1.46"),
+      stat("Radius", "≈ 1.71 R☉"),
+      stat("Constellation", "Canis Major"),
+      stat("Companion", "Sirius B (white dwarf)"),
+    ],
+    facts: [
+      "It is the brightest star in Earth's night sky, largely because it is both bright and close.",
+      "Sirius B is a white dwarf: a Sun's worth of mass squeezed into an Earth-sized sphere.",
+      "Its color and brightness made it a cornerstone of ancient calendars.",
+    ],
+  },
+  procyon: {
+    id: "procyon",
+    name: "Procyon",
+    kind: "star",
+    tagline: "The Little Dog Star",
+    radiusKm: 1_427_000,
+    color: "#f2f0d8",
+    starPosition: { raDeg: 7.655033, decDeg: 5.224993, distancePc: 3.5142 },
+    stats: [
+      stat("Distance", "11.46 ly"),
+      stat("Spectral type", "F5IV-V"),
+      stat("Apparent mag", "0.4"),
+      stat("Radius", "≈ 2.05 R☉"),
+      stat("Constellation", "Canis Minor"),
+      stat("Companion", "Procyon B (white dwarf)"),
+    ],
+    facts: [
+      "It is one of the brightest stars in Earth's sky and the brightest in Canis Minor.",
+      "Like Sirius, it is a binary with a white dwarf companion.",
+    ],
+  },
+  epsilonEridani: {
+    id: "epsilonEridani",
+    name: "Epsilon Eridani",
+    kind: "star",
+    tagline: "A young Sun-like neighbor with a disk",
+    radiusKm: 515_000,
+    color: "#ffcf8a",
+    starPosition: { raDeg: 3.548848, decDeg: -9.458262, distancePc: 3.2161 },
+    stats: [
+      stat("Distance", "10.49 ly"),
+      stat("Spectral type", "K2V"),
+      stat("Apparent mag", "3.73"),
+      stat("Radius", "≈ 0.74 R☉"),
+      stat("Constellation", "Eridanus"),
+      stat("Planets", "Epsilon Eridani b"),
+    ],
+    facts: [
+      "It is a young star (under a billion years) with a dusty debris disk.",
+      "Its giant planet Epsilon Eridani b was one of the first discovered around a nearby star.",
+      "Its youth and proximity made it an early target of SETI searches.",
+    ],
+  },
+  cygni61A: {
+    id: "cygni61A",
+    name: "61 Cygni A",
+    kind: "star",
+    tagline: "The first star whose distance was measured",
+    radiusKm: 466_000,
+    color: "#ffb87a",
+    starPosition: { raDeg: 21.114794, decDeg: 38.749415, distancePc: 3.4865 },
+    stats: [
+      stat("Distance", "11.37 ly"),
+      stat("Spectral type", "K5V"),
+      stat("Apparent mag", "5.2"),
+      stat("Radius", "≈ 0.67 R☉"),
+      stat("Constellation", "Cygnus"),
+      stat("Companion", "61 Cygni B"),
+    ],
+    facts: [
+      "In 1838 Friedrich Bessel measured its parallax, the first reliable stellar distance.",
+      "It is a binary of two orange dwarfs with a wide, slow orbit.",
+    ],
+  },
 };
 
 export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
@@ -853,6 +1082,13 @@ export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
     ],
   },
   { label: "Comets", ids: ["halley", "encke"] },
+  {
+    label: "Nearest stars",
+    ids: [
+      "proxima", "alphaCentauriA", "alphaCentauriB", "barnardsStar", "wolf359",
+      "lalande21185", "sirius", "procyon", "epsilonEridani", "cygni61A",
+    ],
+  },
 ];
 
 export const KIND_LABELS: Record<BodyKind, string> = {

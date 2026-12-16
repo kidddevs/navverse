@@ -19,7 +19,7 @@ import { BODIES, BodyId } from "../../data/bodies";
 import { DEG2RAD, normalizeRadians } from "../math/angles";
 import { Vec3d } from "../math/vec3d";
 import { J2000_JD } from "../time/julian";
-import { eclipticToEquatorial } from "../frames/equatorial";
+import { eclipticToEquatorial, raDecToUnit } from "../frames/equatorial";
 import { EphemerisTable } from "./table";
 
 const HELIOCENTRIC: Partial<Record<BodyId, EphemerisTable>> = {
@@ -47,6 +47,7 @@ export function isWithinEphemerisRange(jdTdb: number): boolean {
 }
 
 const AU_M = 149_597_870_700;
+export const PARSEC_M = 3.0856775814913673e16;
 
 /**
  * Heliocentric position of a comet from JPL SBDB osculating elements.
@@ -110,6 +111,10 @@ export function bodyPositionMeters(id: BodyId, jdTdb: number): Vec3d {
   const heliocentric = HELIOCENTRIC[id];
   if (heliocentric) return heliocentric.positionMeters(jdTdb);
   const info = BODIES[id];
+  if (info.starPosition) {
+    const { raDeg, decDeg, distancePc } = info.starPosition;
+    return raDecToUnit(raDeg, decDeg).scale(distancePc * PARSEC_M);
+  }
   if (info.cometOrbit) return cometPositionMeters(id, jdTdb);
   if (info.moonOrbit) {
     const parent = bodyPositionMeters(info.moonOrbit.parent, jdTdb);

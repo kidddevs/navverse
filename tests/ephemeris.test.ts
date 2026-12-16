@@ -132,6 +132,24 @@ describe("solar system positions", () => {
     }
   });
 
+  it("places the nearest stars at their catalog distances", () => {
+    const LY_M = 9.4607304725808e15;
+    const distanceLy = (id: BodyId) => bodyPositionMeters(id, SAMPLE_JD).length() / LY_M;
+    expect(distanceLy("proxima")).toBeGreaterThan(4.1);
+    expect(distanceLy("proxima")).toBeLessThan(4.35);
+    const nearest: BodyId[] = [
+      "proxima", "alphaCentauriA", "barnardsStar", "wolf359", "lalande21185",
+      "sirius", "epsilonEridani", "cygni61A", "procyon",
+    ];
+    const distances = nearest.map(distanceLy);
+    for (let i = 1; i < distances.length; i++) {
+      expect(distances[i], nearest[i]).toBeGreaterThan(distances[i - 1]);
+    }
+    // Fixed interstellar positions do not depend on the clock.
+    const drift = bodyPositionMeters("proxima", SAMPLE_JD).sub(bodyPositionMeters("proxima", SAMPLE_JD + 500)).length();
+    expect(drift).toBeLessThan(1e-6);
+  });
+
   it("keeps moons bound to their parents", () => {
     for (const group of BODY_GROUPS) {
       for (const id of group.ids) {
