@@ -92,7 +92,16 @@ type PrimaryId =
   | "veilNebula"
   | "northAmericaNebula";
 
-export type BodyId = PrimaryId | MoonId | NamedStarId;
+/** Objects added through the compact catalog table below. */
+type CatalogExtraId =
+  | "ringNebula"
+  | "dumbbellNebula"
+  | "lagoonNebula"
+  | "trifidNebula"
+  | "sunflowerGalaxy"
+  | "blackEyeGalaxy";
+
+export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
 export type BodyKind = "star" | "planet" | "dwarf" | "moon" | "comet" | "galaxy" | "blackhole" | "nebula" | "cluster";
 
@@ -1879,6 +1888,88 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
   },
 };
 
+/**
+ * Compact batch for catalog objects: one row instead of a full literal.
+ * Coordinates are OpenNGC (ICRS); distances are published values.
+ */
+interface CatalogExtra {
+  id: CatalogExtraId;
+  name: string;
+  kind: BodyKind;
+  tagline: string;
+  radiusKm: number;
+  color: string;
+  raDeg: number;
+  decDeg: number;
+  distancePc: number;
+  aliases?: string[];
+  stats: [label: string, value: string][];
+  facts: string[];
+}
+
+const CATALOG_EXTRAS: CatalogExtra[] = [
+  {
+    id: "ringNebula", name: "Ring Nebula", kind: "nebula",
+    tagline: "A dying star's smoke ring", radiusKm: 6.15e12, color: "#a8e6c8",
+    raDeg: 283.3959, decDeg: 33.0286, distancePc: 788, aliases: ["M57", "NGC 6720"],
+    stats: [["Distance", "2,570 ly"], ["Type", "Planetary nebula"], ["Diameter", "~1.3 ly"], ["Constellation", "Lyra"], ["Central star", "White dwarf"]],
+    facts: [
+      "It is the expanding shell of a Sun-like star that shed its outer layers.",
+      "The white dwarf at its center is the exposed core of that star.",
+    ],
+  },
+  {
+    id: "dumbbellNebula", name: "Dumbbell Nebula", kind: "nebula",
+    tagline: "One of the brightest planetary nebulae", radiusKm: 6.15e12, color: "#9fd8ff",
+    raDeg: 299.9016, decDeg: 22.721, distancePc: 417, aliases: ["M27", "NGC 6853"],
+    stats: [["Distance", "1,360 ly"], ["Type", "Planetary nebula"], ["Diameter", "~1.3 ly"], ["Constellation", "Vulpecula"], ["Discovered", "1764"]],
+    facts: [
+      "Its bipolar lobes give it the dumbbell shape when seen from Earth.",
+      "It was the first planetary nebula ever discovered, by Charles Messier.",
+    ],
+  },
+  {
+    id: "lagoonNebula", name: "Lagoon Nebula", kind: "nebula",
+    tagline: "A giant nursery split by a dark lagoon", radiusKm: 5.2e14, color: "#ff9aa8",
+    raDeg: 270.922, decDeg: -24.3802, distancePc: 1_257, aliases: ["M8", "NGC 6523"],
+    stats: [["Distance", "4,100 ly"], ["Type", "Emission nebula"], ["Diameter", "~110 ly"], ["Constellation", "Sagittarius"], ["Cluster", "NGC 6530"]],
+    facts: [
+      "It is a naked-eye star-forming region in the direction of the galactic center.",
+      "The dark 'lagoon' is a dust lane separating its glowing halves; the Hourglass Nebula sits inside.",
+    ],
+  },
+  {
+    id: "trifidNebula", name: "Trifid Nebula", kind: "nebula",
+    tagline: "Three flavors of nebula in one", radiusKm: 1.89e14, color: "#ff9fb0",
+    raDeg: 270.6755, decDeg: -22.9719, distancePc: 1_594, aliases: ["M20", "NGC 6514"],
+    stats: [["Distance", "5,200 ly"], ["Type", "Emission + reflection nebula"], ["Diameter", "~40 ly"], ["Constellation", "Sagittarius"], ["Discovered", "Messier, 1764"]],
+    facts: [
+      "Dark dust lanes split it into three lobes, giving it its name.",
+      "It combines a red emission core, a blue reflection region and dark obscuring dust.",
+    ],
+  },
+  {
+    id: "sunflowerGalaxy", name: "Sunflower Galaxy", kind: "galaxy",
+    tagline: "A flocculent spiral in the hunt for star formation", radiusKm: 4.64e17, color: "#e6dfc9",
+    raDeg: 198.9555, decDeg: 42.0293, distancePc: 8_280_000, aliases: ["M63", "NGC 5055"],
+    stats: [["Distance", "27 Mly"], ["Type", "Flocculent spiral"], ["Diameter", "~98,000 ly"], ["Constellation", "Canes Venatici"], ["Group", "M51 Group"]],
+    facts: [
+      "Its many short spiral segments look like sunflower petals rather than long arms.",
+      "It is a member of the M51 group and was catalogued by Messier in 1779.",
+    ],
+  },
+  {
+    id: "blackEyeGalaxy", name: "Black Eye Galaxy", kind: "galaxy",
+    tagline: "A galaxy with a dusty black eye", radiusKm: 2.55e17, color: "#e8dfc8",
+    raDeg: 194.1818, decDeg: 21.683, distancePc: 5_210_000, aliases: ["M64", "NGC 4826"],
+    stats: [["Distance", "17 Mly"], ["Type", "Spiral"], ["Diameter", "~54,000 ly"], ["Constellation", "Coma Berenices"], ["Special", "Counter-rotating gas"]],
+    facts: [
+      "A dark dust band crosses its bright core, giving it the black-eye look.",
+      "Its inner and outer gas discs rotate in opposite directions, likely after a merger.",
+    ],
+  },
+];
+
 const PARENT_NAMES: Record<string, string> = {
   earth: "Earth",
   mars: "Mars",
@@ -1922,6 +2013,22 @@ for (const moon of MOONS) {
       "Orbit computed from JPL mean elements.",
       ...(moon.radiusKm === null ? ["Its size has not been measured, so it is drawn as a small marker."] : []),
     ],
+  };
+}
+
+for (const extra of CATALOG_EXTRAS) {
+  REGISTRY[extra.id] = {
+    id: extra.id,
+    name: extra.name,
+    kind: extra.kind,
+    tagline: extra.tagline,
+    radiusKm: extra.radiusKm,
+    color: extra.color,
+    starPosition: { raDeg: extra.raDeg, decDeg: extra.decDeg, distancePc: extra.distancePc },
+    positionSource: "OpenNGC",
+    aliases: extra.aliases,
+    stats: extra.stats.map(([label, value]) => stat(label, value)),
+    facts: extra.facts,
   };
 }
 
@@ -1983,6 +2090,7 @@ export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
       "milkyWay", "pleiades", "orionNebula", "crabNebula", "lmc", "smc",
       "sagittariusA", "andromeda", "m32", "m110", "triangulum", "ngc6822", "ngc147", "ngc185", "ic10", "ic1613", "ic342", "m81", "m82", "m51", "ngc253", "m104", "m106", "m49", "m60", "m84", "m86", "m87", "m101",
       "ngc104", "rosetteNebula", "omegaCentauri", "m13", "veilNebula", "northAmericaNebula",
+      ...CATALOG_EXTRAS.map((extra) => extra.id),
     ],
   },
   ...Object.entries(PARENT_NAMES).map(([parent, name]) => ({
