@@ -979,9 +979,16 @@ export class NavverseScene {
     }
   }
 
+  /** Hiding a label must also remove it from the tab order and a11y tree. */
+  private setLabelVisible(view: BodyView, visible: boolean): void {
+    view.label.classList.toggle("is-hidden", !visible);
+    view.label.tabIndex = visible ? 0 : -1;
+    view.label.setAttribute("aria-hidden", visible ? "false" : "true");
+  }
+
   private updateLabels(): void {
     if (!this.labelsVisible) {
-      for (const view of this.views.values()) view.label.classList.add("is-hidden");
+      for (const view of this.views.values()) this.setLabelVisible(view, false);
       return;
     }
     const width = this.container.clientWidth;
@@ -1000,7 +1007,7 @@ export class NavverseScene {
         Math.abs(projected.x) < 1.05 &&
         Math.abs(projected.y) < 1.05;
       if (!inFrustum || !this.isLabelVisible(view.id)) {
-        view.label.classList.add("is-hidden");
+        this.setLabelVisible(view, false);
         continue;
       }
       candidates.push({
@@ -1016,7 +1023,7 @@ export class NavverseScene {
     for (const candidate of candidates) {
       const collides = placed.some((p) => Math.abs(p.x - candidate.x) < 90 && Math.abs(p.y - candidate.y) < 18);
       const label = this.views.get(candidate.id)!.label;
-      label.classList.toggle("is-hidden", collides);
+      this.setLabelVisible(this.views.get(candidate.id)!, !collides);
       if (!collides) {
         placed.push({ x: candidate.x, y: candidate.y });
         label.style.transform = `translate(-50%, -50%) translate(${candidate.x.toFixed(1)}px, ${candidate.y.toFixed(1)}px)`;

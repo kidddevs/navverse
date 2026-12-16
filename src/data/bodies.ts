@@ -70,7 +70,9 @@ type PrimaryId =
   | "m110"
   | "ngc6822"
   | "ngc147"
-  | "ngc185";
+  | "ngc185"
+  | "ic10"
+  | "ic1613";
 
 export type BodyId = PrimaryId | MoonId | NamedStarId;
 
@@ -1411,6 +1413,48 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
       "It is one of Andromeda's classic dwarf companions, alongside NGC 147.",
     ],
   },
+  ic10: {
+    id: "ic10",
+    name: "IC 10",
+    kind: "galaxy",
+    tagline: "The Local Group's starburst dwarf",
+    radiusKm: 2.365e16,
+    color: "#cdd8ff",
+    starPosition: { raDeg: 5.0723, decDeg: 59.3038, distancePc: 674_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "2.2 Mly"),
+      stat("Type", "Dwarf irregular (starburst)"),
+      stat("Diameter", "~5,000 ly"),
+      stat("Constellation", "Cassiopeia"),
+      stat("Special", "Only Local Group starburst"),
+    ],
+    facts: [
+      "It is the only known starburst galaxy in the Local Group, forming stars at a furious rate for its size.",
+      "It is rich in Wolf-Rayet stars and has a massive reservoir of neutral hydrogen.",
+    ],
+  },
+  ic1613: {
+    id: "ic1613",
+    name: "IC 1613",
+    kind: "galaxy",
+    tagline: "A pristine dwarf in Cetus",
+    radiusKm: 2.838e16,
+    color: "#d3dcff",
+    starPosition: { raDeg: 16.1991, decDeg: 2.1178, distancePc: 736_000 },
+    positionSource: "OpenNGC",
+    stats: [
+      stat("Distance", "2.4 Mly"),
+      stat("Type", "Dwarf irregular"),
+      stat("Diameter", "~6,000 ly"),
+      stat("Constellation", "Cetus"),
+      stat("Metallicity", "Very low"),
+    ],
+    facts: [
+      "It is one of the metal-poor dwarf irregulars of the Local Group, with little dust.",
+      "Its Cepheid variables helped calibrate the extragalactic distance scale.",
+    ],
+  },
 };
 
 const PARENT_NAMES: Record<string, string> = {
@@ -1515,7 +1559,7 @@ export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
     label: "Deep sky",
     ids: [
       "milkyWay", "pleiades", "orionNebula", "crabNebula", "lmc", "smc",
-      "sagittariusA", "andromeda", "m32", "m110", "triangulum", "ngc6822", "ngc147", "ngc185", "m87",
+      "sagittariusA", "andromeda", "m32", "m110", "triangulum", "ngc6822", "ngc147", "ngc185", "ic10", "ic1613", "m87",
     ],
   },
   ...Object.entries(PARENT_NAMES).map(([parent, name]) => ({

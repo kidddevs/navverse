@@ -125,7 +125,10 @@ export default function App() {
         !!target &&
         (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable);
       if (event.key === "Escape") {
-        setBrowserOpen(false);
+        setBrowserOpen((open) => {
+          if (open) browseRef.current?.focus();
+          return false;
+        });
         setHelpOpen(false);
         return;
       }
