@@ -63,7 +63,12 @@ type PrimaryId =
   | "m87"
   | "pleiades"
   | "orionNebula"
-  | "crabNebula";
+  | "crabNebula"
+  | "milkyWay"
+  | "triangulum"
+  | "m32"
+  | "m110"
+  | "ngc6822";
 
 export type BodyId = PrimaryId | MoonId | NamedStarId;
 
@@ -1090,7 +1095,7 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     tagline: "The nearest large galaxy",
     radiusKm: 4.73e17,
     color: "#cfd8ff",
-    starPosition: { raDeg: 10.68, decDeg: 41.27, distancePc: 778_000 },
+    starPosition: { raDeg: 10.6848, decDeg: 41.2691, distancePc: 778_000 },
     stats: [
       stat("Distance", "2.54 Mly"),
       stat("Type", "Barred spiral (M31)"),
@@ -1249,6 +1254,109 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
       "It was the first object catalogued by Messier, as M1.",
     ],
   },
+  milkyWay: {
+    id: "milkyWay",
+    name: "Milky Way",
+    kind: "galaxy",
+    tagline: "Our home galaxy",
+    radiusKm: 9.4607e15,
+    color: "#d8d4ff",
+    starPosition: { raDeg: 266.417, decDeg: -29.008, distancePc: 7_976 },
+    stats: [
+      stat("Type", "Barred spiral"),
+      stat("Diameter", "~100,000 ly"),
+      stat("Stars", "100-400 billion"),
+      stat("Sun's orbit", "~230 million years"),
+      stat("Distance to center", "26,000 ly"),
+      stat("Central black hole", "Sagittarius A*"),
+    ],
+    facts: [
+      "You are inside it: the marker sits at the galactic center, 26,000 light-years away.",
+      "It is one of the two largest galaxies in the Local Group, with Andromeda.",
+      "Its disc is visible from dark sites as a band across the sky.",
+    ],
+  },
+  triangulum: {
+    id: "triangulum",
+    name: "Triangulum",
+    kind: "galaxy",
+    tagline: "The Local Group's third spiral",
+    radiusKm: 2.838e17,
+    color: "#d3dcff",
+    starPosition: { raDeg: 23.4621, decDeg: 30.6602, distancePc: 836_000 },
+    stats: [
+      stat("Distance", "2.73 Mly"),
+      stat("Type", "Spiral (M33)"),
+      stat("Diameter", "~60,000 ly"),
+      stat("Constellation", "Triangulum"),
+      stat("Rank", "Third largest locally"),
+    ],
+    facts: [
+      "It is a face-on spiral, making its structure easy to study.",
+      "It is probably gravitationally bound to Andromeda.",
+      "It hosts NGC 604, one of the largest known star-forming regions.",
+    ],
+  },
+  m32: {
+    id: "m32",
+    name: "M32",
+    kind: "galaxy",
+    tagline: "Andromeda's compact companion",
+    radiusKm: 3.07e16,
+    color: "#cfd6ff",
+    starPosition: { raDeg: 10.6743, decDeg: 40.8653, distancePc: 765_000 },
+    stats: [
+      stat("Distance", "2.49 Mly"),
+      stat("Type", "Compact elliptical"),
+      stat("Diameter", "~6,500 ly"),
+      stat("Constellation", "Andromeda"),
+      stat("Host", "Andromeda (M31)"),
+    ],
+    facts: [
+      "It is a satellite of Andromeda, visible as a small companion in amateur telescopes.",
+      "Its dense core and young-ish stars suggest a complex history with Andromeda.",
+    ],
+  },
+  m110: {
+    id: "m110",
+    name: "M110",
+    kind: "galaxy",
+    tagline: "Andromeda's second bright satellite",
+    radiusKm: 7.57e16,
+    color: "#d8ddff",
+    starPosition: { raDeg: 10.092, decDeg: 41.6853, distancePc: 824_000 },
+    stats: [
+      stat("Distance", "2.69 Mly"),
+      stat("Type", "Elliptical (NGC 205)"),
+      stat("Diameter", "~16,000 ly"),
+      stat("Constellation", "Andromeda"),
+      stat("Host", "Andromeda (M31)"),
+    ],
+    facts: [
+      "It is an elliptical satellite of Andromeda with a bright core and dust patches.",
+      "It was discovered by Caroline Herschel in 1783.",
+    ],
+  },
+  ngc6822: {
+    id: "ngc6822",
+    name: "Barnard's Galaxy",
+    kind: "galaxy",
+    tagline: "A dwarf irregular close to home",
+    radiusKm: 3.31e16,
+    color: "#c9d8ff",
+    starPosition: { raDeg: 296.2406, decDeg: -14.8034, distancePc: 490_000 },
+    stats: [
+      stat("Distance", "1.6 Mly"),
+      stat("Type", "Dwarf irregular (NGC 6822)"),
+      stat("Diameter", "~7,000 ly"),
+      stat("Constellation", "Sagittarius"),
+      stat("Catalogued", "E. E. Barnard, 1884"),
+    ],
+    facts: [
+      "Edwin Hubble studied its stars in 1925, helping establish that galaxies lie beyond the Milky Way.",
+      "It is one of the closer dwarf galaxies outside the Magellanic Clouds.",
+    ],
+  },
 };
 
 const PARENT_NAMES: Record<string, string> = {
@@ -1351,7 +1459,10 @@ export const BODY_GROUPS: { label: string; ids: BodyId[] }[] = [
   { label: "Named stars", ids: NAMED_STARS.map((star) => star.id as BodyId) },
   {
     label: "Deep sky",
-    ids: ["pleiades", "orionNebula", "crabNebula", "lmc", "smc", "sagittariusA", "andromeda", "m87"],
+    ids: [
+      "milkyWay", "pleiades", "orionNebula", "crabNebula", "lmc", "smc",
+      "sagittariusA", "andromeda", "m32", "m110", "triangulum", "ngc6822", "m87",
+    ],
   },
   ...Object.entries(PARENT_NAMES).map(([parent, name]) => ({
     label: `Moons of ${name}`,

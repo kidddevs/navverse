@@ -963,6 +963,22 @@ export class NavverseScene {
 
   // -------------------------------------------------------------------- labels
 
+  private labelPriority(id: BodyId): number {
+    if (id === "sun") return 100;
+    switch (BODIES[id].kind) {
+      case "planet": return 90;
+      case "dwarf": return 80;
+      case "blackhole": return 70;
+      case "galaxy": return 60;
+      case "nebula":
+      case "cluster": return 55;
+      case "comet": return 40;
+      case "star": return 30;
+      case "moon": return 20;
+      default: return 10;
+    }
+  }
+
   private updateLabels(): void {
     if (!this.labelsVisible) {
       for (const view of this.views.values()) view.label.classList.add("is-hidden");
@@ -971,6 +987,7 @@ export class NavverseScene {
     const width = this.container.clientWidth;
     const height = this.container.clientHeight;
     const projected = new Vector3();
+    const candidates: { id: BodyId; x: number; y: number; priority: number }[] = [];
     for (const view of this.views.values()) {
       projected.copy(view.mesh.position).project(this.camera);
       const inFrustum =
@@ -978,12 +995,27 @@ export class NavverseScene {
         projected.z < 1 &&
         Math.abs(projected.x) < 1.05 &&
         Math.abs(projected.y) < 1.05;
-      const visible = inFrustum && this.isLabelVisible(view.id);
-      view.label.classList.toggle("is-hidden", !visible);
-      if (visible) {
-        const x = (projected.x * 0.5 + 0.5) * width;
-        const y = (-projected.y * 0.5 + 0.5) * height;
-        view.label.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      if (!inFrustum || !this.isLabelVisible(view.id)) {
+        view.label.classList.add("is-hidden");
+        continue;
+      }
+      candidates.push({
+        id: view.id,
+        x: (projected.x * 0.5 + 0.5) * width,
+        y: (-projected.y * 0.5 + 0.5) * height,
+        priority: this.labelPriority(view.id),
+      });
+    }
+    // Greedy declutter: a label that would overlap a more important one is hidden.
+    candidates.sort((a, b) => b.priority - a.priority);
+    const placed: { x: number; y: number }[] = [];
+    for (const candidate of candidates) {
+      const collides = placed.some((p) => Math.abs(p.x - candidate.x) < 90 && Math.abs(p.y - candidate.y) < 18);
+      const label = this.views.get(candidate.id)!.label;
+      label.classList.toggle("is-hidden", collides);
+      if (!collides) {
+        placed.push({ x: candidate.x, y: candidate.y });
+        label.style.transform = `translate(-50%, -50%) translate(${candidate.x.toFixed(1)}px, ${candidate.y.toFixed(1)}px)`;
       }
     }
   }
