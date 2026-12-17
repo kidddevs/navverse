@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="Navverse">
+  <rect width="1200" height="300" fill="#05070c"/>
+  <g fill="none" stroke="#2b3a5c" stroke-width="1.5">
+    <ellipse cx="600" cy="150" rx="330" ry="92" transform="rotate(-12 600 150)"/>
+    <ellipse cx="600" cy="150" rx="470" ry="132" transform="rotate(-12 600 150)"/>
+  </g>
+  <circle cx="930" cy="108" r="5" fill="#6ea8ff"/>
+  <circle cx="278" cy="196" r="3.5" fill="#8b96ab"/>
+  <circle cx="600" cy="150" r="9" fill="#e8edf7"/>
+  <text x="600" y="132" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="58" font-weight="700" letter-spacing="22" fill="#e8edf7">NAVVERSE</text>
+  <text x="600" y="172" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" letter-spacing="6" fill="#8b96ab">A MAP OF THE OBSERVABLE UNIVERSE</text>
+</svg>
