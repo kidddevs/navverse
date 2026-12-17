@@ -157,7 +157,12 @@ type CatalogExtraId =
   | "ngc1300"
   | "ngc4565"
   | "ngc6543"
-  | "ngc7635";
+  | "ngc7635"
+  | "m91"
+  | "m53"
+  | "m68"
+  | "m46"
+  | "m47";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -2602,6 +2607,57 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "A massive hot star's wind has blown a nearly spherical bubble into surrounding gas.",
       "The star is thousands of times more luminous than the Sun, driving the shell outward.",
+    ],
+  },
+  {
+    id: "m91", name: "M91", kind: "galaxy",
+    tagline: "A barred spiral hiding in Virgo", radiusKm: 3.5e17, color: "#e4ddc8",
+    raDeg: 188.8602, decDeg: 14.4963, distancePc: 16_500_000, aliases: ["NGC 4548"],
+    stats: [["Distance", "~54 Mly (Virgo)"], ["Type", "Barred spiral"], ["Diameter", "~75,000 ly"], ["Constellation", "Coma Berenices"], ["Group", "Virgo Cluster"]],
+    facts: [
+      "Messier listed it but it was long misidentified, and its identity was only settled in the 1960s.",
+      "It is a member of the Virgo Cluster with a prominent bar.",
+    ],
+  },
+  {
+    id: "m53", name: "M53", kind: "cluster",
+    tagline: "A remote globular in Coma Berenices", radiusKm: 1.04e15, color: "#ffe8c6",
+    raDeg: 198.2301, decDeg: 18.1691, distancePc: 17_800, aliases: ["NGC 5024"],
+    stats: [["Distance", "58,000 ly"], ["Type", "Globular cluster"], ["Diameter", "~220 ly"], ["Constellation", "Coma Berenices"], ["Discovered", "Bode, 1775"]],
+    facts: [
+      "It is one of the more distant bright globular clusters, deep in the halo.",
+      "It is rich in variable stars and old, metal-poor suns.",
+    ],
+  },
+  {
+    id: "m68", name: "M68", kind: "cluster",
+    tagline: "A globular in Hydra", radiusKm: 5.2e14, color: "#ffe6c0",
+    raDeg: 189.8667, decDeg: -26.743, distancePc: 10_300, aliases: ["NGC 4590"],
+    stats: [["Distance", "33,600 ly"], ["Type", "Globular cluster"], ["Diameter", "~110 ly"], ["Constellation", "Hydra"], ["Discovered", "1780"]],
+    facts: [
+      "It is a loose, low-density globular compared with M53.",
+      "It lies in the constellation Hydra, far from the Milky Way's plane.",
+    ],
+  },
+  {
+    id: "m46", name: "M46", kind: "cluster",
+    tagline: "An open cluster with a planetary nebula in front",
+    radiusKm: 1.42e14, color: "#ffe6c2",
+    raDeg: 115.4451, decDeg: -14.81, distancePc: 1_500, aliases: ["NGC 2437"],
+    stats: [["Distance", "4,900 ly"], ["Type", "Open cluster"], ["Diameter", "~30 ly"], ["Constellation", "Puppis"], ["Extra", "Planetary nebula NGC 2438"]],
+    facts: [
+      "A small planetary nebula, NGC 2438, appears inside it but is probably in the foreground.",
+      "It is a rich cluster with hundreds of stars and some red giants.",
+    ],
+  },
+  {
+    id: "m47", name: "M47", kind: "cluster",
+    tagline: "A bright naked-eye cluster in Puppis", radiusKm: 1.14e14, color: "#ffe4bc",
+    raDeg: 114.1459, decDeg: -14.4826, distancePc: 490, aliases: ["NGC 2422"],
+    stats: [["Distance", "1,600 ly"], ["Type", "Open cluster"], ["Diameter", "~25 ly"], ["Constellation", "Puppis"], ["Stars", "~50"]],
+    facts: [
+      "It is bright enough to spot with the naked eye under dark skies.",
+      "It is a sparse, young cluster dominated by hot blue stars.",
     ],
   },
   {
