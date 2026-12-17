@@ -99,7 +99,13 @@ type CatalogExtraId =
   | "lagoonNebula"
   | "trifidNebula"
   | "sunflowerGalaxy"
-  | "blackEyeGalaxy";
+  | "blackEyeGalaxy"
+  | "eagleNebula"
+  | "omegaNebula"
+  | "beehiveCluster"
+  | "wildDuckCluster"
+  | "owlNebula"
+  | "cetusA";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -1956,6 +1962,66 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "Its many short spiral segments look like sunflower petals rather than long arms.",
       "It is a member of the M51 group and was catalogued by Messier in 1779.",
+    ],
+  },
+  {
+    id: "eagleNebula", name: "Eagle Nebula", kind: "nebula",
+    tagline: "Home of the Pillars of Creation", radiusKm: 3.31e14, color: "#a8d8ff",
+    raDeg: 274.7007, decDeg: -13.8072, distancePc: 1_748, aliases: ["M16", "NGC 6611"],
+    stats: [["Distance", "5,700 ly"], ["Type", "Emission nebula + cluster"], ["Diameter", "~70 ly"], ["Constellation", "Serpens"], ["Famous for", "Pillars of Creation"]],
+    facts: [
+      "Hubble's 1995 image of its Pillars of Creation became one of astronomy's most famous photographs.",
+      "The pillars are dense columns of gas being eroded by radiation from young massive stars.",
+    ],
+  },
+  {
+    id: "omegaNebula", name: "Omega Nebula", kind: "nebula",
+    tagline: "The Swan among the Milky Way's star factories", radiusKm: 1.89e14, color: "#ff9f8a",
+    raDeg: 275.1963, decDeg: -16.1715, distancePc: 1_686, aliases: ["M17", "Swan Nebula", "NGC 6618"],
+    stats: [["Distance", "5,500 ly"], ["Type", "Emission nebula"], ["Diameter", "~40 ly"], ["Constellation", "Sagittarius"], ["Discovered", "1745"]],
+    facts: [
+      "It is one of the brightest and most massive star-forming regions in the Milky Way.",
+      "Its bar-shaped core of glowing hydrogen gives it the nickname Swan Nebula.",
+    ],
+  },
+  {
+    id: "beehiveCluster", name: "Beehive Cluster", kind: "cluster",
+    tagline: "The ancient hive in Cancer", radiusKm: 1.14e14, color: "#ffe8c8",
+    raDeg: 130.0925, decDeg: 19.6721, distancePc: 177, aliases: ["M44", "Praesepe", "NGC 2632"],
+    stats: [["Distance", "577 ly"], ["Type", "Open cluster"], ["Diameter", "~25 ly"], ["Constellation", "Cancer"], ["Age", "~600 million years"]],
+    facts: [
+      "It is visible to the naked eye as a misty patch and was known since antiquity.",
+      "Its stars formed together, making it a natural laboratory for stellar evolution.",
+    ],
+  },
+  {
+    id: "wildDuckCluster", name: "Wild Duck Cluster", kind: "cluster",
+    tagline: "A dense flock of stars in Scutum", radiusKm: 2.37e14, color: "#ffe4bc",
+    raDeg: 282.775, decDeg: -6.27, distancePc: 1_901, aliases: ["M11", "NGC 6705"],
+    stats: [["Distance", "6,200 ly"], ["Type", "Open cluster"], ["Diameter", "~50 ly"], ["Constellation", "Scutum"], ["Stars", "~2,900"]],
+    facts: [
+      "It is one of the densest, richest open clusters known.",
+      "Its V-shaped star grouping reminded early observers of a flock of ducks.",
+    ],
+  },
+  {
+    id: "owlNebula", name: "Owl Nebula", kind: "nebula",
+    tagline: "A planetary nebula with two glowing eyes", radiusKm: 8.5e12, color: "#9fe0d0",
+    raDeg: 168.6988, decDeg: 55.019, distancePc: 622, aliases: ["M97", "NGC 3587"],
+    stats: [["Distance", "2,030 ly"], ["Type", "Planetary nebula"], ["Diameter", "~1.8 ly"], ["Constellation", "Ursa Major"], ["Discovered", "1781"]],
+    facts: [
+      "Its two dark 'eyes' are holes in the glowing shell, giving it the owl look.",
+      "Like other planetary nebulae, it is the shed envelope of a dying Sun-like star.",
+    ],
+  },
+  {
+    id: "cetusA", name: "Cetus A", kind: "galaxy",
+    tagline: "A Seyfert galaxy with a blazing core", radiusKm: 2.55e17, color: "#e3ddc9",
+    raDeg: 40.6696, decDeg: -0.0133, distancePc: 14_400_000, aliases: ["M77", "NGC 1068"],
+    stats: [["Distance", "47 Mly"], ["Type", "Seyfert spiral"], ["Diameter", "~54,000 ly"], ["Constellation", "Cetus"], ["Discovered", "1780"]],
+    facts: [
+      "Its active nucleus is powered by a supermassive black hole and shines across the spectrum.",
+      "It was among the first galaxies recognized as having an active core.",
     ],
   },
   {

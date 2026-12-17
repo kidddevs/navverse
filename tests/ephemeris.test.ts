@@ -162,6 +162,17 @@ describe("solar system positions", () => {
     expect(drift).toBeLessThan(1e-6);
   });
 
+  it("resolves batch catalog objects at their published distances", () => {
+    const LY_M = 9.4607304725808e15;
+    const lightYears = (id: BodyId) => bodyPositionMeters(id, SAMPLE_JD).length() / LY_M;
+    expect(lightYears("beehiveCluster")).toBeGreaterThan(540);
+    expect(lightYears("beehiveCluster")).toBeLessThan(620);
+    expect(lightYears("cetusA") / 1e6).toBeGreaterThan(42);
+    expect(lightYears("cetusA") / 1e6).toBeLessThan(52);
+    expect(lightYears("eagleNebula")).toBeGreaterThan(5000);
+    expect(lightYears("eagleNebula")).toBeLessThan(6300);
+  });
+
   it("merges JPL elements into curated moon entries without losing content", () => {
     const io = BODIES.io;
     expect(io.moonElements).toBeDefined();
