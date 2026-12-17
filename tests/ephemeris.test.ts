@@ -173,6 +173,15 @@ describe("solar system positions", () => {
     expect(lightYears("eagleNebula")).toBeLessThan(6300);
   });
 
+  it("anchors the Milky Way at the IAU galactic center", () => {
+    const position = BODIES.milkyWay.starPosition!;
+    expect(position.raDeg).toBeCloseTo(266.405, 2);
+    expect(position.decDeg).toBeCloseTo(-28.936, 2);
+    expect(BODIES.milkyWay.positionSource).toBe("IAU galactic frame");
+    // Sgr A* is a distinct object and remains explicitly approximate.
+    expect(BODIES.sagittariusA.positionSource).toBeUndefined();
+  });
+
   it("merges JPL elements into curated moon entries without losing content", () => {
     const io = BODIES.io;
     expect(io.moonElements).toBeDefined();

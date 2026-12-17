@@ -105,7 +105,10 @@ type CatalogExtraId =
   | "beehiveCluster"
   | "wildDuckCluster"
   | "owlNebula"
-  | "cetusA";
+  | "cetusA"
+  | "flamingStarNebula"
+  | "doubleClusterH"
+  | "doubleClusterChi";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -1317,7 +1320,10 @@ const HAND_WRITTEN: Record<PrimaryId, BodyInfo> = {
     tagline: "Our home galaxy",
     radiusKm: 9.4607e15,
     color: "#d8d4ff",
-    starPosition: { raDeg: 266.417, decDeg: -29.008, distancePc: 7_976 },
+    // IAU galactic frame: l=0, b=0, derived from the north galactic pole at
+    // RA 192.85948, Dec +27.12825 (J2000).
+    starPosition: { raDeg: 266.4051, decDeg: -28.9362, distancePc: 7_976 },
+    positionSource: "IAU galactic frame",
     stats: [
       stat("Type", "Barred spiral"),
       stat("Diameter", "~100,000 ly"),
@@ -2022,6 +2028,36 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "Its active nucleus is powered by a supermassive black hole and shines across the spectrum.",
       "It was among the first galaxies recognized as having an active core.",
+    ],
+  },
+  {
+    id: "flamingStarNebula", name: "Flaming Star Nebula", kind: "nebula",
+    tagline: "A nebula lit by a runaway star", radiusKm: 2.37e13, color: "#ff9f7a",
+    raDeg: 79.1228, decDeg: 34.3562, distancePc: 460, aliases: ["IC 405", "Caldwell 31"],
+    stats: [["Distance", "1,500 ly"], ["Type", "Emission/reflection nebula"], ["Diameter", "~5 ly"], ["Constellation", "Auriga"], ["Illuminator", "AE Aurigae"]],
+    facts: [
+      "The hot runaway star AE Aurigae lights up the gas and gives it a flickering, flame-like look.",
+      "The star is passing through the cloud at high speed, so the nebula's appearance changes over time.",
+    ],
+  },
+  {
+    id: "doubleClusterH", name: "Double Cluster h Persei", kind: "cluster",
+    tagline: "Half of the famous Double Cluster", radiusKm: 6.62e13, color: "#ffe8c8",
+    raDeg: 34.744, decDeg: 57.1173, distancePc: 2_300, aliases: ["NGC 869"],
+    stats: [["Distance", "7,500 ly"], ["Type", "Open cluster"], ["Diameter", "~30 ly"], ["Constellation", "Perseus"], ["Age", "~13 million years"]],
+    facts: [
+      "It pairs with chi Persei as the Double Cluster, visible to the naked eye.",
+      "Both clusters are young, born from the same star-forming region.",
+    ],
+  },
+  {
+    id: "doubleClusterChi", name: "Double Cluster chi Persei", kind: "cluster",
+    tagline: "The second half of the Double Cluster", radiusKm: 6.62e13, color: "#ffe2bc",
+    raDeg: 35.6337, decDeg: 57.1441, distancePc: 2_300, aliases: ["NGC 884"],
+    stats: [["Distance", "7,500 ly"], ["Type", "Open cluster"], ["Diameter", "~30 ly"], ["Constellation", "Perseus"], ["Age", "~13 million years"]],
+    facts: [
+      "It sits alongside h Persei in one of the sky's finest binocular sights.",
+      "Its stars are young and blue, formed together with its neighbor.",
     ],
   },
   {
