@@ -63,6 +63,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    sceneRef.current?.setStrings({ flyTo: t("controls.flyTo"), canvas: t("canvas.label") });
+  }, [t]);
+
+  useEffect(() => {
     sceneRef.current?.setPlaying(playing);
   }, [playing]);
 
@@ -222,7 +226,7 @@ export default function App() {
                   setScaleMode("map");
                   setAnnouncement(t("scale.map"));
                 }}
-                title="Distant bodies stay visible"
+                title={t("scale.map")}
                 aria-pressed={scaleMode === "map"}
               >
                 {t("controls.map")}
@@ -234,7 +238,7 @@ export default function App() {
                     setScaleMode("true");
                     setAnnouncement(t("scale.true"));
                   }}
-                  title="Physically exact sizes"
+                  title={t("scale.true")}
                   aria-pressed={scaleMode === "true"}
                 >
                   {t("controls.true")}

@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { BODIES } from "../src/data/bodies";
 import { LANGUAGES, TranslationKey, catalogs, directionFor, en } from "../src/i18n/catalog";
 import { TERMS, translateTerm } from "../src/i18n/content";
-import { PROSE } from "../src/i18n/prose";
 
 describe("i18n catalogs", () => {
   it("ships eight languages", () => {
@@ -47,7 +46,7 @@ describe("i18n catalogs", () => {
       if (body.generated) continue;
       for (const text of [body.tagline, ...body.facts]) {
         for (const language of languages) {
-          expect(PROSE[text]?.[language], `${language}:${text.slice(0, 40)}`).toBeTruthy();
+          expect(translateTerm(language as never, text), `${language}:${text.slice(0, 40)}`).not.toBe(text);
         }
       }
     }

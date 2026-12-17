@@ -190,6 +190,7 @@ export class NavverseScene {
   private pointers = new Map<number, { x: number; y: number }>();
   private pinchDistance = 0;
   private readonly raycaster = new Raycaster();
+  private flyToTemplate = "Fly to {name}";
 
   constructor(container: HTMLElement, callbacks: NavverseCallbacks = {}) {
     this.container = container;
@@ -287,6 +288,15 @@ export class NavverseScene {
 
   setTwinkle(enabled: boolean): void {
     this.starLayer.setTwinkle(enabled && !this.reducedMotion ? 1 : 0);
+  }
+
+  /** Localized strings for engine-created DOM (canvas label, body labels). */
+  setStrings(strings: { flyTo?: string; canvas?: string }): void {
+    if (strings.flyTo) this.flyToTemplate = strings.flyTo;
+    if (strings.canvas) this.renderer.domElement.setAttribute("aria-label", strings.canvas);
+    for (const view of this.views.values()) {
+      view.label.setAttribute("aria-label", this.flyToTemplate.replace("{name}", BODIES[view.id].name));
+    }
   }
 
   /**
@@ -430,7 +440,7 @@ export class NavverseScene {
       label.className = "navverse-label";
       label.textContent = info.name;
       // Screen readers hear the action, not just a bare body name.
-      label.setAttribute("aria-label", `Fly to ${info.name}`);
+      label.setAttribute("aria-label", this.flyToTemplate.replace("{name}", info.name));
       label.dataset.body = id;
       label.addEventListener("click", () => this.focusBody(id));
       this.labelContainer.appendChild(label);
