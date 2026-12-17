@@ -132,7 +132,12 @@ type CatalogExtraId =
   | "m37"
   | "m56"
   | "m76"
-  | "m108";
+  | "m108"
+  | "m100"
+  | "m99"
+  | "m98"
+  | "m109"
+  | "ngc3077";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -2322,6 +2327,58 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "Seen nearly edge-on, it shows dark dust lanes across a glowing disc.",
       "Messier catalogued it but never listed it; it was added later by others.",
+    ],
+  },
+  {
+    id: "m100", name: "M100", kind: "galaxy",
+    tagline: "A grand-design spiral in Virgo", radiusKm: 4.26e17, color: "#d9e2ff",
+    raDeg: 185.7285, decDeg: 15.8218, distancePc: 16_500_000, aliases: ["NGC 4321"],
+    stats: [["Distance", "~54 Mly (Virgo)"], ["Type", "Grand-design spiral"], ["Diameter", "~90,000 ly"], ["Constellation", "Coma Berenices"], ["Group", "Virgo Cluster"]],
+    facts: [
+      "It is one of the brightest and most photogenic spirals in the Virgo Cluster.",
+      "Its well-defined arms make it a classic target for studying spiral structure.",
+    ],
+  },
+  {
+    id: "m99", name: "M99", kind: "galaxy",
+    tagline: "The Coma Pinwheel", radiusKm: 3.79e17, color: "#d8e2ff",
+    raDeg: 184.7067, decDeg: 14.4165, distancePc: 16_500_000, aliases: ["NGC 4254", "Coma Pinwheel"],
+    stats: [["Distance", "~54 Mly (Virgo)"], ["Type", "Spiral"], ["Diameter", "~80,000 ly"], ["Constellation", "Coma Berenices"], ["Group", "Virgo Cluster"]],
+    facts: [
+      "It has a lopsided, one-armed appearance from interactions with the cluster medium.",
+      "It is receding from us fast enough to be a classic redshift example.",
+    ],
+  },
+  {
+    id: "m98", name: "M98", kind: "galaxy",
+    tagline: "An edge-on spiral in Virgo", radiusKm: 3.07e17, color: "#e0e2ea",
+    raDeg: 183.4512, decDeg: 14.9003, distancePc: 16_500_000, aliases: ["NGC 4192"],
+    stats: [["Distance", "~54 Mly (Virgo)"], ["Type", "Spiral"], ["Diameter", "~65,000 ly"], ["Constellation", "Coma Berenices"], ["Group", "Virgo Cluster"]],
+    facts: [
+      "Seen nearly edge-on, its dust lanes cut across a thin disc.",
+      "It is actually approaching us, unusual among Virgo galaxies.",
+    ],
+  },
+  {
+    id: "m109", name: "M109", kind: "galaxy",
+    tagline: "A barred spiral near the Big Dipper",
+    radiusKm: 3.79e17, color: "#e6dfc9",
+    raDeg: 179.3999, decDeg: 53.3745, distancePc: 25_500_000, aliases: ["NGC 3992"],
+    stats: [["Distance", "83 Mly"], ["Type", "Barred spiral"], ["Diameter", "~80,000 ly"], ["Constellation", "Ursa Major"], ["Group", "M109 Group"]],
+    facts: [
+      "It is the dominant galaxy of a small group near the Big Dipper's bowl.",
+      "Its bar channels gas inward, feeding a modest active nucleus.",
+    ],
+  },
+  {
+    id: "ngc3077", name: "NGC 3077", kind: "galaxy",
+    tagline: "The third member of the M81 trio",
+    radiusKm: 1.42e17, color: "#dfe6ff",
+    raDeg: 150.8295, decDeg: 68.7339, distancePc: 3_830_000, aliases: ["M81 group"],
+    stats: [["Distance", "12.5 Mly"], ["Type", "Peculiar dwarf elliptical"], ["Diameter", "~30,000 ly"], ["Constellation", "Ursa Major"], ["Group", "M81 Group"]],
+    facts: [
+      "It is interacting with M81 and M82, sharing their gravitational tug-of-war.",
+      "Its dusty core and young stars are unusual for an elliptical-looking galaxy.",
     ],
   },
   {

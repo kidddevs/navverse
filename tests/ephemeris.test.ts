@@ -187,6 +187,10 @@ describe("solar system positions", () => {
     expect(lightYears("m94") / 1e6).toBeLessThan(20);
     expect(lightYears("m108") / 1e6).toBeGreaterThan(42);
     expect(lightYears("m108") / 1e6).toBeLessThan(50);
+    expect(lightYears("m109") / 1e6).toBeGreaterThan(78);
+    expect(lightYears("m109") / 1e6).toBeLessThan(88);
+    expect(lightYears("ngc3077") / 1e6).toBeGreaterThan(10);
+    expect(lightYears("ngc3077") / 1e6).toBeLessThan(14);
   });
 
   it("anchors the Milky Way at the IAU galactic center", () => {
@@ -245,7 +249,7 @@ describe("solar system positions", () => {
     expect(lightYears("m104") / 1e6).toBeLessThan(34);
     expect(lightYears("m106") / 1e6).toBeGreaterThan(21);
     expect(lightYears("m106") / 1e6).toBeLessThan(27);
-    for (const virgo of ["m49", "m60", "m84", "m86", "m87"] as BodyId[]) {
+    for (const virgo of ["m49", "m60", "m84", "m86", "m87", "m98", "m99", "m100"] as BodyId[]) {
       expect(lightYears(virgo) / 1e6, virgo).toBeGreaterThan(50);
       expect(lightYears(virgo) / 1e6, virgo).toBeLessThan(57);
     }
