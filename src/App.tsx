@@ -225,7 +225,7 @@ export default function App() {
                 title="Distant bodies stay visible"
                 aria-pressed={scaleMode === "map"}
               >
-                Map
+                {t("controls.map")}
               </button>
                 <button
                   type="button"
@@ -237,7 +237,7 @@ export default function App() {
                   title="Physically exact sizes"
                   aria-pressed={scaleMode === "true"}
                 >
-                  True
+                  {t("controls.true")}
                 </button>
               </div>
               <button
