@@ -172,7 +172,12 @@ type CatalogExtraId =
   | "m69"
   | "m70"
   | "m26"
-  | "m54";
+  | "m54"
+  | "m34"
+  | "m36"
+  | "m38"
+  | "m39"
+  | "m41";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -2769,6 +2774,56 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "It may be the nucleus of the Sagittarius Dwarf Spheroidal galaxy, which the Milky Way is consuming.",
       "Its distance makes it one of the most remote bright globulars.",
+    ],
+  },
+  {
+    id: "m34", name: "M34", kind: "cluster",
+    tagline: "A bright open cluster in Perseus", radiusKm: 6.62e13, color: "#ffe8c6",
+    raDeg: 40.5308, decDeg: 42.7461, distancePc: 460, aliases: ["NGC 1039"],
+    stats: [["Distance", "1,500 ly"], ["Type", "Open cluster"], ["Diameter", "~14 ly"], ["Constellation", "Perseus"], ["Stars", "~100"]],
+    facts: [
+      "It is a large, bright cluster visible with binoculars.",
+      "It contains several double stars and a mix of blue and orange members.",
+    ],
+  },
+  {
+    id: "m36", name: "M36", kind: "cluster",
+    tagline: "A compact cluster in Auriga", radiusKm: 1.23e14, color: "#ffe6c2",
+    raDeg: 84.0739, decDeg: 34.1408, distancePc: 1_257, aliases: ["NGC 1960"],
+    stats: [["Distance", "4,100 ly"], ["Type", "Open cluster"], ["Diameter", "~25 ly"], ["Constellation", "Auriga"], ["Stars", "~60"]],
+    facts: [
+      "It is one of Auriga's three bright Messier clusters, with M37 and M38.",
+      "It is young, around 25 million years old, with hot blue stars.",
+    ],
+  },
+  {
+    id: "m38", name: "M38", kind: "cluster",
+    tagline: "The Starfish Cluster", radiusKm: 2.37e14, color: "#ffe4bc",
+    raDeg: 82.177, decDeg: 35.8549, distancePc: 1_288, aliases: ["NGC 1912", "Starfish Cluster"],
+    stats: [["Distance", "4,200 ly"], ["Type", "Open cluster"], ["Diameter", "~50 ly"], ["Constellation", "Auriga"], ["Age", "~220 million years"]],
+    facts: [
+      "Its cross-shaped pattern of bright stars gives it the Starfish nickname.",
+      "It is older than its neighbor M36, with a yellow giant at its heart.",
+    ],
+  },
+  {
+    id: "m39", name: "M39", kind: "cluster",
+    tagline: "A loose cluster in Cygnus", radiusKm: 9.46e13, color: "#ffe8c8",
+    raDeg: 322.9513, decDeg: 48.4382, distancePc: 253, aliases: ["NGC 7092"],
+    stats: [["Distance", "825 ly"], ["Type", "Open cluster"], ["Diameter", "~20 ly"], ["Constellation", "Cygnus"], ["Stars", "~30"]],
+    facts: [
+      "It is one of the nearest Messier open clusters, visible to the naked eye.",
+      "It is loose and sparse, a young group drifting through the Milky Way's disc.",
+    ],
+  },
+  {
+    id: "m41", name: "M41", kind: "cluster",
+    tagline: "A naked-eye cluster in Canis Major", radiusKm: 2.37e14, color: "#ffe6c4",
+    raDeg: 101.4998, decDeg: -20.7542, distancePc: 705, aliases: ["NGC 2287"],
+    stats: [["Distance", "2,300 ly"], ["Type", "Open cluster"], ["Diameter", "~50 ly"], ["Constellation", "Canis Major"], ["Stars", "~100"]],
+    facts: [
+      "It is visible to the naked eye as a fuzzy patch near Sirius.",
+      "It is a few hundred million years old and contains several red giants.",
     ],
   },
   {
