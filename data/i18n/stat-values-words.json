@@ -13,6 +13,10 @@
   },
   {
     "value": "Globular cluster",
+    "count": 26
+  },
+  {
+    "value": "Open cluster",
     "count": 24
   },
   {
@@ -25,10 +29,6 @@
   },
   {
     "value": "Leo",
-    "count": 21
-  },
-  {
-    "value": "Open cluster",
     "count": 21
   },
   {
@@ -68,11 +68,11 @@
     "count": 13
   },
   {
-    "value": "Peg",
-    "count": 12
+    "value": "Sagittarius",
+    "count": 13
   },
   {
-    "value": "Sagittarius",
+    "value": "Peg",
     "count": 12
   },
   {
@@ -152,6 +152,10 @@
     "count": 8
   },
   {
+    "value": "Cassiopeia",
+    "count": 7
+  },
+  {
     "value": "Ophiuchus",
     "count": 7
   },
@@ -169,10 +173,6 @@
   },
   {
     "value": "Car",
-    "count": 6
-  },
-  {
-    "value": "Cassiopeia",
     "count": 6
   },
   {
@@ -304,6 +304,10 @@
     "count": 3
   },
   {
+    "value": "Hydra",
+    "count": 3
+  },
+  {
     "value": "Leo I Group",
     "count": 3
   },
@@ -392,10 +396,6 @@
     "count": 2
   },
   {
-    "value": "Hydra",
-    "count": 2
-  },
-  {
     "value": "Leo Triplet",
     "count": 2
   },
@@ -428,6 +428,10 @@
     "count": 2
   },
   {
+    "value": "Monoceros",
+    "count": 2
+  },
+  {
     "value": "Puppis",
     "count": 2
   },
@@ -457,6 +461,10 @@
   },
   {
     "value": "Unknown",
+    "count": 2
+  },
+  {
+    "value": "Very dense",
     "count": 2
   },
   {
@@ -780,6 +788,10 @@
     "count": 1
   },
   {
+    "value": "Lepus",
+    "count": 1
+  },
+  {
     "value": "Loose core",
     "count": 1
   },
@@ -825,10 +837,6 @@
   },
   {
     "value": "Millisecond pulsar",
-    "count": 1
-  },
-  {
-    "value": "Monoceros",
     "count": 1
   },
   {
@@ -885,6 +893,10 @@
   },
   {
     "value": "Planetary nebula NGC 2438",
+    "count": 1
+  },
+  {
+    "value": "Possibly captured",
     "count": 1
   },
   {
@@ -1009,10 +1021,6 @@
   },
   {
     "value": "Verona Rupes, ~20 km",
-    "count": 1
-  },
-  {
-    "value": "Very dense",
     "count": 1
   },
   {

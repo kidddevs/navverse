@@ -174,6 +174,11 @@ type CatalogExtraId =
   | "m70"
   | "m26"
   | "m54"
+  | "m48"
+  | "m50"
+  | "m52"
+  | "m75"
+  | "m79"
   | "m34"
   | "m36"
   | "m38"
@@ -2889,6 +2894,57 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "It is one of the closer globulars, though it appears dim because of dust and its loose core.",
       "It was the last Messier object added to the modern catalog, in 1947.",
+    ],
+  },
+  {
+    id: "m48", name: "M48", kind: "cluster",
+    tagline: "A wide open cluster in Hydra", radiusKm: 1.32e14, color: "#ffe6c2",
+    raDeg: 123.4299, decDeg: -5.7504, distancePc: 460, aliases: ["NGC 2548"],
+    stats: [["Distance", "1,500 ly"], ["Type", "Open cluster"], ["Diameter", "~28 ly"], ["Constellation", "Hydra"], ["Stars", "~80"]],
+    facts: [
+      "It is a large, bright cluster, visible with binoculars.",
+      "It lies in Hydra, unusually far from the Milky Way's plane for an open cluster.",
+    ],
+  },
+  {
+    id: "m50", name: "M50", kind: "cluster",
+    tagline: "A rich cluster in Monoceros", radiusKm: 9.46e13, color: "#ffe8c6",
+    raDeg: 105.6686, decDeg: -8.364, distancePc: 981, aliases: ["NGC 2323"],
+    stats: [["Distance", "3,200 ly"], ["Type", "Open cluster"], ["Diameter", "~20 ly"], ["Constellation", "Monoceros"], ["Stars", "~200"]],
+    facts: [
+      "It is a dense open cluster with a distinctive heart-shaped core.",
+      "It sits in the rich Monoceros star-forming region of the Milky Way.",
+    ],
+  },
+  {
+    id: "m52", name: "M52", kind: "cluster",
+    tagline: "A compact cluster in Cassiopeia", radiusKm: 1.14e14, color: "#ffe4bc",
+    raDeg: 351.2017, decDeg: 61.5932, distancePc: 1_533, aliases: ["NGC 7654"],
+    stats: [["Distance", "5,000 ly"], ["Type", "Open cluster"], ["Diameter", "~25 ly"], ["Constellation", "Cassiopeia"], ["Stars", "~200"]],
+    facts: [
+      "It is a bright, compact cluster in the Cassiopeia Milky Way band.",
+      "It is young, with a sprinkling of blue stars and a few red giants.",
+    ],
+  },
+  {
+    id: "m75", name: "M75", kind: "cluster",
+    tagline: "One of the most remote Messier globulars",
+    radiusKm: 5.68e14, color: "#ffe8c4",
+    raDeg: 301.5202, decDeg: -21.9222, distancePc: 20_700, aliases: ["NGC 6864"],
+    stats: [["Distance", "67,500 ly"], ["Type", "Globular cluster"], ["Diameter", "~120 ly"], ["Constellation", "Sagittarius"], ["Core", "Very dense"]],
+    facts: [
+      "It is among the most distant of Messier's globular clusters, deep in the halo.",
+      "Its dense core and compact structure suggest it may be a remnant of a disrupted dwarf galaxy.",
+    ],
+  },
+  {
+    id: "m79", name: "M79", kind: "cluster",
+    tagline: "A globular in the winter sky", radiusKm: 5.58e14, color: "#ffe6c0",
+    raDeg: 81.0441, decDeg: -24.5242, distancePc: 12_900, aliases: ["NGC 1904"],
+    stats: [["Distance", "42,000 ly"], ["Type", "Globular cluster"], ["Diameter", "~118 ly"], ["Constellation", "Lepus"], ["Origin", "Possibly captured"]],
+    facts: [
+      "It is oddly placed opposite the galactic center, hinting it came from a dwarf galaxy the Milky Way absorbed.",
+      "It is visible in small telescopes as a fuzzy star in Lepus.",
     ],
   },
   {

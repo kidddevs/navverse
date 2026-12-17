@@ -13,6 +13,10 @@
   },
   {
     "value": "Globular cluster",
+    "count": 26
+  },
+  {
+    "value": "Open cluster",
     "count": 24
   },
   {
@@ -25,10 +29,6 @@
   },
   {
     "value": "Leo",
-    "count": 21
-  },
-  {
-    "value": "Open cluster",
     "count": 21
   },
   {
@@ -80,15 +80,15 @@
     "count": 13
   },
   {
+    "value": "Sagittarius",
+    "count": 13
+  },
+  {
     "value": "0.00",
     "count": 12
   },
   {
     "value": "Peg",
-    "count": 12
-  },
-  {
-    "value": "Sagittarius",
     "count": 12
   },
   {
@@ -244,6 +244,10 @@
     "count": 7
   },
   {
+    "value": "Cassiopeia",
+    "count": 7
+  },
+  {
     "value": "Ophiuchus",
     "count": 7
   },
@@ -300,10 +304,6 @@
     "count": 6
   },
   {
-    "value": "Cassiopeia",
-    "count": 6
-  },
-  {
     "value": "Cru",
     "count": 6
   },
@@ -345,6 +345,10 @@
   },
   {
     "value": "~100 ly",
+    "count": 5
+  },
+  {
+    "value": "~25 ly",
     "count": 5
   },
   {
@@ -457,10 +461,6 @@
   },
   {
     "value": "-0.21",
-    "count": 4
-  },
-  {
-    "value": "~25 ly",
     "count": 4
   },
   {
@@ -780,6 +780,10 @@
     "count": 3
   },
   {
+    "value": "~20 ly",
+    "count": 3
+  },
+  {
     "value": "~200 ly",
     "count": 3
   },
@@ -933,6 +937,10 @@
   },
   {
     "value": "0.89",
+    "count": 3
+  },
+  {
+    "value": "1,500 ly",
     "count": 3
   },
   {
@@ -1120,6 +1128,10 @@
     "count": 3
   },
   {
+    "value": "5,000 ly",
+    "count": 3
+  },
+  {
     "value": "5.45",
     "count": 3
   },
@@ -1200,6 +1212,10 @@
     "count": 3
   },
   {
+    "value": "Hydra",
+    "count": 3
+  },
+  {
     "value": "K0III-IV",
     "count": 3
   },
@@ -1276,6 +1292,10 @@
     "count": 2
   },
   {
+    "value": "~120 ly",
+    "count": 2
+  },
+  {
     "value": "~13 billion years",
     "count": 2
   },
@@ -1292,7 +1312,7 @@
     "count": 2
   },
   {
-    "value": "~20 ly",
+    "value": "~200",
     "count": 2
   },
   {
@@ -1677,10 +1697,6 @@
   },
   {
     "value": "0.94",
-    "count": 2
-  },
-  {
-    "value": "1,500 ly",
     "count": 2
   },
   {
@@ -2388,10 +2404,6 @@
     "count": 2
   },
   {
-    "value": "5,000 ly",
-    "count": 2
-  },
-  {
     "value": "5,200 ly",
     "count": 2
   },
@@ -2636,10 +2648,6 @@
     "count": 2
   },
   {
-    "value": "Hydra",
-    "count": 2
-  },
-  {
     "value": "K0III/IV",
     "count": 2
   },
@@ -2716,6 +2724,10 @@
     "count": 2
   },
   {
+    "value": "Monoceros",
+    "count": 2
+  },
+  {
     "value": "Puppis",
     "count": 2
   },
@@ -2745,6 +2757,10 @@
   },
   {
     "value": "Unknown",
+    "count": 2
+  },
+  {
+    "value": "Very dense",
     "count": 2
   },
   {
@@ -2808,15 +2824,15 @@
     "count": 1
   },
   {
+    "value": "~118 ly",
+    "count": 1
+  },
+  {
     "value": "~118,000 ly",
     "count": 1
   },
   {
     "value": "~12 ly",
-    "count": 1
-  },
-  {
-    "value": "~120 ly",
     "count": 1
   },
   {
@@ -2905,6 +2921,10 @@
   },
   {
     "value": "~24 million km radius",
+    "count": 1
+  },
+  {
+    "value": "~28 ly",
     "count": 1
   },
   {
@@ -3041,6 +3061,10 @@
   },
   {
     "value": "~8,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~80",
     "count": 1
   },
   {
@@ -9344,6 +9368,10 @@
     "count": 1
   },
   {
+    "value": "3,200 ly",
+    "count": 1
+  },
+  {
     "value": "3,300 ly",
     "count": 1
   },
@@ -10529,6 +10557,10 @@
   },
   {
     "value": "414.43 ly",
+    "count": 1
+  },
+  {
+    "value": "42,000 ly",
     "count": 1
   },
   {
@@ -11781,6 +11813,10 @@
   },
   {
     "value": "66.64 ly",
+    "count": 1
+  },
+  {
+    "value": "67,500 ly",
     "count": 1
   },
   {
@@ -14312,6 +14348,10 @@
     "count": 1
   },
   {
+    "value": "Lepus",
+    "count": 1
+  },
+  {
     "value": "Loose core",
     "count": 1
   },
@@ -14496,10 +14536,6 @@
     "count": 1
   },
   {
-    "value": "Monoceros",
-    "count": 1
-  },
-  {
     "value": "Multiple candidates",
     "count": 1
   },
@@ -14589,6 +14625,10 @@
   },
   {
     "value": "Planetary nebula NGC 2438",
+    "count": 1
+  },
+  {
+    "value": "Possibly captured",
     "count": 1
   },
   {
@@ -14717,10 +14757,6 @@
   },
   {
     "value": "Verona Rupes, ~20 km",
-    "count": 1
-  },
-  {
-    "value": "Very dense",
     "count": 1
   },
   {
