@@ -147,7 +147,12 @@ type CatalogExtraId =
   | "m43"
   | "m59"
   | "m89"
-  | "m90";
+  | "m90"
+  | "ic443"
+  | "ic1396"
+  | "ic1805"
+  | "ic1848"
+  | "ic2602";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -2492,6 +2497,56 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "It is a rare grand-design spiral in the Virgo Cluster, with two clean arms.",
       "It is moving toward us, unusual for a cluster member.",
+    ],
+  },
+  {
+    id: "ic443", name: "Jellyfish Nebula", kind: "nebula",
+    tagline: "A supernova remnant swimming in Gemini", radiusKm: 2.84e14, color: "#9fe0d8",
+    raDeg: 94.1559, decDeg: 22.5317, distancePc: 1_533, aliases: ["IC 443", "Sharpless 248"],
+    stats: [["Distance", "5,000 ly"], ["Type", "Supernova remnant"], ["Diameter", "~65 ly"], ["Constellation", "Gemini"], ["Age", "~30,000 years"]],
+    facts: [
+      "It is the expanding wreck of a star that exploded tens of thousands of years ago.",
+      "Its shock waves are colliding with a dense molecular cloud, lighting up the gas.",
+    ],
+  },
+  {
+    id: "ic1396", name: "Elephant's Trunk Nebula", kind: "nebula",
+    tagline: "A glowing cloud sculpted by young stars", radiusKm: 4.73e14, color: "#ff9f8a",
+    raDeg: 324.7401, decDeg: 57.4891, distancePc: 736, aliases: ["IC 1396", "Sharpless 131"],
+    stats: [["Distance", "2,400 ly"], ["Type", "Emission nebula + cluster"], ["Diameter", "~100 ly"], ["Constellation", "Cepheus"], ["Exciting star", "HD 206267"]],
+    facts: [
+      "It is a huge star-forming complex powered by a hot young cluster at its center.",
+      "The Elephant's Trunk is a dark, dense pillar inside it where new stars are forming.",
+    ],
+  },
+  {
+    id: "ic1805", name: "Heart Nebula", kind: "nebula",
+    tagline: "A star-forming heart in Cassiopeia", radiusKm: 9.46e14, color: "#ff9f9f",
+    raDeg: 38.173, decDeg: 61.4569, distancePc: 2_300, aliases: ["IC 1805", "Sharpless 190"],
+    stats: [["Distance", "7,500 ly"], ["Type", "Emission nebula + cluster"], ["Diameter", "~200 ly"], ["Constellation", "Cassiopeia"], ["Cluster", "Melotte 15"]],
+    facts: [
+      "Its glowing gas outlines a heart shape, powered by the young cluster Melotte 15.",
+      "It and the Soul Nebula form a connected star-forming region.",
+    ],
+  },
+  {
+    id: "ic1848", name: "Soul Nebula", kind: "nebula",
+    tagline: "The Heart's companion", radiusKm: 9.46e14, color: "#ff9fb0",
+    raDeg: 42.7941, decDeg: 60.4025, distancePc: 2_300, aliases: ["IC 1848", "Sharpless 199", "Westerhout 5"],
+    stats: [["Distance", "7,500 ly"], ["Type", "Emission nebula + cluster"], ["Diameter", "~200 ly"], ["Constellation", "Cassiopeia"], ["Companion", "Heart Nebula"]],
+    facts: [
+      "It is the other half of the Heart and Soul complex, with embedded young clusters.",
+      "Dark dust lanes give it a shape some see as a baby or a soul.",
+    ],
+  },
+  {
+    id: "ic2602", name: "Southern Pleiades", kind: "cluster",
+    tagline: "A bright southern open cluster", radiusKm: 1.42e14, color: "#ffe8c8",
+    raDeg: 160.7395, decDeg: -64.3942, distancePc: 147, aliases: ["IC 2602", "Theta Carinae Cluster"],
+    stats: [["Distance", "480 ly"], ["Type", "Open cluster"], ["Diameter", "~30 ly"], ["Constellation", "Carina"], ["Brightest member", "Theta Carinae"]],
+    facts: [
+      "It is a bright naked-eye cluster in the southern sky, visible as a fuzzy patch.",
+      "Its brightest star, Theta Carinae, is a hot blue star driving a surrounding nebula.",
     ],
   },
   {
