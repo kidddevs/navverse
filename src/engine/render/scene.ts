@@ -18,6 +18,7 @@ import {
   PerspectiveCamera,
   PointLight,
   Quaternion,
+  Raycaster,
   RingGeometry,
   Scene,
   ShaderMaterial,
@@ -25,6 +26,7 @@ import {
   SpriteMaterial,
   SRGBColorSpace,
   TextureLoader,
+  Vector2,
   Vector3,
   WebGLRenderer,
 } from "three";
@@ -185,6 +187,7 @@ export class NavverseScene {
 
   private pointers = new Map<number, { x: number; y: number }>();
   private pinchDistance = 0;
+  private readonly raycaster = new Raycaster();
 
   constructor(container: HTMLElement, callbacks: NavverseCallbacks = {}) {
     this.container = container;
@@ -1209,14 +1212,37 @@ export class NavverseScene {
     this.pointers.delete(event.pointerId);
     if (this.pointers.size < 2) this.pinchDistance = 0;
     this.dragging = this.pointers.size > 0;
-    // A click (not a drag) on empty space releases the camera lock, like
-    // clicking off a pin in a map. Clicks on a body label still select it.
+    // A click (not a drag): pick the body under the cursor, label or mesh.
+    // Missing everything releases the camera lock, like clicking off a pin.
     const target = event.target as HTMLElement | null;
     if (wasLastPointer && !this.pointerDragged && !target?.closest(".navverse-label")) {
-      this.clearFocus();
-      this.callbacks.onClearFocus?.();
+      const picked = this.pickBody(event.clientX, event.clientY);
+      if (picked) {
+        this.focusBody(picked);
+      } else {
+        this.clearFocus();
+        this.callbacks.onClearFocus?.();
+      }
     }
   };
+
+  /** Body mesh under the pointer, if any. Lets label-less views stay clickable. */
+  private pickBody(clientX: number, clientY: number): BodyId | null {
+    const rect = this.container.getBoundingClientRect();
+    const ndc = new Vector2(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -(((clientY - rect.top) / rect.height) * 2 - 1),
+    );
+    this.raycaster.setFromCamera(ndc, this.camera);
+    const meshes = [...this.views.values()].map((view) => view.mesh);
+    const hits = this.raycaster.intersectObjects(meshes, false);
+    if (hits.length === 0) return null;
+    const object = hits[0].object;
+    for (const view of this.views.values()) {
+      if (view.mesh === object) return view.id;
+    }
+    return null;
+  }
 
   private onWheel = (event: WheelEvent): void => {
     event.preventDefault();

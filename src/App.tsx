@@ -37,7 +37,10 @@ export default function App() {
     if (!container) return;
     const scene = new NavverseScene(container, {
       onTime: setJd,
-      onFocus: setFocus,
+      onFocus: (id) => {
+        setFocus(id);
+        setInfoOpen(true);
+      },
       onTick: setTick,
       onClearFocus: () => {
         setInfoOpen(false);
