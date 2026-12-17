@@ -152,6 +152,9 @@ export function createStarLayer(pixelRatio: number): StarLayer {
 
         vec3 finalDir = normalize(moved);
         gl_Position = projectionMatrix * viewMatrix * vec4(finalDir * 10000.0, 1.0);
+        // Push the skybox to the far plane: opaque bodies (drawn first) keep
+        // their depth, so stars are hidden behind them instead of painting over.
+        gl_Position.z = gl_Position.w;
         gl_PointSize = aSize * uPixelRatio;
       }
     `,
@@ -168,7 +171,7 @@ export function createStarLayer(pixelRatio: number): StarLayer {
     `,
     transparent: true,
     blending: AdditiveBlending,
-    depthTest: false,
+    depthTest: true,
     depthWrite: false,
   });
 

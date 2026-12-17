@@ -122,7 +122,12 @@ type CatalogExtraId =
   | "m6"
   | "m7"
   | "m65"
-  | "m92";
+  | "m92"
+  | "m95"
+  | "m96"
+  | "m105"
+  | "m10"
+  | "m12";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -2212,6 +2217,56 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "It is one of the oldest globular clusters, nearly as old as the Milky Way itself.",
       "It is often overshadowed by M13 but is equally fine in a telescope.",
+    ],
+  },
+  {
+    id: "m95", name: "M95", kind: "galaxy",
+    tagline: "A barred spiral with a starburst ring", radiusKm: 2.84e17, color: "#e6dfc9",
+    raDeg: 160.9904, decDeg: 11.7038, distancePc: 11_650_000, aliases: ["NGC 3351"],
+    stats: [["Distance", "38 Mly"], ["Type", "Barred spiral"], ["Diameter", "~60,000 ly"], ["Constellation", "Leo"], ["Group", "Leo I Group"]],
+    facts: [
+      "Its bright inner ring is studded with star-forming regions.",
+      "It belongs to the Leo I group of galaxies, along with M96 and M105.",
+    ],
+  },
+  {
+    id: "m96", name: "M96", kind: "galaxy",
+    tagline: "The Leo group's grand spiral", radiusKm: 2.84e17, color: "#e4ddc8",
+    raDeg: 161.6906, decDeg: 11.8199, distancePc: 11_650_000, aliases: ["NGC 3368"],
+    stats: [["Distance", "38 Mly"], ["Type", "Spiral"], ["Diameter", "~70,000 ly"], ["Constellation", "Leo"], ["Group", "Leo I Group"]],
+    facts: [
+      "It is one of the brighter members of the Leo I group.",
+      "Its asymmetric arms hint at gravitational interactions with its neighbors.",
+    ],
+  },
+  {
+    id: "m105", name: "M105", kind: "galaxy",
+    tagline: "A smooth elliptical in Leo", radiusKm: 2.55e17, color: "#e8e1cd",
+    raDeg: 161.9546, decDeg: 12.5816, distancePc: 11_650_000, aliases: ["NGC 3379"],
+    stats: [["Distance", "38 Mly"], ["Type", "Elliptical"], ["Diameter", "~55,000 ly"], ["Constellation", "Leo"], ["Group", "Leo I Group"]],
+    facts: [
+      "It is a classic elliptical galaxy: smooth, old stars, little gas.",
+      "It hosts a supermassive black hole measured by stellar motions.",
+    ],
+  },
+  {
+    id: "m10", name: "M10", kind: "cluster",
+    tagline: "A nearby globular in Ophiuchus", radiusKm: 3.79e14, color: "#ffe7c2",
+    raDeg: 254.2875, decDeg: -4.0993, distancePc: 4_385, aliases: ["NGC 6254"],
+    stats: [["Distance", "14,300 ly"], ["Type", "Globular cluster"], ["Diameter", "~80 ly"], ["Constellation", "Ophiuchus"], ["Stars", "~100,000+"]],
+    facts: [
+      "It is one of the closer bright globular clusters to Earth.",
+      "Its core is dense but not collapsed, making it a benchmark for cluster dynamics.",
+    ],
+  },
+  {
+    id: "m12", name: "M12", kind: "cluster",
+    tagline: "A globular shedding its stars", radiusKm: 3.6e14, color: "#ffe4bc",
+    raDeg: 251.8105, decDeg: -1.9478, distancePc: 4_813, aliases: ["NGC 6218"],
+    stats: [["Distance", "15,700 ly"], ["Type", "Globular cluster"], ["Diameter", "~75 ly"], ["Constellation", "Ophiuchus"], ["Age", "~12 billion years"]],
+    facts: [
+      "It has a relatively low mass and is losing stars to the Milky Way's gravity.",
+      "It lacks the dense central core seen in heavier globulars.",
     ],
   },
   {

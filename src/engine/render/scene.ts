@@ -82,7 +82,9 @@ const MAX_DISTANCE_M = 1e24;
 /** Map-scale pin growth is capped so a light-year-distant star stays sane. */
 const MAP_FACTOR_CAP = 10_000;
 /** Below this distance in free space, zoom turns into forward flight. */
-const FLY_THRESHOLD_M = 1e7;
+const FLY_THRESHOLD_M = 1e4;
+/** Forward travel per zoom tick once flying, so passing bodies still feels fast. */
+const FLY_ADVANCE_GAIN = 4;
 const TWEEN_MS = 1200;
 const AU_M = 149_597_870_700;
 
@@ -331,7 +333,7 @@ export class NavverseScene {
     // view axis instead of the camera stalling at a point.
     if (factor < 1 && next < FLY_THRESHOLD_M) {
       const forward = this.focusPos.sub(this.eye).normalize();
-      this.freeTarget = this.freeTarget.add(forward.scale(FLY_THRESHOLD_M - next));
+      this.freeTarget = this.freeTarget.add(forward.scale((FLY_THRESHOLD_M - next) * FLY_ADVANCE_GAIN));
       next = FLY_THRESHOLD_M;
     }
     this.distanceM = next;
@@ -406,7 +408,9 @@ export class NavverseScene {
       const material =
         id === "sun"
           ? new MeshBasicMaterial({ color: info.color })
-          : new MeshStandardMaterial({ color: info.color, roughness: 1, metalness: 0 });
+          : info.kind === "blackhole"
+            ? new MeshBasicMaterial({ color: 0x040405 })
+            : new MeshStandardMaterial({ color: info.color, roughness: 1, metalness: 0 });
       const mesh = new Mesh(this.unitGeometry, material);
       mesh.frustumCulled = false;
       this.scene.add(mesh);
@@ -442,6 +446,7 @@ export class NavverseScene {
         if (textureUrl) this.loadTexture(mesh, textureUrl);
       }
       if (info.kind === "comet") this.addCometVisuals(view);
+      if (info.kind === "blackhole") this.addBlackHoleDisk(mesh);
       view.orbitPath = this.createOrbitPath(id);
     }
   }
@@ -579,10 +584,13 @@ export class NavverseScene {
 
   private addPlanetRing(parent: Mesh, id: "saturn" | "uranus"): void {
     const inner = id === "saturn" ? 1.25 : 1.62;
-    const outer = id === "saturn" ? 2.35 : 2.02;
-    const geometry = new RingGeometry(inner, outer, 160, 1);
+    const outer = id === "saturn" ? 2.42 : 2.05;
+    const geometry = new RingGeometry(inner, outer, 256, 1);
     const material = new ShaderMaterial({
-      uniforms: { uInner: { value: inner }, uOuter: { value: outer } },
+      uniforms: {
+        uPlanetRadiusKm: { value: id === "saturn" ? 58_232 : 25_362 },
+        uUranus: { value: id === "uranus" ? 1 : 0 },
+      },
       vertexShader: `
         varying vec3 vLocal;
         void main() {
@@ -591,16 +599,48 @@ export class NavverseScene {
         }
       `,
       fragmentShader: `
-        uniform float uInner;
-        uniform float uOuter;
+        uniform float uPlanetRadiusKm;
+        uniform float uUranus;
         varying vec3 vLocal;
+
+        float band(float x, float center, float width) {
+          return exp(-pow((x - center) / width, 2.0));
+        }
+
         void main() {
           float r = length(vLocal.xy);
-          float span = smoothstep(uInner, uInner + 0.08, r) * (1.0 - smoothstep(uOuter - 0.12, uOuter, r));
-          float bands = 0.55 + 0.45 * sin(r * 42.0) * sin(r * 11.0 + 1.3);
-          vec3 color = mix(vec3(0.58, 0.52, 0.40), vec3(0.90, 0.84, 0.68), bands);
-          float alpha = span * (0.22 + 0.5 * bands);
-          if (alpha < 0.01) discard;
+          float km = r * uPlanetRadiusKm;
+          float alpha = 0.0;
+          vec3 color = vec3(0.85, 0.80, 0.66);
+
+          if (uUranus < 0.5) {
+            // Saturn: C ring, B ring, Cassini division, A ring with the Encke gap, F ring.
+            float c = smoothstep(74600.0, 76200.0, km) * (1.0 - smoothstep(91200.0, 92000.0, km));
+            float b = smoothstep(92000.0, 94500.0, km) * (1.0 - smoothstep(116800.0, 117580.0, km));
+            float a = smoothstep(122200.0, 123200.0, km) * (1.0 - smoothstep(135800.0, 136780.0, km));
+            float cassini = 1.0 - (smoothstep(117000.0, 117580.0, km) * (1.0 - smoothstep(122100.0, 122800.0, km)));
+            float encke = 1.0 - (smoothstep(133300.0, 133590.0, km) * (1.0 - smoothstep(133590.0, 133880.0, km)));
+            float f = band(km, 140220.0, 300.0) * 0.12;
+            alpha = (c * 0.30 + b * 0.95 + a * 0.62) * cassini * encke + f;
+            float texture = 0.78 + 0.22 * sin(km * 0.015) * sin(km * 0.0045 + 1.1);
+            color = mix(vec3(0.60, 0.54, 0.42), vec3(0.94, 0.89, 0.74), texture);
+            alpha *= texture;
+          } else {
+            // Uranus: ten narrow, dark rings at their measured radii.
+            alpha += band(km, 41837.0, 30.0) * 0.10;
+            alpha += band(km, 42234.0, 30.0) * 0.10;
+            alpha += band(km, 42571.0, 30.0) * 0.10;
+            alpha += band(km, 44718.0, 40.0) * 0.18;
+            alpha += band(km, 45661.0, 40.0) * 0.22;
+            alpha += band(km, 47175.0, 40.0) * 0.12;
+            alpha += band(km, 47627.0, 40.0) * 0.16;
+            alpha += band(km, 48300.0, 45.0) * 0.22;
+            alpha += band(km, 50023.0, 45.0) * 0.12;
+            alpha += band(km, 51149.0, 60.0) * 0.38;
+            color = vec3(0.58, 0.62, 0.68);
+          }
+
+          if (alpha < 0.008) discard;
           gl_FragColor = vec4(color, alpha);
         }
       `,
@@ -733,6 +773,65 @@ export class NavverseScene {
     view.dustTail = this.createTail(new Color(0xffd7a8));
   }
 
+  /** Black hole look: a black core with a hot accretion disk and photon ring. */
+  private addBlackHoleDisk(parent: Mesh): void {
+    const diskMaterial = new ShaderMaterial({
+      vertexShader: `
+        varying vec3 vLocal;
+        void main() {
+          vLocal = position;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vLocal;
+        void main() {
+          float r = length(vLocal.xy);
+          float t = clamp((r - 1.6) / 2.8, 0.0, 1.0);
+          float heat = pow(1.0 - t, 2.2);
+          float bands = 0.72 + 0.28 * sin(r * 26.0 + 1.7) * sin(r * 9.0);
+          vec3 color = mix(vec3(1.0, 0.42, 0.10), vec3(1.0, 0.96, 0.82), heat);
+          float alpha = heat * bands * 0.9;
+          if (alpha < 0.01) discard;
+          gl_FragColor = vec4(color, alpha);
+        }
+      `,
+      transparent: true,
+      blending: AdditiveBlending,
+      depthWrite: false,
+      side: DoubleSide,
+    });
+    const disk = new Mesh(new RingGeometry(1.6, 4.4, 128, 1), diskMaterial);
+    disk.rotation.x = 1.15;
+    parent.add(disk);
+
+    const photonMaterial = new ShaderMaterial({
+      vertexShader: `
+        varying vec3 vLocal;
+        void main() {
+          vLocal = position;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vLocal;
+        void main() {
+          float r = length(vLocal.xy);
+          float ring = smoothstep(1.25, 1.34, r) * (1.0 - smoothstep(1.36, 1.46, r));
+          if (ring < 0.01) discard;
+          gl_FragColor = vec4(1.0, 0.82, 0.55, ring * 0.9);
+        }
+      `,
+      transparent: true,
+      blending: AdditiveBlending,
+      depthWrite: false,
+      side: DoubleSide,
+    });
+    const photonRing = new Mesh(new RingGeometry(1.25, 1.46, 128, 1), photonMaterial);
+    photonRing.rotation.x = 1.15;
+    parent.add(photonRing);
+  }
+
   /** Open cone with its tip at the origin, extending along -Y, fading outward. */
   private createTail(color: Color): Mesh {
     const geometry = new ConeGeometry(1, 1, 24, 1, true);
@@ -779,7 +878,7 @@ export class NavverseScene {
 
   private minDistanceFor(id: BodyId | null): number {
     if (!id) return 1;
-    return Math.max(BODIES[id].radiusKm * 1000 * 1.05, 5e4);
+    return Math.max(BODIES[id].radiusKm * 1000 * 1.01, 1e3);
   }
 
   private defaultDistanceM(id: BodyId): number {
