@@ -167,7 +167,12 @@ type CatalogExtraId =
   | "m14"
   | "m19"
   | "m21"
-  | "m23";
+  | "m23"
+  | "m28"
+  | "m69"
+  | "m70"
+  | "m26"
+  | "m54";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -2713,6 +2718,57 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "It is a loose, rich open cluster visible with binoculars.",
       "It contains a mix of blue stars and red giants.",
+    ],
+  },
+  {
+    id: "m28", name: "M28", kind: "cluster",
+    tagline: "A globular near the galactic center", radiusKm: 4.26e14, color: "#ffe8c4",
+    raDeg: 276.137, decDeg: -24.8698, distancePc: 5_465, aliases: ["NGC 6626"],
+    stats: [["Distance", "17,800 ly"], ["Type", "Globular cluster"], ["Diameter", "~85 ly"], ["Constellation", "Sagittarius"], ["Special", "Millisecond pulsar"]],
+    facts: [
+      "It lies close to the galactic center direction, so it is dimmed by intervening dust.",
+      "It contains a millisecond pulsar and other compact remnants.",
+    ],
+  },
+  {
+    id: "m69", name: "M69", kind: "cluster",
+    tagline: "A compact globular in Sagittarius", radiusKm: 3.79e14, color: "#ffe6c0",
+    raDeg: 277.8468, decDeg: -32.348, distancePc: 9_100, aliases: ["NGC 6637"],
+    stats: [["Distance", "29,700 ly"], ["Type", "Globular cluster"], ["Diameter", "~80 ly"], ["Constellation", "Sagittarius"], ["Discovered", "Messier, 1780"]],
+    facts: [
+      "It is a dense, metal-rich globular unusually close to the galactic center.",
+      "It was discovered by Messier on the same night as M70.",
+    ],
+  },
+  {
+    id: "m70", name: "M70", kind: "cluster",
+    tagline: "A remote globular in Sagittarius", radiusKm: 3.79e14, color: "#ffe8c2",
+    raDeg: 280.8027, decDeg: -32.2919, distancePc: 9_000, aliases: ["NGC 6681"],
+    stats: [["Distance", "29,400 ly"], ["Type", "Globular cluster"], ["Diameter", "~80 ly"], ["Constellation", "Sagittarius"], ["Discovered", "Messier, 1780"]],
+    facts: [
+      "It sits near the galactic center, in a crowded part of the sky.",
+      "Its core is dense, making it a target for black-hole searches.",
+    ],
+  },
+  {
+    id: "m26", name: "M26", kind: "cluster",
+    tagline: "An open cluster in Scutum", radiusKm: 1.42e14, color: "#ffe6c2",
+    raDeg: 281.3277, decDeg: -9.3836, distancePc: 1_534, aliases: ["NGC 6694"],
+    stats: [["Distance", "5,000 ly"], ["Type", "Open cluster"], ["Diameter", "~15 ly"], ["Constellation", "Scutum"], ["Special", "Dark lane"]],
+    facts: [
+      "It lies in the rich Scutum star cloud of the Milky Way.",
+      "A dark dust lane runs through the cluster's field.",
+    ],
+  },
+  {
+    id: "m54", name: "M54", kind: "cluster",
+    tagline: "The heart of a cannibalized galaxy",
+    radiusKm: 4.73e14, color: "#ffe8c6",
+    raDeg: 283.7636, decDeg: -30.4785, distancePc: 26_800, aliases: ["NGC 6715"],
+    stats: [["Distance", "87,400 ly"], ["Type", "Globular cluster"], ["Diameter", "~100 ly"], ["Constellation", "Sagittarius"], ["Origin", "Sagittarius Dwarf core"]],
+    facts: [
+      "It may be the nucleus of the Sagittarius Dwarf Spheroidal galaxy, which the Milky Way is consuming.",
+      "Its distance makes it one of the most remote bright globulars.",
     ],
   },
   {

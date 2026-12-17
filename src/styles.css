@@ -360,6 +360,12 @@ button {
   padding: 2px 4px 8px;
 }
 
+.browser-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .browser-head h2 {
   margin: 0;
   font-size: 14px;

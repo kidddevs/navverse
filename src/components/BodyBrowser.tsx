@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { BODIES, BODY_GROUPS, BodyId, KIND_LABELS } from "../data/bodies";
-import { bodyMatches } from "../lib/search";
+import { bodyMatches, randomBodyId } from "../lib/search";
 
 interface BodyBrowserProps {
   focus: BodyId;
@@ -26,9 +26,14 @@ export function BodyBrowser({ focus, onSelect, onClose }: BodyBrowserProps) {
     <aside id="body-browser" className="panel body-browser" aria-label="Browse bodies">
       <div className="browser-head">
         <h2>Browse</h2>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Close browser">
-          ×
-        </button>
+        <div className="browser-head-actions">
+          <button type="button" className="link-button" onClick={() => onSelect(randomBodyId())}>
+            Surprise me
+          </button>
+          <button type="button" className="icon-button" onClick={onClose} aria-label="Close browser">
+            ×
+          </button>
+        </div>
       </div>
       <div className="browser-search">
         <input
