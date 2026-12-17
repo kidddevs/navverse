@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BodyBrowser } from "./components/BodyBrowser";
+import { Switch } from "./components/Switch";
 import { InfoPanel } from "./components/InfoPanel";
 import { ShortcutsPanel } from "./components/ShortcutsPanel";
 import { TimeControls } from "./components/TimeControls";
 import { BODIES, BodyId } from "./data/bodies";
+import { useI18n } from "./i18n";
+import { Language, LANGUAGES } from "./i18n/catalog";
 import { NavverseScene, ScaleMode, TickInfo } from "./engine/render/scene";
 import { EPHEMERIS_END_JD, EPHEMERIS_START_JD } from "./engine/ephemeris/solarSystem";
 import { clamp } from "./engine/math/angles";
@@ -14,6 +17,7 @@ const ONE_HOUR_PER_SECOND = 1 / 24;
 const REAL_TIME = 1 / 86400;
 
 export default function App() {
+  const { t, locale, language, setLanguage } = useI18n();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const sceneRef = useRef<NavverseScene | null>(null);
   const [jd, setJd] = useState(() => clamp(jdNow(), EPHEMERIS_START_JD + 2, EPHEMERIS_END_JD - 2));
@@ -87,9 +91,9 @@ export default function App() {
   const announceTime = useCallback((nextJd: number) => {
     window.clearTimeout(timeAnnounceTimer.current);
     timeAnnounceTimer.current = window.setTimeout(() => {
-      setAnnouncement(`Time set to ${formatJdUtc(nextJd)}`);
+      setAnnouncement(t("announce.time", { date: formatJdUtc(nextJd, locale) }));
     }, 600);
-  }, []);
+  }, [t, locale]);
   useEffect(() => () => window.clearTimeout(timeAnnounceTimer.current), []);
 
   const seek = useCallback(
@@ -108,15 +112,15 @@ export default function App() {
     setInfoOpen(true);
     setBrowserOpen(false);
     sceneRef.current?.focusBody(id);
-    setAnnouncement(`Focused on ${BODIES[id].name}.`);
-  }, []);
+    setAnnouncement(t("announce.focused", { name: BODIES[id].name }));
+  }, [t]);
 
   /** Closing the info panel releases the camera lock: zoom returns to free space. */
   const closeInfo = useCallback(() => {
     setInfoOpen(false);
     sceneRef.current?.clearFocus();
-    setAnnouncement("Free navigation. Zooming no longer follows a body.");
-  }, []);
+    setAnnouncement(t("announce.free"));
+  }, [t]);
 
   const closeBrowser = useCallback(() => {
     setBrowserOpen(false);
@@ -192,9 +196,9 @@ export default function App() {
 
   const eventLabel =
     tick?.event === "solar-eclipse"
-      ? "Solar eclipse geometry: Moon between Earth and Sun"
+      ? t("event.solar")
       : tick?.event === "lunar-eclipse"
-        ? "Lunar eclipse geometry: Moon opposite the Sun from Earth"
+        ? t("event.lunar")
         : null;
 
   return (
@@ -206,62 +210,66 @@ export default function App() {
         <header className="hud-top">
           <div className="brand">
             <h1 className="brand-mark">NAVVERSE</h1>
-            <span className="brand-sub">Solar System · Phase 0</span>
+            <span className="brand-sub">{t("brand.sub")}</span>
           </div>
           <div className="hud-actions">
-            <div className="segmented" role="group" aria-label="Scale mode">
+            <div className="hud-cluster">
+              <div className="segmented" role="group" aria-label="Scale mode">
               <button
                 type="button"
                 className={scaleMode === "map" ? "is-active" : ""}
                 onClick={() => {
                   setScaleMode("map");
-                  setAnnouncement("Map scale: distant bodies stay visible.");
+                  setAnnouncement(t("scale.map"));
                 }}
                 title="Distant bodies stay visible"
                 aria-pressed={scaleMode === "map"}
               >
                 Map
               </button>
+                <button
+                  type="button"
+                  className={scaleMode === "true" ? "is-active" : ""}
+                  onClick={() => {
+                    setScaleMode("true");
+                    setAnnouncement(t("scale.true"));
+                  }}
+                  title="Physically exact sizes"
+                  aria-pressed={scaleMode === "true"}
+                >
+                  True
+                </button>
+              </div>
               <button
                 type="button"
-                className={scaleMode === "true" ? "is-active" : ""}
-                onClick={() => {
-                  setScaleMode("true");
-                  setAnnouncement("True scale: physically exact sizes.");
-                }}
-                title="Physically exact sizes"
-                aria-pressed={scaleMode === "true"}
+                className="pill pill-icon"
+                onClick={() => setHelpOpen((open) => !open)}
+                aria-label={t("controls.help")}
+                aria-expanded={helpOpen}
               >
-                True
+                ?
               </button>
             </div>
-            <button
-              type="button"
-              className="pill"
-              onClick={() => setLabelsVisible((visible) => !visible)}
-              aria-pressed={labelsVisible}
-              title="Show or hide object labels"
+
+            <div className="hud-cluster switch-cluster">
+              <Switch label={t("controls.labels")} checked={labelsVisible} onChange={setLabelsVisible} />
+              <Switch label={t("controls.orbits")} checked={orbitsVisible} onChange={setOrbitsVisible} />
+              <Switch label={t("controls.twinkle")} checked={twinkle} onChange={setTwinkle} />
+            </div>
+
+            <div className="hud-cluster">
+            <select
+              className="language-select"
+              value={language}
+              onChange={(event) => setLanguage(event.target.value as Language)}
+              aria-label={t("controls.language")}
             >
-              Labels
-            </button>
-            <button
-              type="button"
-              className="pill"
-              onClick={() => setOrbitsVisible((visible) => !visible)}
-              aria-pressed={orbitsVisible}
-              title="Show or hide orbit lines"
-            >
-              Orbits
-            </button>
-            <button
-              type="button"
-              className="pill"
-              onClick={() => setTwinkle((enabled) => !enabled)}
-              aria-pressed={twinkle}
-              title="Show or hide star scintillation"
-            >
-              Twinkle
-            </button>
+              {LANGUAGES.map((entry) => (
+                <option key={entry.code} value={entry.code}>
+                  {entry.code.toUpperCase()}
+                </option>
+              ))}
+            </select>
             <button
               type="button"
               className="pill"
@@ -269,7 +277,7 @@ export default function App() {
               aria-pressed={infoOpen}
               title="Show the info panel"
             >
-              Info
+              {t("controls.info")}
             </button>
             <button
               type="button"
@@ -278,7 +286,7 @@ export default function App() {
               aria-pressed={timeOpen}
               title="Show or hide the time controls"
             >
-              Time
+              {t("controls.time")}
             </button>
             <button
               ref={browseRef}
@@ -289,17 +297,9 @@ export default function App() {
               aria-controls="body-browser"
               aria-keyshortcuts="F"
             >
-              Browse
+              {t("controls.browse")}
             </button>
-            <button
-              type="button"
-              className="pill pill-icon"
-              onClick={() => setHelpOpen((open) => !open)}
-              aria-label="Keyboard shortcuts"
-              aria-expanded={helpOpen}
-            >
-              ?
-            </button>
+            </div>
           </div>
         </header>
 
@@ -315,7 +315,7 @@ export default function App() {
 
         <footer className="hud-bottom">
           {eventLabel ? <p className="event-badge" role="status">{eventLabel}</p> : null}
-          <p className="hint">Drag to orbit · scroll or pinch to zoom · click a body to lock · click space to unlock</p>
+          <p className="hint">{t("hint")}</p>
           {timeOpen ? (
             <TimeControls
               jd={jd}
@@ -335,10 +335,10 @@ export default function App() {
       <div ref={containerRef} className="scene" />
 
       <div className="zoom-controls" role="group" aria-label="Zoom">
-        <button type="button" className="zoom-button" onClick={zoomIn} aria-label="Zoom in">
+        <button type="button" className="zoom-button" onClick={zoomIn} aria-label={t("controls.zoomIn")}>
           +
         </button>
-        <button type="button" className="zoom-button" onClick={zoomOut} aria-label="Zoom out">
+        <button type="button" className="zoom-button" onClick={zoomOut} aria-label={t("controls.zoomOut")}>
           −
         </button>
       </div>

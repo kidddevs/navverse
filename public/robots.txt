@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://navverse.pages.dev/sitemap.xml

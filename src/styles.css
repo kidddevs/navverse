@@ -131,10 +131,98 @@ button {
 
 .hud-actions {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-end;
   gap: 8px;
   pointer-events: auto;
 }
+
+.hud-cluster {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.language-select {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.language-select:hover {
+  border-color: var(--line-strong);
+}
+
+[dir="rtl"] .hud-actions {
+  align-items: flex-start;
+}
+
+[dir="rtl"] .zoom-controls {
+  right: auto;
+  left: 16px;
+}
+
+[dir="rtl"] .info-facts li {
+  padding-left: 0;
+  padding-right: 14px;
+}
+
+[dir="rtl"] .info-facts li::before {
+  left: auto;
+  right: 0;
+}
+
+.switch-cluster {
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 5px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.switch:hover { color: var(--ink); }
+
+.switch-track {
+  position: relative;
+  width: 26px;
+  height: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(8, 12, 20, 0.8);
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.switch-thumb {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+.switch.is-on { color: var(--ink); }
+.switch.is-on .switch-track { border-color: rgba(110, 168, 255, 0.7); background: rgba(110, 168, 255, 0.22); }
+.switch.is-on .switch-thumb { transform: translateX(12px); background: var(--accent); }
 
 .segmented {
   display: inline-flex;
@@ -543,8 +631,8 @@ button {
 }
 
 .time-bar {
-  width: min(760px, 100%);
-  padding: 11px 14px 12px;
+  width: min(820px, 100%);
+  padding: 12px 16px 10px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -569,13 +657,84 @@ button {
   font-size: 11px;
 }
 
+.time-track {
+  padding-top: 2px;
+}
+
 .time-slider {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
-  height: 18px;
+  height: 20px;
   margin: 0;
-  accent-color: var(--accent);
+  background: transparent;
   cursor: pointer;
 }
+
+.time-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0 var(--progress),
+    rgba(140, 160, 200, 0.22) var(--progress) 100%
+  );
+}
+
+.time-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: #eaf2ff;
+}
+
+.time-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(140, 160, 200, 0.22);
+}
+
+.time-slider::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.time-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: #eaf2ff;
+}
+
+.time-slider:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+.time-ticks {
+  position: relative;
+  height: 12px;
+  margin: 2px 7px 0;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.time-ticks span:first-child { transform: none; }
+.time-ticks span:last-child { transform: translateX(-100%); }
 
 .time-controls {
   display: flex;
@@ -775,10 +934,7 @@ button {
     padding: 9px 11px 10px;
   }
 
-  .zoom-controls {
-    right: 10px;
-    bottom: 154px;
-  }
+
 
   .zoom-button {
     width: 32px;
@@ -786,6 +942,7 @@ button {
   }
 
   .hud-actions {
+    flex-direction: row;
     flex-wrap: wrap;
     justify-content: flex-end;
   }
@@ -812,6 +969,22 @@ button {
   .navverse-label {
     padding: 5px 10px;
     font-size: 11px;
+  }
+}
+
+/* Narrow layouts: dock zoom under the control rail so it never overlaps
+   the info card (bottom) or the time bar. */
+@media (max-width: 1024px) {
+  .zoom-controls {
+    top: 130px;
+    right: 10px;
+    bottom: auto;
+    transform: none;
+  }
+
+  [dir="rtl"] .zoom-controls {
+    right: auto;
+    left: 10px;
   }
 }
 

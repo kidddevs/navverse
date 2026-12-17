@@ -34,12 +34,21 @@ export function formatAngularDiameter(radians: number): string {
   return `${(arcmin / 60).toFixed(2)}°`;
 }
 
-const utcFormat = new Intl.DateTimeFormat("en-GB", {
-  dateStyle: "medium",
-  timeStyle: "medium",
-  timeZone: "UTC",
-});
+const utcFormats = new Map<string, Intl.DateTimeFormat>();
 
-export function formatJdUtc(jd: number): string {
-  return `${utcFormat.format(jdToDate(jd))} UTC`;
+function utcFormatFor(locale: string): Intl.DateTimeFormat {
+  let format = utcFormats.get(locale);
+  if (!format) {
+    format = new Intl.DateTimeFormat(locale, {
+      dateStyle: "medium",
+      timeStyle: "medium",
+      timeZone: "UTC",
+    });
+    utcFormats.set(locale, format);
+  }
+  return format;
+}
+
+export function formatJdUtc(jd: number, locale = "en-GB"): string {
+  return `${utcFormatFor(locale).format(jdToDate(jd))} UTC`;
 }
