@@ -162,7 +162,12 @@ type CatalogExtraId =
   | "m53"
   | "m68"
   | "m46"
-  | "m47";
+  | "m47"
+  | "m9"
+  | "m14"
+  | "m19"
+  | "m21"
+  | "m23";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -2658,6 +2663,56 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "It is bright enough to spot with the naked eye under dark skies.",
       "It is a sparse, young cluster dominated by hot blue stars.",
+    ],
+  },
+  {
+    id: "m9", name: "M9", kind: "cluster",
+    tagline: "A nearby globular toward the galactic center", radiusKm: 4.26e14, color: "#ffe8c4",
+    raDeg: 257.7991, decDeg: -18.5163, distancePc: 7_910, aliases: ["NGC 6333"],
+    stats: [["Distance", "25,800 ly"], ["Type", "Globular cluster"], ["Diameter", "~90 ly"], ["Constellation", "Ophiuchus"], ["Discovered", "Messier, 1764"]],
+    facts: [
+      "It is one of the nearer globular clusters, in the direction of the galactic center.",
+      "Its stars are old and metal-poor, typical of the Milky Way's halo.",
+    ],
+  },
+  {
+    id: "m14", name: "M14", kind: "cluster",
+    tagline: "A rich globular in Ophiuchus", radiusKm: 4.73e14, color: "#ffe6c0",
+    raDeg: 264.4007, decDeg: -3.2459, distancePc: 9_290, aliases: ["NGC 6402"],
+    stats: [["Distance", "30,300 ly"], ["Type", "Globular cluster"], ["Diameter", "~100 ly"], ["Constellation", "Ophiuchus"], ["Variables", "Many known"]],
+    facts: [
+      "It is one of the more massive globular clusters, with a dense core.",
+      "It is unusually rich in variable stars, including many RR Lyrae.",
+    ],
+  },
+  {
+    id: "m19", name: "M19", kind: "cluster",
+    tagline: "The noticeably flattened globular", radiusKm: 4.26e14, color: "#ffe8c6",
+    raDeg: 255.657, decDeg: -26.2679, distancePc: 8_800, aliases: ["NGC 6273"],
+    stats: [["Distance", "28,700 ly"], ["Type", "Globular cluster"], ["Diameter", "~90 ly"], ["Constellation", "Ophiuchus"], ["Shape", "Strongly oblate"]],
+    facts: [
+      "It is one of the most flattened globular clusters, likely due to its orbit near the galactic bulge.",
+      "Its core is dense and it lies close to the galactic center direction.",
+    ],
+  },
+  {
+    id: "m21", name: "M21", kind: "cluster",
+    tagline: "A young cluster in Sagittarius", radiusKm: 1.14e14, color: "#ffe4bc",
+    raDeg: 271.056, decDeg: -22.4901, distancePc: 1_303, aliases: ["NGC 6531"],
+    stats: [["Distance", "4,250 ly"], ["Type", "Open cluster"], ["Diameter", "~12 ly"], ["Constellation", "Sagittarius"], ["Age", "~5 million years"]],
+    facts: [
+      "It is a young, compact open cluster with hot blue stars.",
+      "It sits in a rich Milky Way field in Sagittarius.",
+    ],
+  },
+  {
+    id: "m23", name: "M23", kind: "cluster",
+    tagline: "A rich cluster in Sagittarius", radiusKm: 1.42e14, color: "#ffe6c2",
+    raDeg: 269.2699, decDeg: -18.9853, distancePc: 659, aliases: ["NGC 6494"],
+    stats: [["Distance", "2,150 ly"], ["Type", "Open cluster"], ["Diameter", "~15 ly"], ["Constellation", "Sagittarius"], ["Stars", "~150"]],
+    facts: [
+      "It is a loose, rich open cluster visible with binoculars.",
+      "It contains a mix of blue stars and red giants.",
     ],
   },
   {
