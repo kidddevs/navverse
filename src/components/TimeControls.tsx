@@ -1,4 +1,5 @@
 import { EPHEMERIS_END_JD, EPHEMERIS_START_JD } from "../engine/ephemeris/solarSystem";
+import { jdToDate } from "../engine/time/julian";
 import { formatJdUtc } from "../lib/format";
 
 const SPEEDS: { label: string; daysPerSecond: number }[] = [
@@ -36,7 +37,9 @@ export function TimeControls({
   return (
     <div className="panel time-bar">
       <div className="time-head">
-        <time>{formatJdUtc(jd)}</time>
+        <time dateTime={jdToDate(jd).toISOString()} aria-label="Simulated time">
+          {formatJdUtc(jd)}
+        </time>
         <div className="time-head-actions">
           <button type="button" className="pill" onClick={onNow} title="Jump to the current time">
             Now

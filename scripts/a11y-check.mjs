@@ -62,8 +62,9 @@ const slider = await page.evaluate(() => {
 
 const timeBefore = await page.textContent(".time-head time");
 await page.keyboard.press("ArrowRight");
-await page.waitForTimeout(250);
+await page.waitForTimeout(900);
 const timeAfter = await page.textContent(".time-head time");
+const timeAnnouncement = await page.evaluate(() => document.querySelector('[aria-live="polite"]')?.textContent?.trim());
 
 const session = await page.context().newCDPSession(page);
 const { nodes } = await session.send("Accessibility.getFullAXTree");
@@ -84,7 +85,7 @@ console.log(JSON.stringify({
   browserOpened,
   afterEscape,
   helpOpen,
-  timeStep: { before: timeBefore, after: timeAfter },
+  timeStep: { before: timeBefore, after: timeAfter, announced: timeAnnouncement },
   timeSlider: slider,
   axTree: { buttons: buttons.length, unnamedButtons: unnamedButtons.length, ignoredNodes },
 }, null, 2));

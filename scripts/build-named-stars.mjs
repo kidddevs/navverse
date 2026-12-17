@@ -64,7 +64,7 @@ for (const line of lines.slice(1)) {
   stars.push({
     id,
     name,
-    raDeg: numeric(cells, "ra"),
+    raDeg: numeric(cells, "ra") * 15, // HYG stores RA in hours; the engine uses degrees
     decDeg: numeric(cells, "dec"),
     distancePc: numeric(cells, "dist"),
     mag: numeric(cells, "mag"),

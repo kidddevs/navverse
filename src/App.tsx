@@ -8,6 +8,7 @@ import { NavverseScene, ScaleMode, TickInfo } from "./engine/render/scene";
 import { EPHEMERIS_END_JD, EPHEMERIS_START_JD } from "./engine/ephemeris/solarSystem";
 import { clamp } from "./engine/math/angles";
 import { jdNow } from "./engine/time/julian";
+import { formatJdUtc } from "./lib/format";
 
 const ONE_HOUR_PER_SECOND = 1 / 24;
 const REAL_TIME = 1 / 86400;
@@ -38,6 +39,10 @@ export default function App() {
       onTime: setJd,
       onFocus: setFocus,
       onTick: setTick,
+      onClearFocus: () => {
+        setInfoOpen(false);
+        setAnnouncement("Free navigation. Zooming no longer follows a body.");
+      },
     });
     sceneRef.current = scene;
     if (import.meta.env.DEV) {
@@ -74,11 +79,25 @@ export default function App() {
     sceneRef.current?.setTwinkle(twinkle);
   }, [twinkle]);
 
-  const seek = useCallback((nextJd: number) => {
-    const clamped = clamp(nextJd, EPHEMERIS_START_JD + 1, EPHEMERIS_END_JD - 1);
-    setJd(clamped);
-    sceneRef.current?.setJd(clamped);
+  // Debounced so dragging the slider speaks once, when the user stops.
+  const timeAnnounceTimer = useRef<number | undefined>(undefined);
+  const announceTime = useCallback((nextJd: number) => {
+    window.clearTimeout(timeAnnounceTimer.current);
+    timeAnnounceTimer.current = window.setTimeout(() => {
+      setAnnouncement(`Time set to ${formatJdUtc(nextJd)}`);
+    }, 600);
   }, []);
+  useEffect(() => () => window.clearTimeout(timeAnnounceTimer.current), []);
+
+  const seek = useCallback(
+    (nextJd: number) => {
+      const clamped = clamp(nextJd, EPHEMERIS_START_JD + 1, EPHEMERIS_END_JD - 1);
+      setJd(clamped);
+      sceneRef.current?.setJd(clamped);
+      announceTime(clamped);
+    },
+    [announceTime],
+  );
 
   const focusOn = useCallback((id: BodyId) => {
     setFocus(id);
@@ -130,6 +149,7 @@ export default function App() {
           return false;
         });
         setHelpOpen(false);
+        closeInfo();
         return;
       }
       if (typing) return;
@@ -165,7 +185,7 @@ export default function App() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [seek, zoomIn, zoomOut]);
+  }, [seek, zoomIn, zoomOut, closeInfo]);
 
   const eventLabel =
     tick?.event === "solar-eclipse"
@@ -292,7 +312,7 @@ export default function App() {
 
         <footer className="hud-bottom">
           {eventLabel ? <p className="event-badge" role="status">{eventLabel}</p> : null}
-          <p className="hint">Drag to orbit · scroll or pinch to zoom · double-click to dive · press ? for keys</p>
+          <p className="hint">Drag to orbit · scroll or pinch to zoom · click a body to lock · click space to unlock</p>
           {timeOpen ? (
             <TimeControls
               jd={jd}

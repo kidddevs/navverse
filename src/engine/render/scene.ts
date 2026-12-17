@@ -80,7 +80,7 @@ const MAX_DISTANCE_M = 1e24;
 /** Map-scale pin growth is capped so a light-year-distant star stays sane. */
 const MAP_FACTOR_CAP = 10_000;
 /** Below this distance in free space, zoom turns into forward flight. */
-const FLY_THRESHOLD_M = 1e6;
+const FLY_THRESHOLD_M = 1e7;
 const TWEEN_MS = 1200;
 const AU_M = 149_597_870_700;
 
@@ -105,6 +105,8 @@ export interface TickInfo {
 export interface NavverseCallbacks {
   onTime?: (jd: number) => void;
   onFocus?: (id: BodyId) => void;
+  /** Empty space was clicked: the camera is no longer following a body. */
+  onClearFocus?: () => void;
   onTick?: (info: TickInfo) => void;
 }
 
@@ -157,6 +159,8 @@ export class NavverseScene {
   private dragging = false;
   private dragVelocity = { x: 0, y: 0 };
   private lastPointerMs = 0;
+  private pointerStart = { x: 0, y: 0 };
+  private pointerDragged = false;
   private focus: BodyId = "sun";
   private scaleMode: ScaleMode = "map";
   private yaw = 0.9;
@@ -1153,10 +1157,16 @@ export class NavverseScene {
   }
 
   private onPointerDown = (event: PointerEvent): void => {
-    this.container.setPointerCapture(event.pointerId);
+    try {
+      this.container.setPointerCapture(event.pointerId);
+    } catch {
+      // Synthetic pointer events have no active pointer to capture.
+    }
     this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (this.pointers.size === 2) this.pinchDistance = this.pointerSpread();
     this.dragging = this.pointers.size === 1;
+    this.pointerStart = { x: event.clientX, y: event.clientY };
+    this.pointerDragged = false;
     this.dragVelocity.x = 0;
     this.dragVelocity.y = 0;
     this.lastPointerMs = event.timeStamp;
@@ -1167,6 +1177,7 @@ export class NavverseScene {
     if (!previous) return;
     this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (this.pointers.size === 2) {
+      this.pointerDragged = true;
       const spread = this.pointerSpread();
       if (this.pinchDistance > 0 && spread > 0) {
         const [a, b] = [...this.pointers.values()];
@@ -1180,6 +1191,9 @@ export class NavverseScene {
     }
     const dx = event.clientX - previous.x;
     const dy = event.clientY - previous.y;
+    if (Math.hypot(event.clientX - this.pointerStart.x, event.clientY - this.pointerStart.y) > 6) {
+      this.pointerDragged = true;
+    }
     if (dx === 0 && dy === 0) return;
     this.cancelTween();
     this.yaw -= dx * 0.005;
@@ -1191,9 +1205,17 @@ export class NavverseScene {
   };
 
   private onPointerUp = (event: PointerEvent): void => {
+    const wasLastPointer = this.pointers.size === 1;
     this.pointers.delete(event.pointerId);
     if (this.pointers.size < 2) this.pinchDistance = 0;
     this.dragging = this.pointers.size > 0;
+    // A click (not a drag) on empty space releases the camera lock, like
+    // clicking off a pin in a map. Clicks on a body label still select it.
+    const target = event.target as HTMLElement | null;
+    if (wasLastPointer && !this.pointerDragged && !target?.closest(".navverse-label")) {
+      this.clearFocus();
+      this.callbacks.onClearFocus?.();
+    }
   };
 
   private onWheel = (event: WheelEvent): void => {

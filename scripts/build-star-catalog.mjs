@@ -45,7 +45,7 @@ for (const line of lines.slice(1)) {
   const dec = numeric(cells, "dec");
   const dist = Math.max(numeric(cells, "dist"), 0);
   stars.push([
-    round(ra, 4),
+    round(ra * 15, 4), // HYG stores RA in hours; the engine uses degrees
     round(dec, 4),
     round(mag, 2),
     round(numeric(cells, "ci"), 2),
