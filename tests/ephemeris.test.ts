@@ -173,8 +173,12 @@ describe("solar system positions", () => {
     expect(lightYears("eagleNebula")).toBeLessThan(6300);
     expect(lightYears("m83") / 1e6).toBeGreaterThan(13);
     expect(lightYears("m83") / 1e6).toBeLessThan(17);
-    for (const [id, kly] of [["m5", 24.5], ["m22", 10.4]] as [BodyId, number][]) {
+    for (const [id, kly] of [["m5", 24.5], ["m22", 10.4], ["m3", 33.9], ["m15", 35], ["m35", 2.8]] as [BodyId, number][]) {
       expect(lightYears(id) / 1000, id).toBeCloseTo(kly, 0);
+    }
+    for (const galaxy of ["m66", "m74"] as BodyId[]) {
+      expect(lightYears(galaxy) / 1e6, galaxy).toBeGreaterThan(28);
+      expect(lightYears(galaxy) / 1e6, galaxy).toBeLessThan(38);
     }
   });
 

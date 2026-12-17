@@ -112,7 +112,12 @@ type CatalogExtraId =
   | "m83"
   | "m5"
   | "m22"
-  | "m78";
+  | "m78"
+  | "m3"
+  | "m15"
+  | "m35"
+  | "m66"
+  | "m74";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -2102,6 +2107,56 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "It is the brightest reflection nebula in the sky, scattering the light of young stars in Orion.",
       "Its blue color comes from dust scattering starlight more efficiently at short wavelengths.",
+    ],
+  },
+  {
+    id: "m3", name: "M3", kind: "cluster",
+    tagline: "Half a million suns in Canes Venatici", radiusKm: 8.51e14, color: "#ffe8c4",
+    raDeg: 205.5468, decDeg: 28.3754, distancePc: 10_393, aliases: ["NGC 5272"],
+    stats: [["Distance", "33,900 ly"], ["Type", "Globular cluster"], ["Diameter", "~180 ly"], ["Constellation", "Canes Venatici"], ["Stars", "~500,000"]],
+    facts: [
+      "It is one of the brightest globular clusters in the northern sky.",
+      "Messier discovered it in 1764; it is a relic of the Milky Way's early assembly.",
+    ],
+  },
+  {
+    id: "m15", name: "M15", kind: "cluster",
+    tagline: "A globular with a collapsed core", radiusKm: 8.32e14, color: "#ffe6c0",
+    raDeg: 322.4933, decDeg: 12.1668, distancePc: 10_731, aliases: ["NGC 7078"],
+    stats: [["Distance", "35,000 ly"], ["Type", "Globular cluster"], ["Diameter", "~175 ly"], ["Constellation", "Pegasus"], ["Core", "Very dense"]],
+    facts: [
+      "It has one of the densest cores of any Milky Way globular, possibly holding a central black hole.",
+      "It contains a planetary nebula, rare inside a globular cluster.",
+    ],
+  },
+  {
+    id: "m35", name: "M35", kind: "cluster",
+    tagline: "A bright open cluster in Gemini", radiusKm: 1.14e14, color: "#ffe4bc",
+    raDeg: 92.2711, decDeg: 24.3386, distancePc: 858, aliases: ["NGC 2168"],
+    stats: [["Distance", "2,800 ly"], ["Type", "Open cluster"], ["Diameter", "~24 ly"], ["Constellation", "Gemini"], ["Stars", "~400"]],
+    facts: [
+      "It is a large, bright open cluster visible to the naked eye from dark skies.",
+      "The much more distant cluster NGC 2158 appears in the same telescopic field.",
+    ],
+  },
+  {
+    id: "m66", name: "M66", kind: "galaxy",
+    tagline: "A member of the Leo Triplet", radiusKm: 4.45e17, color: "#e6dfc9",
+    raDeg: 170.0623, decDeg: 12.9915, distancePc: 10_730_000, aliases: ["NGC 3627"],
+    stats: [["Distance", "35 Mly"], ["Type", "Barred spiral"], ["Diameter", "~95,000 ly"], ["Constellation", "Leo"], ["Group", "Leo Triplet"]],
+    facts: [
+      "It forms the Leo Triplet with M65 and NGC 3628, all gravitationally interacting.",
+      "Its distorted arms and strong star formation come from those encounters.",
+    ],
+  },
+  {
+    id: "m74", name: "M74", kind: "galaxy",
+    tagline: "A textbook face-on spiral", radiusKm: 4.49e17, color: "#d8e2ff",
+    raDeg: 24.174, decDeg: 15.7837, distancePc: 9_810_000, aliases: ["NGC 628"],
+    stats: [["Distance", "32 Mly"], ["Type", "Grand-design spiral"], ["Diameter", "~95,000 ly"], ["Constellation", "Pisces"], ["Discovered", "1780"]],
+    facts: [
+      "It is seen almost perfectly face-on, making its two spiral arms textbook examples.",
+      "It has a low surface brightness, so it is a challenge for visual observers.",
     ],
   },
   {
