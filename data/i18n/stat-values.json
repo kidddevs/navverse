@@ -1,0 +1,14754 @@
+[
+  {
+    "value": "Not measured",
+    "count": 414
+  },
+  {
+    "value": "Saturn",
+    "count": 285
+  },
+  {
+    "value": "Jupiter",
+    "count": 111
+  },
+  {
+    "value": "Globular cluster",
+    "count": 24
+  },
+  {
+    "value": "Uranus",
+    "count": 24
+  },
+  {
+    "value": "UMa",
+    "count": 23
+  },
+  {
+    "value": "Leo",
+    "count": 21
+  },
+  {
+    "value": "Open cluster",
+    "count": 21
+  },
+  {
+    "value": "Dra",
+    "count": 20
+  },
+  {
+    "value": "K0III",
+    "count": 20
+  },
+  {
+    "value": "Eri",
+    "count": 19
+  },
+  {
+    "value": "Sco",
+    "count": 19
+  },
+  {
+    "value": "Sgr",
+    "count": 18
+  },
+  {
+    "value": "Tau",
+    "count": 17
+  },
+  {
+    "value": "Vir",
+    "count": 16
+  },
+  {
+    "value": "~54 Mly (Virgo)",
+    "count": 15
+  },
+  {
+    "value": "0.0°",
+    "count": 15
+  },
+  {
+    "value": "Neptune",
+    "count": 15
+  },
+  {
+    "value": "164.7°",
+    "count": 13
+  },
+  {
+    "value": "Oph",
+    "count": 13
+  },
+  {
+    "value": "0.00",
+    "count": 12
+  },
+  {
+    "value": "Peg",
+    "count": 12
+  },
+  {
+    "value": "Sagittarius",
+    "count": 12
+  },
+  {
+    "value": "164.6°",
+    "count": 11
+  },
+  {
+    "value": "Aqr",
+    "count": 11
+  },
+  {
+    "value": "Boo",
+    "count": 11
+  },
+  {
+    "value": "Cnc",
+    "count": 11
+  },
+  {
+    "value": "Gem",
+    "count": 11
+  },
+  {
+    "value": "K0",
+    "count": 11
+  },
+  {
+    "value": "Psc",
+    "count": 11
+  },
+  {
+    "value": "Virgo Cluster",
+    "count": 11
+  },
+  {
+    "value": "0.001",
+    "count": 10
+  },
+  {
+    "value": "And",
+    "count": 10
+  },
+  {
+    "value": "Ori",
+    "count": 10
+  },
+  {
+    "value": "Virgo",
+    "count": 10
+  },
+  {
+    "value": "Aur",
+    "count": 9
+  },
+  {
+    "value": "Barred spiral",
+    "count": 9
+  },
+  {
+    "value": "Cas",
+    "count": 9
+  },
+  {
+    "value": "Coma Berenices",
+    "count": 9
+  },
+  {
+    "value": "Cyg",
+    "count": 9
+  },
+  {
+    "value": "G8III",
+    "count": 9
+  },
+  {
+    "value": "Her",
+    "count": 9
+  },
+  {
+    "value": "K2III",
+    "count": 9
+  },
+  {
+    "value": "0.000",
+    "count": 8
+  },
+  {
+    "value": "0.2°",
+    "count": 8
+  },
+  {
+    "value": "0.257",
+    "count": 8
+  },
+  {
+    "value": "1.01",
+    "count": 8
+  },
+  {
+    "value": "164.5°",
+    "count": 8
+  },
+  {
+    "value": "B2IV",
+    "count": 8
+  },
+  {
+    "value": "Cet",
+    "count": 8
+  },
+  {
+    "value": "CMa",
+    "count": 8
+  },
+  {
+    "value": "G0",
+    "count": 8
+  },
+  {
+    "value": "Hya",
+    "count": 8
+  },
+  {
+    "value": "Ursa Major",
+    "count": 8
+  },
+  {
+    "value": "-0.05",
+    "count": 7
+  },
+  {
+    "value": "-0.12",
+    "count": 7
+  },
+  {
+    "value": "0.03",
+    "count": 7
+  },
+  {
+    "value": "0.86",
+    "count": 7
+  },
+  {
+    "value": "0.97",
+    "count": 7
+  },
+  {
+    "value": "164.9°",
+    "count": 7
+  },
+  {
+    "value": "A2V",
+    "count": 7
+  },
+  {
+    "value": "Ophiuchus",
+    "count": 7
+  },
+  {
+    "value": "Spiral",
+    "count": 7
+  },
+  {
+    "value": "~90,000 ly",
+    "count": 6
+  },
+  {
+    "value": "0.02",
+    "count": 6
+  },
+  {
+    "value": "0.09",
+    "count": 6
+  },
+  {
+    "value": "0.261",
+    "count": 6
+  },
+  {
+    "value": "0.263",
+    "count": 6
+  },
+  {
+    "value": "0.96",
+    "count": 6
+  },
+  {
+    "value": "0.98",
+    "count": 6
+  },
+  {
+    "value": "164.8°",
+    "count": 6
+  },
+  {
+    "value": "Aql",
+    "count": 6
+  },
+  {
+    "value": "Ari",
+    "count": 6
+  },
+  {
+    "value": "B8V",
+    "count": 6
+  },
+  {
+    "value": "Car",
+    "count": 6
+  },
+  {
+    "value": "Cassiopeia",
+    "count": 6
+  },
+  {
+    "value": "Cru",
+    "count": 6
+  },
+  {
+    "value": "G5",
+    "count": 6
+  },
+  {
+    "value": "Per",
+    "count": 6
+  },
+  {
+    "value": "Ser",
+    "count": 6
+  },
+  {
+    "value": "Vel",
+    "count": 6
+  },
+  {
+    "value": "-0.08",
+    "count": 5
+  },
+  {
+    "value": "-0.09",
+    "count": 5
+  },
+  {
+    "value": "-0.10",
+    "count": 5
+  },
+  {
+    "value": "-0.11",
+    "count": 5
+  },
+  {
+    "value": "-0.20",
+    "count": 5
+  },
+  {
+    "value": "~100 ly",
+    "count": 5
+  },
+  {
+    "value": "0.08",
+    "count": 5
+  },
+  {
+    "value": "0.16",
+    "count": 5
+  },
+  {
+    "value": "0.18",
+    "count": 5
+  },
+  {
+    "value": "0.238",
+    "count": 5
+  },
+  {
+    "value": "0.249",
+    "count": 5
+  },
+  {
+    "value": "0.54",
+    "count": 5
+  },
+  {
+    "value": "0.87",
+    "count": 5
+  },
+  {
+    "value": "0.93",
+    "count": 5
+  },
+  {
+    "value": "1.02",
+    "count": 5
+  },
+  {
+    "value": "1.04",
+    "count": 5
+  },
+  {
+    "value": "1.08",
+    "count": 5
+  },
+  {
+    "value": "1.17",
+    "count": 5
+  },
+  {
+    "value": "2.07",
+    "count": 5
+  },
+  {
+    "value": "48.0°",
+    "count": 5
+  },
+  {
+    "value": "A1V",
+    "count": 5
+  },
+  {
+    "value": "Canes Venatici",
+    "count": 5
+  },
+  {
+    "value": "Cap",
+    "count": 5
+  },
+  {
+    "value": "Cen",
+    "count": 5
+  },
+  {
+    "value": "Cep",
+    "count": 5
+  },
+  {
+    "value": "F8V",
+    "count": 5
+  },
+  {
+    "value": "K1III",
+    "count": 5
+  },
+  {
+    "value": "K5III",
+    "count": 5
+  },
+  {
+    "value": "Lyr",
+    "count": 5
+  },
+  {
+    "value": "Planetary nebula",
+    "count": 5
+  },
+  {
+    "value": "UMi",
+    "count": 5
+  },
+  {
+    "value": "-0.06",
+    "count": 4
+  },
+  {
+    "value": "-0.15",
+    "count": 4
+  },
+  {
+    "value": "-0.21",
+    "count": 4
+  },
+  {
+    "value": "~25 ly",
+    "count": 4
+  },
+  {
+    "value": "~30 ly",
+    "count": 4
+  },
+  {
+    "value": "~50 ly",
+    "count": 4
+  },
+  {
+    "value": "~50,000 ly",
+    "count": 4
+  },
+  {
+    "value": "~80 ly",
+    "count": 4
+  },
+  {
+    "value": "~80,000 ly",
+    "count": 4
+  },
+  {
+    "value": "0.002",
+    "count": 4
+  },
+  {
+    "value": "0.004",
+    "count": 4
+  },
+  {
+    "value": "0.007",
+    "count": 4
+  },
+  {
+    "value": "0.06",
+    "count": 4
+  },
+  {
+    "value": "0.235",
+    "count": 4
+  },
+  {
+    "value": "0.248",
+    "count": 4
+  },
+  {
+    "value": "0.268",
+    "count": 4
+  },
+  {
+    "value": "0.3°",
+    "count": 4
+  },
+  {
+    "value": "0.336",
+    "count": 4
+  },
+  {
+    "value": "0.373",
+    "count": 4
+  },
+  {
+    "value": "0.467",
+    "count": 4
+  },
+  {
+    "value": "0.55",
+    "count": 4
+  },
+  {
+    "value": "0.58",
+    "count": 4
+  },
+  {
+    "value": "0.61",
+    "count": 4
+  },
+  {
+    "value": "0.75",
+    "count": 4
+  },
+  {
+    "value": "0.85",
+    "count": 4
+  },
+  {
+    "value": "0.92",
+    "count": 4
+  },
+  {
+    "value": "0.95",
+    "count": 4
+  },
+  {
+    "value": "0.99",
+    "count": 4
+  },
+  {
+    "value": "1.03",
+    "count": 4
+  },
+  {
+    "value": "1.14",
+    "count": 4
+  },
+  {
+    "value": "1.50",
+    "count": 4
+  },
+  {
+    "value": "1.56",
+    "count": 4
+  },
+  {
+    "value": "1.60",
+    "count": 4
+  },
+  {
+    "value": "1.61",
+    "count": 4
+  },
+  {
+    "value": "149.9°",
+    "count": 4
+  },
+  {
+    "value": "158.8°",
+    "count": 4
+  },
+  {
+    "value": "163.0°",
+    "count": 4
+  },
+  {
+    "value": "166.9°",
+    "count": 4
+  },
+  {
+    "value": "167.3°",
+    "count": 4
+  },
+  {
+    "value": "1780",
+    "count": 4
+  },
+  {
+    "value": "2.85",
+    "count": 4
+  },
+  {
+    "value": "3.52",
+    "count": 4
+  },
+  {
+    "value": "3.69",
+    "count": 4
+  },
+  {
+    "value": "326156.00 ly",
+    "count": 4
+  },
+  {
+    "value": "4.26",
+    "count": 4
+  },
+  {
+    "value": "48.1°",
+    "count": 4
+  },
+  {
+    "value": "48.2°",
+    "count": 4
+  },
+  {
+    "value": "7,500 ly",
+    "count": 4
+  },
+  {
+    "value": "A3V",
+    "count": 4
+  },
+  {
+    "value": "Andromeda",
+    "count": 4
+  },
+  {
+    "value": "Andromeda (M31)",
+    "count": 4
+  },
+  {
+    "value": "Auriga",
+    "count": 4
+  },
+  {
+    "value": "B8III",
+    "count": 4
+  },
+  {
+    "value": "Centaurus",
+    "count": 4
+  },
+  {
+    "value": "Crv",
+    "count": 4
+  },
+  {
+    "value": "CVn",
+    "count": 4
+  },
+  {
+    "value": "Cygnus",
+    "count": 4
+  },
+  {
+    "value": "Del",
+    "count": 4
+  },
+  {
+    "value": "Emission nebula",
+    "count": 4
+  },
+  {
+    "value": "Emission nebula + cluster",
+    "count": 4
+  },
+  {
+    "value": "F7V",
+    "count": 4
+  },
+  {
+    "value": "G0V",
+    "count": 4
+  },
+  {
+    "value": "Gru",
+    "count": 4
+  },
+  {
+    "value": "K3III",
+    "count": 4
+  },
+  {
+    "value": "K5",
+    "count": 4
+  },
+  {
+    "value": "Lib",
+    "count": 4
+  },
+  {
+    "value": "Mon",
+    "count": 4
+  },
+  {
+    "value": "Perseus",
+    "count": 4
+  },
+  {
+    "value": "Pluto",
+    "count": 4
+  },
+  {
+    "value": "Pup",
+    "count": 4
+  },
+  {
+    "value": "Scorpius",
+    "count": 4
+  },
+  {
+    "value": "-0.01",
+    "count": 3
+  },
+  {
+    "value": "-0.03",
+    "count": 3
+  },
+  {
+    "value": "-0.04",
+    "count": 3
+  },
+  {
+    "value": "-0.07",
+    "count": 3
+  },
+  {
+    "value": "-0.16",
+    "count": 3
+  },
+  {
+    "value": "-0.18",
+    "count": 3
+  },
+  {
+    "value": "-0.23",
+    "count": 3
+  },
+  {
+    "value": "-0.24",
+    "count": 3
+  },
+  {
+    "value": "~1.3 ly",
+    "count": 3
+  },
+  {
+    "value": "~110 ly",
+    "count": 3
+  },
+  {
+    "value": "~110,000 ly",
+    "count": 3
+  },
+  {
+    "value": "~120,000 ly",
+    "count": 3
+  },
+  {
+    "value": "~200 ly",
+    "count": 3
+  },
+  {
+    "value": "~40 ly",
+    "count": 3
+  },
+  {
+    "value": "~65,000 ly",
+    "count": 3
+  },
+  {
+    "value": "~90 ly",
+    "count": 3
+  },
+  {
+    "value": "0.006",
+    "count": 3
+  },
+  {
+    "value": "0.01",
+    "count": 3
+  },
+  {
+    "value": "0.04",
+    "count": 3
+  },
+  {
+    "value": "0.117",
+    "count": 3
+  },
+  {
+    "value": "0.13",
+    "count": 3
+  },
+  {
+    "value": "0.159",
+    "count": 3
+  },
+  {
+    "value": "0.17",
+    "count": 3
+  },
+  {
+    "value": "0.199",
+    "count": 3
+  },
+  {
+    "value": "0.220",
+    "count": 3
+  },
+  {
+    "value": "0.232",
+    "count": 3
+  },
+  {
+    "value": "0.239",
+    "count": 3
+  },
+  {
+    "value": "0.245",
+    "count": 3
+  },
+  {
+    "value": "0.251",
+    "count": 3
+  },
+  {
+    "value": "0.255",
+    "count": 3
+  },
+  {
+    "value": "0.262",
+    "count": 3
+  },
+  {
+    "value": "0.273",
+    "count": 3
+  },
+  {
+    "value": "0.279",
+    "count": 3
+  },
+  {
+    "value": "0.313",
+    "count": 3
+  },
+  {
+    "value": "0.32",
+    "count": 3
+  },
+  {
+    "value": "0.38",
+    "count": 3
+  },
+  {
+    "value": "0.441",
+    "count": 3
+  },
+  {
+    "value": "0.448",
+    "count": 3
+  },
+  {
+    "value": "0.45",
+    "count": 3
+  },
+  {
+    "value": "0.46",
+    "count": 3
+  },
+  {
+    "value": "0.48",
+    "count": 3
+  },
+  {
+    "value": "0.59",
+    "count": 3
+  },
+  {
+    "value": "0.60",
+    "count": 3
+  },
+  {
+    "value": "0.64",
+    "count": 3
+  },
+  {
+    "value": "0.66",
+    "count": 3
+  },
+  {
+    "value": "0.67",
+    "count": 3
+  },
+  {
+    "value": "0.69",
+    "count": 3
+  },
+  {
+    "value": "0.81",
+    "count": 3
+  },
+  {
+    "value": "0.82",
+    "count": 3
+  },
+  {
+    "value": "0.88",
+    "count": 3
+  },
+  {
+    "value": "0.89",
+    "count": 3
+  },
+  {
+    "value": "1,600 ly",
+    "count": 3
+  },
+  {
+    "value": "1.15",
+    "count": 3
+  },
+  {
+    "value": "1.18",
+    "count": 3
+  },
+  {
+    "value": "1.22",
+    "count": 3
+  },
+  {
+    "value": "1.40",
+    "count": 3
+  },
+  {
+    "value": "1.47",
+    "count": 3
+  },
+  {
+    "value": "1.49",
+    "count": 3
+  },
+  {
+    "value": "1.54",
+    "count": 3
+  },
+  {
+    "value": "1.57",
+    "count": 3
+  },
+  {
+    "value": "1.58",
+    "count": 3
+  },
+  {
+    "value": "1.62",
+    "count": 3
+  },
+  {
+    "value": "1.67",
+    "count": 3
+  },
+  {
+    "value": "1.69",
+    "count": 3
+  },
+  {
+    "value": "1.96e+3 L☉",
+    "count": 3
+  },
+  {
+    "value": "147.8°",
+    "count": 3
+  },
+  {
+    "value": "147.9°",
+    "count": 3
+  },
+  {
+    "value": "148.1°",
+    "count": 3
+  },
+  {
+    "value": "148.3°",
+    "count": 3
+  },
+  {
+    "value": "149.4°",
+    "count": 3
+  },
+  {
+    "value": "157.3°",
+    "count": 3
+  },
+  {
+    "value": "163.9°",
+    "count": 3
+  },
+  {
+    "value": "165.0°",
+    "count": 3
+  },
+  {
+    "value": "167.1°",
+    "count": 3
+  },
+  {
+    "value": "167.9°",
+    "count": 3
+  },
+  {
+    "value": "168.4°",
+    "count": 3
+  },
+  {
+    "value": "168.5°",
+    "count": 3
+  },
+  {
+    "value": "168.8°",
+    "count": 3
+  },
+  {
+    "value": "169.5°",
+    "count": 3
+  },
+  {
+    "value": "169.8°",
+    "count": 3
+  },
+  {
+    "value": "2.23",
+    "count": 3
+  },
+  {
+    "value": "2.61e+2 L☉",
+    "count": 3
+  },
+  {
+    "value": "2.65",
+    "count": 3
+  },
+  {
+    "value": "2.78",
+    "count": 3
+  },
+  {
+    "value": "2.89",
+    "count": 3
+  },
+  {
+    "value": "2.97",
+    "count": 3
+  },
+  {
+    "value": "3.00",
+    "count": 3
+  },
+  {
+    "value": "3.12",
+    "count": 3
+  },
+  {
+    "value": "3.35",
+    "count": 3
+  },
+  {
+    "value": "3.49",
+    "count": 3
+  },
+  {
+    "value": "3.59",
+    "count": 3
+  },
+  {
+    "value": "3.77",
+    "count": 3
+  },
+  {
+    "value": "3.82",
+    "count": 3
+  },
+  {
+    "value": "38 Mly",
+    "count": 3
+  },
+  {
+    "value": "38.6°",
+    "count": 3
+  },
+  {
+    "value": "4.11",
+    "count": 3
+  },
+  {
+    "value": "474.06 ly",
+    "count": 3
+  },
+  {
+    "value": "5.45",
+    "count": 3
+  },
+  {
+    "value": "5.76",
+    "count": 3
+  },
+  {
+    "value": "75.85 ly",
+    "count": 3
+  },
+  {
+    "value": "8.05",
+    "count": 3
+  },
+  {
+    "value": "8.10",
+    "count": 3
+  },
+  {
+    "value": "8.23",
+    "count": 3
+  },
+  {
+    "value": "A2IV",
+    "count": 3
+  },
+  {
+    "value": "B1III",
+    "count": 3
+  },
+  {
+    "value": "B6III",
+    "count": 3
+  },
+  {
+    "value": "B7IV",
+    "count": 3
+  },
+  {
+    "value": "B9.5III",
+    "count": 3
+  },
+  {
+    "value": "Col",
+    "count": 3
+  },
+  {
+    "value": "CrB",
+    "count": 3
+  },
+  {
+    "value": "Elliptical",
+    "count": 3
+  },
+  {
+    "value": "F8",
+    "count": 3
+  },
+  {
+    "value": "G2V",
+    "count": 3
+  },
+  {
+    "value": "G5V",
+    "count": 3
+  },
+  {
+    "value": "G8V",
+    "count": 3
+  },
+  {
+    "value": "G9III",
+    "count": 3
+  },
+  {
+    "value": "Grand-design spiral",
+    "count": 3
+  },
+  {
+    "value": "K0III-IV",
+    "count": 3
+  },
+  {
+    "value": "K0V",
+    "count": 3
+  },
+  {
+    "value": "K1V",
+    "count": 3
+  },
+  {
+    "value": "K3V",
+    "count": 3
+  },
+  {
+    "value": "K4III",
+    "count": 3
+  },
+  {
+    "value": "Leo I Group",
+    "count": 3
+  },
+  {
+    "value": "M4",
+    "count": 3
+  },
+  {
+    "value": "M81 Group",
+    "count": 3
+  },
+  {
+    "value": "Orion",
+    "count": 3
+  },
+  {
+    "value": "Phe",
+    "count": 3
+  },
+  {
+    "value": "PsA",
+    "count": 3
+  },
+  {
+    "value": "Tuc",
+    "count": 3
+  },
+  {
+    "value": "-0.02",
+    "count": 2
+  },
+  {
+    "value": "-0.13",
+    "count": 2
+  },
+  {
+    "value": "-0.17",
+    "count": 2
+  },
+  {
+    "value": "-0.19",
+    "count": 2
+  },
+  {
+    "value": "~100",
+    "count": 2
+  },
+  {
+    "value": "~100 million years",
+    "count": 2
+  },
+  {
+    "value": "~12 billion years",
+    "count": 2
+  },
+  {
+    "value": "~13 billion years",
+    "count": 2
+  },
+  {
+    "value": "~13 million years",
+    "count": 2
+  },
+  {
+    "value": "~15 ly",
+    "count": 2
+  },
+  {
+    "value": "~175 ly",
+    "count": 2
+  },
+  {
+    "value": "~20 ly",
+    "count": 2
+  },
+  {
+    "value": "~24 ly",
+    "count": 2
+  },
+  {
+    "value": "~54,000 ly",
+    "count": 2
+  },
+  {
+    "value": "~60,000 ly",
+    "count": 2
+  },
+  {
+    "value": "~7,000 ly",
+    "count": 2
+  },
+  {
+    "value": "~70 ly",
+    "count": 2
+  },
+  {
+    "value": "~70,000 ly",
+    "count": 2
+  },
+  {
+    "value": "~85 ly",
+    "count": 2
+  },
+  {
+    "value": "~95,000 ly",
+    "count": 2
+  },
+  {
+    "value": "0",
+    "count": 2
+  },
+  {
+    "value": "0.003",
+    "count": 2
+  },
+  {
+    "value": "0.059",
+    "count": 2
+  },
+  {
+    "value": "0.07",
+    "count": 2
+  },
+  {
+    "value": "0.105",
+    "count": 2
+  },
+  {
+    "value": "0.124",
+    "count": 2
+  },
+  {
+    "value": "0.14",
+    "count": 2
+  },
+  {
+    "value": "0.141",
+    "count": 2
+  },
+  {
+    "value": "0.144",
+    "count": 2
+  },
+  {
+    "value": "0.151",
+    "count": 2
+  },
+  {
+    "value": "0.152",
+    "count": 2
+  },
+  {
+    "value": "0.155",
+    "count": 2
+  },
+  {
+    "value": "0.162",
+    "count": 2
+  },
+  {
+    "value": "0.164",
+    "count": 2
+  },
+  {
+    "value": "0.178",
+    "count": 2
+  },
+  {
+    "value": "0.182",
+    "count": 2
+  },
+  {
+    "value": "0.19",
+    "count": 2
+  },
+  {
+    "value": "0.191",
+    "count": 2
+  },
+  {
+    "value": "0.20",
+    "count": 2
+  },
+  {
+    "value": "0.204",
+    "count": 2
+  },
+  {
+    "value": "0.206",
+    "count": 2
+  },
+  {
+    "value": "0.216",
+    "count": 2
+  },
+  {
+    "value": "0.217",
+    "count": 2
+  },
+  {
+    "value": "0.22",
+    "count": 2
+  },
+  {
+    "value": "0.225",
+    "count": 2
+  },
+  {
+    "value": "0.23",
+    "count": 2
+  },
+  {
+    "value": "0.240",
+    "count": 2
+  },
+  {
+    "value": "0.243",
+    "count": 2
+  },
+  {
+    "value": "0.250",
+    "count": 2
+  },
+  {
+    "value": "0.253",
+    "count": 2
+  },
+  {
+    "value": "0.260",
+    "count": 2
+  },
+  {
+    "value": "0.264",
+    "count": 2
+  },
+  {
+    "value": "0.265",
+    "count": 2
+  },
+  {
+    "value": "0.270",
+    "count": 2
+  },
+  {
+    "value": "0.271",
+    "count": 2
+  },
+  {
+    "value": "0.272",
+    "count": 2
+  },
+  {
+    "value": "0.274",
+    "count": 2
+  },
+  {
+    "value": "0.276",
+    "count": 2
+  },
+  {
+    "value": "0.277",
+    "count": 2
+  },
+  {
+    "value": "0.281",
+    "count": 2
+  },
+  {
+    "value": "0.291",
+    "count": 2
+  },
+  {
+    "value": "0.294",
+    "count": 2
+  },
+  {
+    "value": "0.295 days",
+    "count": 2
+  },
+  {
+    "value": "0.296",
+    "count": 2
+  },
+  {
+    "value": "0.297",
+    "count": 2
+  },
+  {
+    "value": "0.30",
+    "count": 2
+  },
+  {
+    "value": "0.306",
+    "count": 2
+  },
+  {
+    "value": "0.31",
+    "count": 2
+  },
+  {
+    "value": "0.33",
+    "count": 2
+  },
+  {
+    "value": "0.335 days",
+    "count": 2
+  },
+  {
+    "value": "0.337",
+    "count": 2
+  },
+  {
+    "value": "0.338",
+    "count": 2
+  },
+  {
+    "value": "0.339",
+    "count": 2
+  },
+  {
+    "value": "0.34",
+    "count": 2
+  },
+  {
+    "value": "0.358",
+    "count": 2
+  },
+  {
+    "value": "0.37",
+    "count": 2
+  },
+  {
+    "value": "0.372",
+    "count": 2
+  },
+  {
+    "value": "0.374",
+    "count": 2
+  },
+  {
+    "value": "0.378",
+    "count": 2
+  },
+  {
+    "value": "0.4°",
+    "count": 2
+  },
+  {
+    "value": "0.41",
+    "count": 2
+  },
+  {
+    "value": "0.412",
+    "count": 2
+  },
+  {
+    "value": "0.421",
+    "count": 2
+  },
+  {
+    "value": "0.43",
+    "count": 2
+  },
+  {
+    "value": "0.432",
+    "count": 2
+  },
+  {
+    "value": "0.433",
+    "count": 2
+  },
+  {
+    "value": "0.437",
+    "count": 2
+  },
+  {
+    "value": "0.480",
+    "count": 2
+  },
+  {
+    "value": "0.49",
+    "count": 2
+  },
+  {
+    "value": "0.51",
+    "count": 2
+  },
+  {
+    "value": "0.511",
+    "count": 2
+  },
+  {
+    "value": "0.513",
+    "count": 2
+  },
+  {
+    "value": "0.52",
+    "count": 2
+  },
+  {
+    "value": "0.53",
+    "count": 2
+  },
+  {
+    "value": "0.57",
+    "count": 2
+  },
+  {
+    "value": "0.6°",
+    "count": 2
+  },
+  {
+    "value": "0.601",
+    "count": 2
+  },
+  {
+    "value": "0.62",
+    "count": 2
+  },
+  {
+    "value": "0.65",
+    "count": 2
+  },
+  {
+    "value": "0.697 days",
+    "count": 2
+  },
+  {
+    "value": "0.71",
+    "count": 2
+  },
+  {
+    "value": "0.73",
+    "count": 2
+  },
+  {
+    "value": "0.76",
+    "count": 2
+  },
+  {
+    "value": "0.78",
+    "count": 2
+  },
+  {
+    "value": "0.79",
+    "count": 2
+  },
+  {
+    "value": "0.90",
+    "count": 2
+  },
+  {
+    "value": "0.91",
+    "count": 2
+  },
+  {
+    "value": "0.94",
+    "count": 2
+  },
+  {
+    "value": "1,500 ly",
+    "count": 2
+  },
+  {
+    "value": "1.04e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.04e+2 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.05e+3 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.06",
+    "count": 2
+  },
+  {
+    "value": "1.09",
+    "count": 2
+  },
+  {
+    "value": "1.13",
+    "count": 2
+  },
+  {
+    "value": "1.14e+2 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.15e+3 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.16",
+    "count": 2
+  },
+  {
+    "value": "1.16e+2 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.17e+2 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.19e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.25",
+    "count": 2
+  },
+  {
+    "value": "1.36e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.38",
+    "count": 2
+  },
+  {
+    "value": "1.39",
+    "count": 2
+  },
+  {
+    "value": "1.42e+2 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.45",
+    "count": 2
+  },
+  {
+    "value": "1.46e-3 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.47e+2 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.48",
+    "count": 2
+  },
+  {
+    "value": "1.48e+2 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.51",
+    "count": 2
+  },
+  {
+    "value": "1.51e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.52",
+    "count": 2
+  },
+  {
+    "value": "1.58e+2 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.59",
+    "count": 2
+  },
+  {
+    "value": "1.60e+2 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.73",
+    "count": 2
+  },
+  {
+    "value": "1.74",
+    "count": 2
+  },
+  {
+    "value": "1.79",
+    "count": 2
+  },
+  {
+    "value": "1.8°",
+    "count": 2
+  },
+  {
+    "value": "1.86",
+    "count": 2
+  },
+  {
+    "value": "1.888 days",
+    "count": 2
+  },
+  {
+    "value": "1.88e+0 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.90",
+    "count": 2
+  },
+  {
+    "value": "1.93",
+    "count": 2
+  },
+  {
+    "value": "1.94e+2 L☉",
+    "count": 2
+  },
+  {
+    "value": "1.98",
+    "count": 2
+  },
+  {
+    "value": "105.59 ly",
+    "count": 2
+  },
+  {
+    "value": "11.12",
+    "count": 2
+  },
+  {
+    "value": "1120.81 ly",
+    "count": 2
+  },
+  {
+    "value": "12.37",
+    "count": 2
+  },
+  {
+    "value": "145.1°",
+    "count": 2
+  },
+  {
+    "value": "146.1°",
+    "count": 2
+  },
+  {
+    "value": "146.8°",
+    "count": 2
+  },
+  {
+    "value": "147.1°",
+    "count": 2
+  },
+  {
+    "value": "147.6°",
+    "count": 2
+  },
+  {
+    "value": "148.9°",
+    "count": 2
+  },
+  {
+    "value": "149.2°",
+    "count": 2
+  },
+  {
+    "value": "150.7°",
+    "count": 2
+  },
+  {
+    "value": "154.4°",
+    "count": 2
+  },
+  {
+    "value": "156.1°",
+    "count": 2
+  },
+  {
+    "value": "156.2°",
+    "count": 2
+  },
+  {
+    "value": "158.4°",
+    "count": 2
+  },
+  {
+    "value": "160.1°",
+    "count": 2
+  },
+  {
+    "value": "161.4°",
+    "count": 2
+  },
+  {
+    "value": "161.55 ly",
+    "count": 2
+  },
+  {
+    "value": "161.6°",
+    "count": 2
+  },
+  {
+    "value": "161.70 ly",
+    "count": 2
+  },
+  {
+    "value": "161.8°",
+    "count": 2
+  },
+  {
+    "value": "161.9°",
+    "count": 2
+  },
+  {
+    "value": "162.0°",
+    "count": 2
+  },
+  {
+    "value": "162.6°",
+    "count": 2
+  },
+  {
+    "value": "163.2°",
+    "count": 2
+  },
+  {
+    "value": "165.4°",
+    "count": 2
+  },
+  {
+    "value": "165.7°",
+    "count": 2
+  },
+  {
+    "value": "165.9°",
+    "count": 2
+  },
+  {
+    "value": "166.1°",
+    "count": 2
+  },
+  {
+    "value": "166.7°",
+    "count": 2
+  },
+  {
+    "value": "168.3°",
+    "count": 2
+  },
+  {
+    "value": "168.7°",
+    "count": 2
+  },
+  {
+    "value": "169.1°",
+    "count": 2
+  },
+  {
+    "value": "169.2°",
+    "count": 2
+  },
+  {
+    "value": "169.6°",
+    "count": 2
+  },
+  {
+    "value": "169.7°",
+    "count": 2
+  },
+  {
+    "value": "170.0°",
+    "count": 2
+  },
+  {
+    "value": "170.7°",
+    "count": 2
+  },
+  {
+    "value": "171.2°",
+    "count": 2
+  },
+  {
+    "value": "171.9°",
+    "count": 2
+  },
+  {
+    "value": "172.2°",
+    "count": 2
+  },
+  {
+    "value": "172.3°",
+    "count": 2
+  },
+  {
+    "value": "172.8°",
+    "count": 2
+  },
+  {
+    "value": "172.9°",
+    "count": 2
+  },
+  {
+    "value": "173.8°",
+    "count": 2
+  },
+  {
+    "value": "174.2°",
+    "count": 2
+  },
+  {
+    "value": "18 km",
+    "count": 2
+  },
+  {
+    "value": "180.30 ly",
+    "count": 2
+  },
+  {
+    "value": "183.65 ly",
+    "count": 2
+  },
+  {
+    "value": "2,400 ly",
+    "count": 2
+  },
+  {
+    "value": "2.01",
+    "count": 2
+  },
+  {
+    "value": "2.04e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "2.18e+2 L☉",
+    "count": 2
+  },
+  {
+    "value": "2.20e+2 L☉",
+    "count": 2
+  },
+  {
+    "value": "2.21",
+    "count": 2
+  },
+  {
+    "value": "2.24",
+    "count": 2
+  },
+  {
+    "value": "2.29",
+    "count": 2
+  },
+  {
+    "value": "2.45",
+    "count": 2
+  },
+  {
+    "value": "2.56",
+    "count": 2
+  },
+  {
+    "value": "2.58",
+    "count": 2
+  },
+  {
+    "value": "2.59e+2 L☉",
+    "count": 2
+  },
+  {
+    "value": "2.64e+0 L☉",
+    "count": 2
+  },
+  {
+    "value": "2.72",
+    "count": 2
+  },
+  {
+    "value": "2.73",
+    "count": 2
+  },
+  {
+    "value": "2.737 days",
+    "count": 2
+  },
+  {
+    "value": "2.75",
+    "count": 2
+  },
+  {
+    "value": "2.79",
+    "count": 2
+  },
+  {
+    "value": "2.82",
+    "count": 2
+  },
+  {
+    "value": "2.83",
+    "count": 2
+  },
+  {
+    "value": "2.88",
+    "count": 2
+  },
+  {
+    "value": "2.90",
+    "count": 2
+  },
+  {
+    "value": "2.92e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "2.99",
+    "count": 2
+  },
+  {
+    "value": "21,062,300 km",
+    "count": 2
+  },
+  {
+    "value": "213.87 ly",
+    "count": 2
+  },
+  {
+    "value": "26,000 ly",
+    "count": 2
+  },
+  {
+    "value": "278.53 ly",
+    "count": 2
+  },
+  {
+    "value": "29.0°",
+    "count": 2
+  },
+  {
+    "value": "295,000 km",
+    "count": 2
+  },
+  {
+    "value": "3.05",
+    "count": 2
+  },
+  {
+    "value": "3.06",
+    "count": 2
+  },
+  {
+    "value": "3.19",
+    "count": 2
+  },
+  {
+    "value": "3.23",
+    "count": 2
+  },
+  {
+    "value": "3.23e+2 L☉",
+    "count": 2
+  },
+  {
+    "value": "3.24e+3 L☉",
+    "count": 2
+  },
+  {
+    "value": "3.25",
+    "count": 2
+  },
+  {
+    "value": "3.38",
+    "count": 2
+  },
+  {
+    "value": "3.39",
+    "count": 2
+  },
+  {
+    "value": "3.39e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "3.52e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "3.53",
+    "count": 2
+  },
+  {
+    "value": "3.53e+4 L☉",
+    "count": 2
+  },
+  {
+    "value": "3.62",
+    "count": 2
+  },
+  {
+    "value": "3.73",
+    "count": 2
+  },
+  {
+    "value": "3.75e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "3.79",
+    "count": 2
+  },
+  {
+    "value": "3.81e+0 L☉",
+    "count": 2
+  },
+  {
+    "value": "3.84",
+    "count": 2
+  },
+  {
+    "value": "3.86",
+    "count": 2
+  },
+  {
+    "value": "3.87",
+    "count": 2
+  },
+  {
+    "value": "3.88",
+    "count": 2
+  },
+  {
+    "value": "3.89",
+    "count": 2
+  },
+  {
+    "value": "3.94",
+    "count": 2
+  },
+  {
+    "value": "3.96",
+    "count": 2
+  },
+  {
+    "value": "33.98 ly",
+    "count": 2
+  },
+  {
+    "value": "35 Mly",
+    "count": 2
+  },
+  {
+    "value": "35.9°",
+    "count": 2
+  },
+  {
+    "value": "37.1°",
+    "count": 2
+  },
+  {
+    "value": "37.8°",
+    "count": 2
+  },
+  {
+    "value": "373.18 ly",
+    "count": 2
+  },
+  {
+    "value": "377,600 km",
+    "count": 2
+  },
+  {
+    "value": "380.13 ly",
+    "count": 2
+  },
+  {
+    "value": "381.92 ly",
+    "count": 2
+  },
+  {
+    "value": "382.36 ly",
+    "count": 2
+  },
+  {
+    "value": "4,100 ly",
+    "count": 2
+  },
+  {
+    "value": "4.18",
+    "count": 2
+  },
+  {
+    "value": "4.24e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "4.26e+2 L☉",
+    "count": 2
+  },
+  {
+    "value": "4.32",
+    "count": 2
+  },
+  {
+    "value": "4.32 ly",
+    "count": 2
+  },
+  {
+    "value": "4.33",
+    "count": 2
+  },
+  {
+    "value": "4.35",
+    "count": 2
+  },
+  {
+    "value": "4.35e+3 L☉",
+    "count": 2
+  },
+  {
+    "value": "4.41e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "4.43",
+    "count": 2
+  },
+  {
+    "value": "4.52",
+    "count": 2
+  },
+  {
+    "value": "4.57",
+    "count": 2
+  },
+  {
+    "value": "4.62",
+    "count": 2
+  },
+  {
+    "value": "4.67",
+    "count": 2
+  },
+  {
+    "value": "4.80",
+    "count": 2
+  },
+  {
+    "value": "4.94e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "409.23 ly",
+    "count": 2
+  },
+  {
+    "value": "411.81 ly",
+    "count": 2
+  },
+  {
+    "value": "45.7°",
+    "count": 2
+  },
+  {
+    "value": "46.2°",
+    "count": 2
+  },
+  {
+    "value": "48.7°",
+    "count": 2
+  },
+  {
+    "value": "5,000 ly",
+    "count": 2
+  },
+  {
+    "value": "5,200 ly",
+    "count": 2
+  },
+  {
+    "value": "5.00",
+    "count": 2
+  },
+  {
+    "value": "5.12",
+    "count": 2
+  },
+  {
+    "value": "5.62e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "50.2°",
+    "count": 2
+  },
+  {
+    "value": "6.15e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "6.18e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "6.25",
+    "count": 2
+  },
+  {
+    "value": "6.29",
+    "count": 2
+  },
+  {
+    "value": "6.44",
+    "count": 2
+  },
+  {
+    "value": "6.69",
+    "count": 2
+  },
+  {
+    "value": "6.82e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "605.11 ly",
+    "count": 2
+  },
+  {
+    "value": "7.12",
+    "count": 2
+  },
+  {
+    "value": "7.47",
+    "count": 2
+  },
+  {
+    "value": "7.89",
+    "count": 2
+  },
+  {
+    "value": "8.08e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "8.38",
+    "count": 2
+  },
+  {
+    "value": "8.98e+1 L☉",
+    "count": 2
+  },
+  {
+    "value": "9.62",
+    "count": 2
+  },
+  {
+    "value": "A0p",
+    "count": 2
+  },
+  {
+    "value": "A0V",
+    "count": 2
+  },
+  {
+    "value": "A1Vn",
+    "count": 2
+  },
+  {
+    "value": "A3IV",
+    "count": 2
+  },
+  {
+    "value": "A3Vvar",
+    "count": 2
+  },
+  {
+    "value": "A5m",
+    "count": 2
+  },
+  {
+    "value": "A5V",
+    "count": 2
+  },
+  {
+    "value": "A7IV",
+    "count": 2
+  },
+  {
+    "value": "A7IV-V",
+    "count": 2
+  },
+  {
+    "value": "Am",
+    "count": 2
+  },
+  {
+    "value": "Ara",
+    "count": 2
+  },
+  {
+    "value": "B2.5V",
+    "count": 2
+  },
+  {
+    "value": "B7III",
+    "count": 2
+  },
+  {
+    "value": "B9.5V",
+    "count": 2
+  },
+  {
+    "value": "B9V",
+    "count": 2
+  },
+  {
+    "value": "Cam",
+    "count": 2
+  },
+  {
+    "value": "Cancer",
+    "count": 2
+  },
+  {
+    "value": "Canis Major",
+    "count": 2
+  },
+  {
+    "value": "Cetus",
+    "count": 2
+  },
+  {
+    "value": "CMi",
+    "count": 2
+  },
+  {
+    "value": "Crt",
+    "count": 2
+  },
+  {
+    "value": "Dwarf irregular",
+    "count": 2
+  },
+  {
+    "value": "Edge-on spiral",
+    "count": 2
+  },
+  {
+    "value": "Eridanus",
+    "count": 2
+  },
+  {
+    "value": "F0Ib",
+    "count": 2
+  },
+  {
+    "value": "F0III",
+    "count": 2
+  },
+  {
+    "value": "F0V",
+    "count": 2
+  },
+  {
+    "value": "F5IV",
+    "count": 2
+  },
+  {
+    "value": "F5IV-V",
+    "count": 2
+  },
+  {
+    "value": "F8/G0V",
+    "count": 2
+  },
+  {
+    "value": "For",
+    "count": 2
+  },
+  {
+    "value": "G0 Ve",
+    "count": 2
+  },
+  {
+    "value": "G0II",
+    "count": 2
+  },
+  {
+    "value": "G0III-IV",
+    "count": 2
+  },
+  {
+    "value": "G1V",
+    "count": 2
+  },
+  {
+    "value": "G5II",
+    "count": 2
+  },
+  {
+    "value": "G6/G8III",
+    "count": 2
+  },
+  {
+    "value": "G8",
+    "count": 2
+  },
+  {
+    "value": "G8III-IV",
+    "count": 2
+  },
+  {
+    "value": "Gemini",
+    "count": 2
+  },
+  {
+    "value": "Hercules",
+    "count": 2
+  },
+  {
+    "value": "Hydra",
+    "count": 2
+  },
+  {
+    "value": "K0III/IV",
+    "count": 2
+  },
+  {
+    "value": "K2V",
+    "count": 2
+  },
+  {
+    "value": "K3IIIvar",
+    "count": 2
+  },
+  {
+    "value": "K5V",
+    "count": 2
+  },
+  {
+    "value": "Leo Triplet",
+    "count": 2
+  },
+  {
+    "value": "Lep",
+    "count": 2
+  },
+  {
+    "value": "LMi",
+    "count": 2
+  },
+  {
+    "value": "Lyn",
+    "count": 2
+  },
+  {
+    "value": "Lyra",
+    "count": 2
+  },
+  {
+    "value": "m",
+    "count": 2
+  },
+  {
+    "value": "M0IIIvar",
+    "count": 2
+  },
+  {
+    "value": "M109 Group",
+    "count": 2
+  },
+  {
+    "value": "M1III",
+    "count": 2
+  },
+  {
+    "value": "M2III",
+    "count": 2
+  },
+  {
+    "value": "M2V",
+    "count": 2
+  },
+  {
+    "value": "M3III",
+    "count": 2
+  },
+  {
+    "value": "Mars",
+    "count": 2
+  },
+  {
+    "value": "Messier, 1764",
+    "count": 2
+  },
+  {
+    "value": "Messier, 1780",
+    "count": 2
+  },
+  {
+    "value": "Puppis",
+    "count": 2
+  },
+  {
+    "value": "Scl",
+    "count": 2
+  },
+  {
+    "value": "Scutum",
+    "count": 2
+  },
+  {
+    "value": "Serpens",
+    "count": 2
+  },
+  {
+    "value": "Sge",
+    "count": 2
+  },
+  {
+    "value": "Taurus",
+    "count": 2
+  },
+  {
+    "value": "Tucana",
+    "count": 2
+  },
+  {
+    "value": "Unknown",
+    "count": 2
+  },
+  {
+    "value": "-0.14",
+    "count": 1
+  },
+  {
+    "value": "-0.22",
+    "count": 1
+  },
+  {
+    "value": "-0.27",
+    "count": 1
+  },
+  {
+    "value": "-0.62",
+    "count": 1
+  },
+  {
+    "value": "-1.46",
+    "count": 1
+  },
+  {
+    "value": "~0.8 ly",
+    "count": 1
+  },
+  {
+    "value": "~1 billion Suns",
+    "count": 1
+  },
+  {
+    "value": "~1,000",
+    "count": 1
+  },
+  {
+    "value": "~1.8 ly",
+    "count": 1
+  },
+  {
+    "value": "~10 million",
+    "count": 1
+  },
+  {
+    "value": "~10,000 years ago",
+    "count": 1
+  },
+  {
+    "value": "~10.3″/yr",
+    "count": 1
+  },
+  {
+    "value": "~100,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~100,000+",
+    "count": 1
+  },
+  {
+    "value": "~11 ly",
+    "count": 1
+  },
+  {
+    "value": "~118,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~12 ly",
+    "count": 1
+  },
+  {
+    "value": "~120 ly",
+    "count": 1
+  },
+  {
+    "value": "~130 ly",
+    "count": 1
+  },
+  {
+    "value": "~14 ly",
+    "count": 1
+  },
+  {
+    "value": "~14,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~145 ly",
+    "count": 1
+  },
+  {
+    "value": "~15 × 8 × 8 km",
+    "count": 1
+  },
+  {
+    "value": "~150",
+    "count": 1
+  },
+  {
+    "value": "~150,000",
+    "count": 1
+  },
+  {
+    "value": "~150,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~16,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~160 ly",
+    "count": 1
+  },
+  {
+    "value": "~160,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~170 ly",
+    "count": 1
+  },
+  {
+    "value": "~170,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~180 ly",
+    "count": 1
+  },
+  {
+    "value": "~19 billion km radius",
+    "count": 1
+  },
+  {
+    "value": "~190 ly",
+    "count": 1
+  },
+  {
+    "value": "~2,900",
+    "count": 1
+  },
+  {
+    "value": "~220 ly",
+    "count": 1
+  },
+  {
+    "value": "~220 million years",
+    "count": 1
+  },
+  {
+    "value": "~220,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~230 million years",
+    "count": 1
+  },
+  {
+    "value": "~24 million km radius",
+    "count": 1
+  },
+  {
+    "value": "~282,000 km",
+    "count": 1
+  },
+  {
+    "value": "~3,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~30",
+    "count": 1
+  },
+  {
+    "value": "~30,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~30,000 years",
+    "count": 1
+  },
+  {
+    "value": "~300,000",
+    "count": 1
+  },
+  {
+    "value": "~35 AU",
+    "count": 1
+  },
+  {
+    "value": "~4 billion years",
+    "count": 1
+  },
+  {
+    "value": "~4 ly",
+    "count": 1
+  },
+  {
+    "value": "~4.1 AU",
+    "count": 1
+  },
+  {
+    "value": "~4.5 billion Suns",
+    "count": 1
+  },
+  {
+    "value": "~4.8 km",
+    "count": 1
+  },
+  {
+    "value": "~40,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~400",
+    "count": 1
+  },
+  {
+    "value": "~5 ly",
+    "count": 1
+  },
+  {
+    "value": "~5 million years",
+    "count": 1
+  },
+  {
+    "value": "~5,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~50",
+    "count": 1
+  },
+  {
+    "value": "~500",
+    "count": 1
+  },
+  {
+    "value": "~500,000",
+    "count": 1
+  },
+  {
+    "value": "~55 ly",
+    "count": 1
+  },
+  {
+    "value": "~55,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~6 ly",
+    "count": 1
+  },
+  {
+    "value": "~6,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~6,500 ly",
+    "count": 1
+  },
+  {
+    "value": "~60",
+    "count": 1
+  },
+  {
+    "value": "~600 million years",
+    "count": 1
+  },
+  {
+    "value": "~65 ly",
+    "count": 1
+  },
+  {
+    "value": "~75 ly",
+    "count": 1
+  },
+  {
+    "value": "~75,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~76 years",
+    "count": 1
+  },
+  {
+    "value": "~76,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~8 ly",
+    "count": 1
+  },
+  {
+    "value": "~8,000 ly",
+    "count": 1
+  },
+  {
+    "value": "~95 ly",
+    "count": 1
+  },
+  {
+    "value": "~98,000 ly",
+    "count": 1
+  },
+  {
+    "value": "−110 °C",
+    "count": 1
+  },
+  {
+    "value": "−125 to 20 °C",
+    "count": 1
+  },
+  {
+    "value": "−140 °C",
+    "count": 1
+  },
+  {
+    "value": "−173 to 127 °C",
+    "count": 1
+  },
+  {
+    "value": "−180 to 430 °C",
+    "count": 1
+  },
+  {
+    "value": "−214 °C",
+    "count": 1
+  },
+  {
+    "value": "−224 °C",
+    "count": 1
+  },
+  {
+    "value": "−229 °C",
+    "count": 1
+  },
+  {
+    "value": "−235 °C",
+    "count": 1
+  },
+  {
+    "value": "≈ 0.15 R☉",
+    "count": 1
+  },
+  {
+    "value": "≈ 0.16 R☉",
+    "count": 1
+  },
+  {
+    "value": "≈ 0.2 R☉",
+    "count": 1
+  },
+  {
+    "value": "≈ 0.39 R☉",
+    "count": 1
+  },
+  {
+    "value": "≈ 0.67 R☉",
+    "count": 1
+  },
+  {
+    "value": "≈ 0.74 R☉",
+    "count": 1
+  },
+  {
+    "value": "≈ 0.86 R☉",
+    "count": 1
+  },
+  {
+    "value": "≈ 1.22 R☉",
+    "count": 1
+  },
+  {
+    "value": "≈ 1.71 R☉",
+    "count": 1
+  },
+  {
+    "value": "≈ 2.05 R☉",
+    "count": 1
+  },
+  {
+    "value": "0.005",
+    "count": 1
+  },
+  {
+    "value": "0.009",
+    "count": 1
+  },
+  {
+    "value": "0.010",
+    "count": 1
+  },
+  {
+    "value": "0.011",
+    "count": 1
+  },
+  {
+    "value": "0.015",
+    "count": 1
+  },
+  {
+    "value": "0.018",
+    "count": 1
+  },
+  {
+    "value": "0.019",
+    "count": 1
+  },
+  {
+    "value": "0.020",
+    "count": 1
+  },
+  {
+    "value": "0.022",
+    "count": 1
+  },
+  {
+    "value": "0.025",
+    "count": 1
+  },
+  {
+    "value": "0.026",
+    "count": 1
+  },
+  {
+    "value": "0.037",
+    "count": 1
+  },
+  {
+    "value": "0.039",
+    "count": 1
+  },
+  {
+    "value": "0.047",
+    "count": 1
+  },
+  {
+    "value": "0.05",
+    "count": 1
+  },
+  {
+    "value": "0.060",
+    "count": 1
+  },
+  {
+    "value": "0.071",
+    "count": 1
+  },
+  {
+    "value": "0.077",
+    "count": 1
+  },
+  {
+    "value": "0.084",
+    "count": 1
+  },
+  {
+    "value": "0.087",
+    "count": 1
+  },
+  {
+    "value": "0.088",
+    "count": 1
+  },
+  {
+    "value": "0.089",
+    "count": 1
+  },
+  {
+    "value": "0.092",
+    "count": 1
+  },
+  {
+    "value": "0.093",
+    "count": 1
+  },
+  {
+    "value": "0.098",
+    "count": 1
+  },
+  {
+    "value": "0.100",
+    "count": 1
+  },
+  {
+    "value": "0.101",
+    "count": 1
+  },
+  {
+    "value": "0.102",
+    "count": 1
+  },
+  {
+    "value": "0.103",
+    "count": 1
+  },
+  {
+    "value": "0.104",
+    "count": 1
+  },
+  {
+    "value": "0.107",
+    "count": 1
+  },
+  {
+    "value": "0.11",
+    "count": 1
+  },
+  {
+    "value": "0.116",
+    "count": 1
+  },
+  {
+    "value": "0.12",
+    "count": 1
+  },
+  {
+    "value": "0.120",
+    "count": 1
+  },
+  {
+    "value": "0.121",
+    "count": 1
+  },
+  {
+    "value": "0.122",
+    "count": 1
+  },
+  {
+    "value": "0.128",
+    "count": 1
+  },
+  {
+    "value": "0.129",
+    "count": 1
+  },
+  {
+    "value": "0.131",
+    "count": 1
+  },
+  {
+    "value": "0.133",
+    "count": 1
+  },
+  {
+    "value": "0.137",
+    "count": 1
+  },
+  {
+    "value": "0.140",
+    "count": 1
+  },
+  {
+    "value": "0.142",
+    "count": 1
+  },
+  {
+    "value": "0.143",
+    "count": 1
+  },
+  {
+    "value": "0.145",
+    "count": 1
+  },
+  {
+    "value": "0.147",
+    "count": 1
+  },
+  {
+    "value": "0.148",
+    "count": 1
+  },
+  {
+    "value": "0.15",
+    "count": 1
+  },
+  {
+    "value": "0.150",
+    "count": 1
+  },
+  {
+    "value": "0.154",
+    "count": 1
+  },
+  {
+    "value": "0.157",
+    "count": 1
+  },
+  {
+    "value": "0.158",
+    "count": 1
+  },
+  {
+    "value": "0.160",
+    "count": 1
+  },
+  {
+    "value": "0.161",
+    "count": 1
+  },
+  {
+    "value": "0.168",
+    "count": 1
+  },
+  {
+    "value": "0.172",
+    "count": 1
+  },
+  {
+    "value": "0.177",
+    "count": 1
+  },
+  {
+    "value": "0.179",
+    "count": 1
+  },
+  {
+    "value": "0.180",
+    "count": 1
+  },
+  {
+    "value": "0.187",
+    "count": 1
+  },
+  {
+    "value": "0.190",
+    "count": 1
+  },
+  {
+    "value": "0.192",
+    "count": 1
+  },
+  {
+    "value": "0.197",
+    "count": 1
+  },
+  {
+    "value": "0.200",
+    "count": 1
+  },
+  {
+    "value": "0.201",
+    "count": 1
+  },
+  {
+    "value": "0.203",
+    "count": 1
+  },
+  {
+    "value": "0.207",
+    "count": 1
+  },
+  {
+    "value": "0.209",
+    "count": 1
+  },
+  {
+    "value": "0.21",
+    "count": 1
+  },
+  {
+    "value": "0.210",
+    "count": 1
+  },
+  {
+    "value": "0.211",
+    "count": 1
+  },
+  {
+    "value": "0.212",
+    "count": 1
+  },
+  {
+    "value": "0.213",
+    "count": 1
+  },
+  {
+    "value": "0.215",
+    "count": 1
+  },
+  {
+    "value": "0.218",
+    "count": 1
+  },
+  {
+    "value": "0.221",
+    "count": 1
+  },
+  {
+    "value": "0.223",
+    "count": 1
+  },
+  {
+    "value": "0.228",
+    "count": 1
+  },
+  {
+    "value": "0.229",
+    "count": 1
+  },
+  {
+    "value": "0.230",
+    "count": 1
+  },
+  {
+    "value": "0.233",
+    "count": 1
+  },
+  {
+    "value": "0.234",
+    "count": 1
+  },
+  {
+    "value": "0.242",
+    "count": 1
+  },
+  {
+    "value": "0.244",
+    "count": 1
+  },
+  {
+    "value": "0.246",
+    "count": 1
+  },
+  {
+    "value": "0.252",
+    "count": 1
+  },
+  {
+    "value": "0.254",
+    "count": 1
+  },
+  {
+    "value": "0.256",
+    "count": 1
+  },
+  {
+    "value": "0.258",
+    "count": 1
+  },
+  {
+    "value": "0.259",
+    "count": 1
+  },
+  {
+    "value": "0.26",
+    "count": 1
+  },
+  {
+    "value": "0.266",
+    "count": 1
+  },
+  {
+    "value": "0.269",
+    "count": 1
+  },
+  {
+    "value": "0.275",
+    "count": 1
+  },
+  {
+    "value": "0.278",
+    "count": 1
+  },
+  {
+    "value": "0.28",
+    "count": 1
+  },
+  {
+    "value": "0.280",
+    "count": 1
+  },
+  {
+    "value": "0.284",
+    "count": 1
+  },
+  {
+    "value": "0.287",
+    "count": 1
+  },
+  {
+    "value": "0.289",
+    "count": 1
+  },
+  {
+    "value": "0.290",
+    "count": 1
+  },
+  {
+    "value": "0.293",
+    "count": 1
+  },
+  {
+    "value": "0.298 days",
+    "count": 1
+  },
+  {
+    "value": "0.300",
+    "count": 1
+  },
+  {
+    "value": "0.301",
+    "count": 1
+  },
+  {
+    "value": "0.302",
+    "count": 1
+  },
+  {
+    "value": "0.303",
+    "count": 1
+  },
+  {
+    "value": "0.305",
+    "count": 1
+  },
+  {
+    "value": "0.307",
+    "count": 1
+  },
+  {
+    "value": "0.308",
+    "count": 1
+  },
+  {
+    "value": "0.311",
+    "count": 1
+  },
+  {
+    "value": "0.312 days",
+    "count": 1
+  },
+  {
+    "value": "0.315",
+    "count": 1
+  },
+  {
+    "value": "0.316",
+    "count": 1
+  },
+  {
+    "value": "0.317",
+    "count": 1
+  },
+  {
+    "value": "0.318",
+    "count": 1
+  },
+  {
+    "value": "0.321",
+    "count": 1
+  },
+  {
+    "value": "0.323",
+    "count": 1
+  },
+  {
+    "value": "0.326",
+    "count": 1
+  },
+  {
+    "value": "0.327",
+    "count": 1
+  },
+  {
+    "value": "0.333",
+    "count": 1
+  },
+  {
+    "value": "0.34 AU",
+    "count": 1
+  },
+  {
+    "value": "0.342",
+    "count": 1
+  },
+  {
+    "value": "0.344",
+    "count": 1
+  },
+  {
+    "value": "0.345",
+    "count": 1
+  },
+  {
+    "value": "0.35",
+    "count": 1
+  },
+  {
+    "value": "0.350",
+    "count": 1
+  },
+  {
+    "value": "0.352",
+    "count": 1
+  },
+  {
+    "value": "0.354",
+    "count": 1
+  },
+  {
+    "value": "0.357",
+    "count": 1
+  },
+  {
+    "value": "0.359",
+    "count": 1
+  },
+  {
+    "value": "0.360",
+    "count": 1
+  },
+  {
+    "value": "0.365",
+    "count": 1
+  },
+  {
+    "value": "0.367",
+    "count": 1
+  },
+  {
+    "value": "0.369",
+    "count": 1
+  },
+  {
+    "value": "0.376 days",
+    "count": 1
+  },
+  {
+    "value": "0.383",
+    "count": 1
+  },
+  {
+    "value": "0.386",
+    "count": 1
+  },
+  {
+    "value": "0.394",
+    "count": 1
+  },
+  {
+    "value": "0.395",
+    "count": 1
+  },
+  {
+    "value": "0.399",
+    "count": 1
+  },
+  {
+    "value": "0.4",
+    "count": 1
+  },
+  {
+    "value": "0.402",
+    "count": 1
+  },
+  {
+    "value": "0.404",
+    "count": 1
+  },
+  {
+    "value": "0.405",
+    "count": 1
+  },
+  {
+    "value": "0.408",
+    "count": 1
+  },
+  {
+    "value": "0.413",
+    "count": 1
+  },
+  {
+    "value": "0.415",
+    "count": 1
+  },
+  {
+    "value": "0.419",
+    "count": 1
+  },
+  {
+    "value": "0.420",
+    "count": 1
+  },
+  {
+    "value": "0.420 days",
+    "count": 1
+  },
+  {
+    "value": "0.425",
+    "count": 1
+  },
+  {
+    "value": "0.429 days",
+    "count": 1
+  },
+  {
+    "value": "0.434",
+    "count": 1
+  },
+  {
+    "value": "0.435 days",
+    "count": 1
+  },
+  {
+    "value": "0.436",
+    "count": 1
+  },
+  {
+    "value": "0.44",
+    "count": 1
+  },
+  {
+    "value": "0.442",
+    "count": 1
+  },
+  {
+    "value": "0.450",
+    "count": 1
+  },
+  {
+    "value": "0.453",
+    "count": 1
+  },
+  {
+    "value": "0.455",
+    "count": 1
+  },
+  {
+    "value": "0.458",
+    "count": 1
+  },
+  {
+    "value": "0.459",
+    "count": 1
+  },
+  {
+    "value": "0.462",
+    "count": 1
+  },
+  {
+    "value": "0.463",
+    "count": 1
+  },
+  {
+    "value": "0.464 days",
+    "count": 1
+  },
+  {
+    "value": "0.466",
+    "count": 1
+  },
+  {
+    "value": "0.469",
+    "count": 1
+  },
+  {
+    "value": "0.47",
+    "count": 1
+  },
+  {
+    "value": "0.473 days",
+    "count": 1
+  },
+  {
+    "value": "0.474",
+    "count": 1
+  },
+  {
+    "value": "0.474 days",
+    "count": 1
+  },
+  {
+    "value": "0.475",
+    "count": 1
+  },
+  {
+    "value": "0.476",
+    "count": 1
+  },
+  {
+    "value": "0.482",
+    "count": 1
+  },
+  {
+    "value": "0.485",
+    "count": 1
+  },
+  {
+    "value": "0.486",
+    "count": 1
+  },
+  {
+    "value": "0.488",
+    "count": 1
+  },
+  {
+    "value": "0.490",
+    "count": 1
+  },
+  {
+    "value": "0.491",
+    "count": 1
+  },
+  {
+    "value": "0.493",
+    "count": 1
+  },
+  {
+    "value": "0.493 days",
+    "count": 1
+  },
+  {
+    "value": "0.496",
+    "count": 1
+  },
+  {
+    "value": "0.497",
+    "count": 1
+  },
+  {
+    "value": "0.498",
+    "count": 1
+  },
+  {
+    "value": "0.499",
+    "count": 1
+  },
+  {
+    "value": "0.500",
+    "count": 1
+  },
+  {
+    "value": "0.500 days",
+    "count": 1
+  },
+  {
+    "value": "0.502",
+    "count": 1
+  },
+  {
+    "value": "0.503",
+    "count": 1
+  },
+  {
+    "value": "0.506",
+    "count": 1
+  },
+  {
+    "value": "0.509",
+    "count": 1
+  },
+  {
+    "value": "0.512",
+    "count": 1
+  },
+  {
+    "value": "0.513 days",
+    "count": 1
+  },
+  {
+    "value": "0.517",
+    "count": 1
+  },
+  {
+    "value": "0.520",
+    "count": 1
+  },
+  {
+    "value": "0.521",
+    "count": 1
+  },
+  {
+    "value": "0.522",
+    "count": 1
+  },
+  {
+    "value": "0.531",
+    "count": 1
+  },
+  {
+    "value": "0.536",
+    "count": 1
+  },
+  {
+    "value": "0.539",
+    "count": 1
+  },
+  {
+    "value": "0.542",
+    "count": 1
+  },
+  {
+    "value": "0.546",
+    "count": 1
+  },
+  {
+    "value": "0.549",
+    "count": 1
+  },
+  {
+    "value": "0.551",
+    "count": 1
+  },
+  {
+    "value": "0.555",
+    "count": 1
+  },
+  {
+    "value": "0.555 days",
+    "count": 1
+  },
+  {
+    "value": "0.557",
+    "count": 1
+  },
+  {
+    "value": "0.558 days",
+    "count": 1
+  },
+  {
+    "value": "0.56",
+    "count": 1
+  },
+  {
+    "value": "0.564",
+    "count": 1
+  },
+  {
+    "value": "0.565",
+    "count": 1
+  },
+  {
+    "value": "0.570",
+    "count": 1
+  },
+  {
+    "value": "0.575",
+    "count": 1
+  },
+  {
+    "value": "0.575 days",
+    "count": 1
+  },
+  {
+    "value": "0.577",
+    "count": 1
+  },
+  {
+    "value": "0.579",
+    "count": 1
+  },
+  {
+    "value": "0.588",
+    "count": 1
+  },
+  {
+    "value": "0.59 AU",
+    "count": 1
+  },
+  {
+    "value": "0.594 days",
+    "count": 1
+  },
+  {
+    "value": "0.599",
+    "count": 1
+  },
+  {
+    "value": "0.6% of Earth's",
+    "count": 1
+  },
+  {
+    "value": "0.605 days",
+    "count": 1
+  },
+  {
+    "value": "0.613 days",
+    "count": 1
+  },
+  {
+    "value": "0.616 days",
+    "count": 1
+  },
+  {
+    "value": "0.624 days",
+    "count": 1
+  },
+  {
+    "value": "0.625",
+    "count": 1
+  },
+  {
+    "value": "0.63",
+    "count": 1
+  },
+  {
+    "value": "0.631 days",
+    "count": 1
+  },
+  {
+    "value": "0.633",
+    "count": 1
+  },
+  {
+    "value": "0.638 days",
+    "count": 1
+  },
+  {
+    "value": "0.642",
+    "count": 1
+  },
+  {
+    "value": "0.652",
+    "count": 1
+  },
+  {
+    "value": "0.665",
+    "count": 1
+  },
+  {
+    "value": "0.676 days",
+    "count": 1
+  },
+  {
+    "value": "0.68",
+    "count": 1
+  },
+  {
+    "value": "0.70",
+    "count": 1
+  },
+  {
+    "value": "0.72",
+    "count": 1
+  },
+  {
+    "value": "0.74",
+    "count": 1
+  },
+  {
+    "value": "0.751",
+    "count": 1
+  },
+  {
+    "value": "0.762 days",
+    "count": 1
+  },
+  {
+    "value": "0.77",
+    "count": 1
+  },
+  {
+    "value": "0.80",
+    "count": 1
+  },
+  {
+    "value": "0.808 days",
+    "count": 1
+  },
+  {
+    "value": "0.83",
+    "count": 1
+  },
+  {
+    "value": "0.84",
+    "count": 1
+  },
+  {
+    "value": "0.909",
+    "count": 1
+  },
+  {
+    "value": "0.923 days",
+    "count": 1
+  },
+  {
+    "value": "0.94 days",
+    "count": 1
+  },
+  {
+    "value": "0.951 days",
+    "count": 1
+  },
+  {
+    "value": "1",
+    "count": 1
+  },
+  {
+    "value": "1,000 ly",
+    "count": 1
+  },
+  {
+    "value": "1,070,412 km",
+    "count": 1
+  },
+  {
+    "value": "1,188.3 km",
+    "count": 1
+  },
+  {
+    "value": "1,221,870 km",
+    "count": 1
+  },
+  {
+    "value": "1,300 ly",
+    "count": 1
+  },
+  {
+    "value": "1,344 ly",
+    "count": 1
+  },
+  {
+    "value": "1,353.4 km",
+    "count": 1
+  },
+  {
+    "value": "1,360 ly",
+    "count": 1
+  },
+  {
+    "value": "1,481,500 km",
+    "count": 1
+  },
+  {
+    "value": "1,560.8 km",
+    "count": 1
+  },
+  {
+    "value": "1,737.4 km",
+    "count": 1
+  },
+  {
+    "value": "1,821.6 km",
+    "count": 1
+  },
+  {
+    "value": "1,882,709 km",
+    "count": 1
+  },
+  {
+    "value": "1.00e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.010 days",
+    "count": 1
+  },
+  {
+    "value": "1.01e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.02e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.039 days",
+    "count": 1
+  },
+  {
+    "value": "1.04e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.05e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.07e-2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.09e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.1°",
+    "count": 1
+  },
+  {
+    "value": "1.10",
+    "count": 1
+  },
+  {
+    "value": "1.10e-4 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.10e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.11",
+    "count": 1
+  },
+  {
+    "value": "1.11e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.123 days",
+    "count": 1
+  },
+  {
+    "value": "1.12e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.13e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.13e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.14e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.14e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.156 days",
+    "count": 1
+  },
+  {
+    "value": "1.18e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.19",
+    "count": 1
+  },
+  {
+    "value": "1.2°",
+    "count": 1
+  },
+  {
+    "value": "1.20",
+    "count": 1
+  },
+  {
+    "value": "1.20e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.20e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.20e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.21e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.22e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.22e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.22e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.23e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.24",
+    "count": 1
+  },
+  {
+    "value": "1.25e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.26e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.26e+4 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.27",
+    "count": 1
+  },
+  {
+    "value": "1.27e-3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.27e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.28e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.29e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.29e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.30e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.31",
+    "count": 1
+  },
+  {
+    "value": "1.31e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.32",
+    "count": 1
+  },
+  {
+    "value": "1.33e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.33e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.34e+4 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.35",
+    "count": 1
+  },
+  {
+    "value": "1.36",
+    "count": 1
+  },
+  {
+    "value": "1.36e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.37",
+    "count": 1
+  },
+  {
+    "value": "1.37 days",
+    "count": 1
+  },
+  {
+    "value": "1.37e-3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.37e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.39e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.39e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.39e+4 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.4°",
+    "count": 1
+  },
+  {
+    "value": "1.40e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.41",
+    "count": 1
+  },
+  {
+    "value": "1.41 days",
+    "count": 1
+  },
+  {
+    "value": "1.41e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.41e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.42e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.43",
+    "count": 1
+  },
+  {
+    "value": "1.44",
+    "count": 1
+  },
+  {
+    "value": "1.44e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.45e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.46",
+    "count": 1
+  },
+  {
+    "value": "1.47e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.48e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.49e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.5 bar nitrogen",
+    "count": 1
+  },
+  {
+    "value": "1.5°",
+    "count": 1
+  },
+  {
+    "value": "1.50e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.50e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.51e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.53",
+    "count": 1
+  },
+  {
+    "value": "1.55",
+    "count": 1
+  },
+  {
+    "value": "1.56e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.57e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.58e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.58e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.6 Mly",
+    "count": 1
+  },
+  {
+    "value": "1.6°",
+    "count": 1
+  },
+  {
+    "value": "1.61e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.62 m/s²",
+    "count": 1
+  },
+  {
+    "value": "1.63",
+    "count": 1
+  },
+  {
+    "value": "1.63e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.64",
+    "count": 1
+  },
+  {
+    "value": "1.64e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.64e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.65",
+    "count": 1
+  },
+  {
+    "value": "1.65e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.66",
+    "count": 1
+  },
+  {
+    "value": "1.66e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.67e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.67e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.67e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.69e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.7°",
+    "count": 1
+  },
+  {
+    "value": "1.70e-3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.70e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.70e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.71e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.75",
+    "count": 1
+  },
+  {
+    "value": "1.75e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.76",
+    "count": 1
+  },
+  {
+    "value": "1.76e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.77 days",
+    "count": 1
+  },
+  {
+    "value": "1.79e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.80e-4 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.81",
+    "count": 1
+  },
+  {
+    "value": "1.83",
+    "count": 1
+  },
+  {
+    "value": "1.83e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.85",
+    "count": 1
+  },
+  {
+    "value": "1.86e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.86e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.87",
+    "count": 1
+  },
+  {
+    "value": "1.89 days",
+    "count": 1
+  },
+  {
+    "value": "1.89e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.89e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.91",
+    "count": 1
+  },
+  {
+    "value": "1.92e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.94",
+    "count": 1
+  },
+  {
+    "value": "1.95e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.96e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.97",
+    "count": 1
+  },
+  {
+    "value": "1.989 × 10³⁰ kg",
+    "count": 1
+  },
+  {
+    "value": "1.98e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.98e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "1.99",
+    "count": 1
+  },
+  {
+    "value": "1.99e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "10 h 42 m",
+    "count": 1
+  },
+  {
+    "value": "10,400 ly",
+    "count": 1
+  },
+  {
+    "value": "10.00",
+    "count": 1
+  },
+  {
+    "value": "10.10",
+    "count": 1
+  },
+  {
+    "value": "10.22",
+    "count": 1
+  },
+  {
+    "value": "10.25",
+    "count": 1
+  },
+  {
+    "value": "10.34 ly",
+    "count": 1
+  },
+  {
+    "value": "10.37",
+    "count": 1
+  },
+  {
+    "value": "10.49 ly",
+    "count": 1
+  },
+  {
+    "value": "10.67",
+    "count": 1
+  },
+  {
+    "value": "10.68 ly",
+    "count": 1
+  },
+  {
+    "value": "10.7 Mly",
+    "count": 1
+  },
+  {
+    "value": "10.94 ly",
+    "count": 1
+  },
+  {
+    "value": "100-400 billion",
+    "count": 1
+  },
+  {
+    "value": "100.88 ly",
+    "count": 1
+  },
+  {
+    "value": "1000.472 days",
+    "count": 1
+  },
+  {
+    "value": "10043.000 days",
+    "count": 1
+  },
+  {
+    "value": "1008.245 days",
+    "count": 1
+  },
+  {
+    "value": "101.01 ly",
+    "count": 1
+  },
+  {
+    "value": "101.20 ly",
+    "count": 1
+  },
+  {
+    "value": "1012.241 days",
+    "count": 1
+  },
+  {
+    "value": "1017.915 days",
+    "count": 1
+  },
+  {
+    "value": "1018.129 days",
+    "count": 1
+  },
+  {
+    "value": "1022.287 days",
+    "count": 1
+  },
+  {
+    "value": "1025.699 days",
+    "count": 1
+  },
+  {
+    "value": "103.41 ly",
+    "count": 1
+  },
+  {
+    "value": "103.94 ly",
+    "count": 1
+  },
+  {
+    "value": "1031.860 days",
+    "count": 1
+  },
+  {
+    "value": "1032.024 days",
+    "count": 1
+  },
+  {
+    "value": "1032.369 days",
+    "count": 1
+  },
+  {
+    "value": "1033.352 days",
+    "count": 1
+  },
+  {
+    "value": "1040.376 days",
+    "count": 1
+  },
+  {
+    "value": "1040.390 days",
+    "count": 1
+  },
+  {
+    "value": "1041.852 days",
+    "count": 1
+  },
+  {
+    "value": "1043.803 days",
+    "count": 1
+  },
+  {
+    "value": "1045.37 ly",
+    "count": 1
+  },
+  {
+    "value": "1046.556 days",
+    "count": 1
+  },
+  {
+    "value": "1047.390 days",
+    "count": 1
+  },
+  {
+    "value": "1047.762 days",
+    "count": 1
+  },
+  {
+    "value": "1048.419 days",
+    "count": 1
+  },
+  {
+    "value": "105,300 km",
+    "count": 1
+  },
+  {
+    "value": "105.83 ly",
+    "count": 1
+  },
+  {
+    "value": "1052.316 days",
+    "count": 1
+  },
+  {
+    "value": "1054 AD",
+    "count": 1
+  },
+  {
+    "value": "1055.777 days",
+    "count": 1
+  },
+  {
+    "value": "1058.349 days",
+    "count": 1
+  },
+  {
+    "value": "1059.421 days",
+    "count": 1
+  },
+  {
+    "value": "106.10 ly",
+    "count": 1
+  },
+  {
+    "value": "106.45 ly",
+    "count": 1
+  },
+  {
+    "value": "106.5 km",
+    "count": 1
+  },
+  {
+    "value": "1061.041 days",
+    "count": 1
+  },
+  {
+    "value": "1069.807 days",
+    "count": 1
+  },
+  {
+    "value": "1070.801 days",
+    "count": 1
+  },
+  {
+    "value": "1078.860 days",
+    "count": 1
+  },
+  {
+    "value": "1079.124 days",
+    "count": 1
+  },
+  {
+    "value": "108.47 ly",
+    "count": 1
+  },
+  {
+    "value": "1082.229 days",
+    "count": 1
+  },
+  {
+    "value": "1082.944 days",
+    "count": 1
+  },
+  {
+    "value": "1083.58 ly",
+    "count": 1
+  },
+  {
+    "value": "1084.619 days",
+    "count": 1
+  },
+  {
+    "value": "109.30 ly",
+    "count": 1
+  },
+  {
+    "value": "109.59 ly",
+    "count": 1
+  },
+  {
+    "value": "109.74 ly",
+    "count": 1
+  },
+  {
+    "value": "109.85 ly",
+    "count": 1
+  },
+  {
+    "value": "1092.242 days",
+    "count": 1
+  },
+  {
+    "value": "1096.988 days",
+    "count": 1
+  },
+  {
+    "value": "1098.17 ly",
+    "count": 1
+  },
+  {
+    "value": "1098.829 days",
+    "count": 1
+  },
+  {
+    "value": "11,104,600 km",
+    "count": 1
+  },
+  {
+    "value": "11,145,200 km",
+    "count": 1
+  },
+  {
+    "value": "11,205,400 km",
+    "count": 1
+  },
+  {
+    "value": "11,245,400 km",
+    "count": 1
+  },
+  {
+    "value": "11,277,500 km",
+    "count": 1
+  },
+  {
+    "value": "11,287,500 km",
+    "count": 1
+  },
+  {
+    "value": "11,294,700 km",
+    "count": 1
+  },
+  {
+    "value": "11,295,600 km",
+    "count": 1
+  },
+  {
+    "value": "11,305,100 km",
+    "count": 1
+  },
+  {
+    "value": "11,305,900 km",
+    "count": 1
+  },
+  {
+    "value": "11,307,400 km",
+    "count": 1
+  },
+  {
+    "value": "11,309,900 km",
+    "count": 1
+  },
+  {
+    "value": "11,310,200 km",
+    "count": 1
+  },
+  {
+    "value": "11,314,500 km",
+    "count": 1
+  },
+  {
+    "value": "11,324,500 km",
+    "count": 1
+  },
+  {
+    "value": "11,329,400 km",
+    "count": 1
+  },
+  {
+    "value": "11,338,600 km",
+    "count": 1
+  },
+  {
+    "value": "11,344,700 km",
+    "count": 1
+  },
+  {
+    "value": "11,355,100 km",
+    "count": 1
+  },
+  {
+    "value": "11,360,500 km",
+    "count": 1
+  },
+  {
+    "value": "11,364,900 km",
+    "count": 1
+  },
+  {
+    "value": "11,390,900 km",
+    "count": 1
+  },
+  {
+    "value": "11,399,400 km",
+    "count": 1
+  },
+  {
+    "value": "11,415,600 km",
+    "count": 1
+  },
+  {
+    "value": "11,419,700 km",
+    "count": 1
+  },
+  {
+    "value": "11,439,000 km",
+    "count": 1
+  },
+  {
+    "value": "11,479,600 km",
+    "count": 1
+  },
+  {
+    "value": "11,656,500 km",
+    "count": 1
+  },
+  {
+    "value": "11,699,100 km",
+    "count": 1
+  },
+  {
+    "value": "11,710,700 km",
+    "count": 1
+  },
+  {
+    "value": "11,716,800 km",
+    "count": 1
+  },
+  {
+    "value": "11,776,100 km",
+    "count": 1
+  },
+  {
+    "value": "11,953,100 km",
+    "count": 1
+  },
+  {
+    "value": "11.0",
+    "count": 1
+  },
+  {
+    "value": "11.03",
+    "count": 1
+  },
+  {
+    "value": "11.08 ly",
+    "count": 1
+  },
+  {
+    "value": "11.27 ly",
+    "count": 1
+  },
+  {
+    "value": "11.3 km",
+    "count": 1
+  },
+  {
+    "value": "11.34",
+    "count": 1
+  },
+  {
+    "value": "11.37 ly",
+    "count": 1
+  },
+  {
+    "value": "11.39",
+    "count": 1
+  },
+  {
+    "value": "11.4 Mly",
+    "count": 1
+  },
+  {
+    "value": "11.46 ly",
+    "count": 1
+  },
+  {
+    "value": "11.64 ly",
+    "count": 1
+  },
+  {
+    "value": "11.70 ly",
+    "count": 1
+  },
+  {
+    "value": "11.86 years",
+    "count": 1
+  },
+  {
+    "value": "110.52 ly",
+    "count": 1
+  },
+  {
+    "value": "1103.199 days",
+    "count": 1
+  },
+  {
+    "value": "1105.408 days",
+    "count": 1
+  },
+  {
+    "value": "1109.110 days",
+    "count": 1
+  },
+  {
+    "value": "1109.128 days",
+    "count": 1
+  },
+  {
+    "value": "111.81 ly",
+    "count": 1
+  },
+  {
+    "value": "1111.992 days",
+    "count": 1
+  },
+  {
+    "value": "1112.269 days",
+    "count": 1
+  },
+  {
+    "value": "1114.289 days",
+    "count": 1
+  },
+  {
+    "value": "1117.089 days",
+    "count": 1
+  },
+  {
+    "value": "112.04 ly",
+    "count": 1
+  },
+  {
+    "value": "112.55 ly",
+    "count": 1
+  },
+  {
+    "value": "112.66 ly",
+    "count": 1
+  },
+  {
+    "value": "112.74 ly",
+    "count": 1
+  },
+  {
+    "value": "1120.383 days",
+    "count": 1
+  },
+  {
+    "value": "1121.994 days",
+    "count": 1
+  },
+  {
+    "value": "1124.68 ly",
+    "count": 1
+  },
+  {
+    "value": "1127.599 days",
+    "count": 1
+  },
+  {
+    "value": "113.13 ly",
+    "count": 1
+  },
+  {
+    "value": "113.17 ly",
+    "count": 1
+  },
+  {
+    "value": "1131.906 days",
+    "count": 1
+  },
+  {
+    "value": "1133.265 days",
+    "count": 1
+  },
+  {
+    "value": "1135.065 days",
+    "count": 1
+  },
+  {
+    "value": "114.80 ly",
+    "count": 1
+  },
+  {
+    "value": "1141.271 days",
+    "count": 1
+  },
+  {
+    "value": "1141.481 days",
+    "count": 1
+  },
+  {
+    "value": "1147.735 days",
+    "count": 1
+  },
+  {
+    "value": "115.13 ly",
+    "count": 1
+  },
+  {
+    "value": "1151.661 days",
+    "count": 1
+  },
+  {
+    "value": "1156.811 days",
+    "count": 1
+  },
+  {
+    "value": "1157.766 days",
+    "count": 1
+  },
+  {
+    "value": "1159.516 days",
+    "count": 1
+  },
+  {
+    "value": "116.44 ly",
+    "count": 1
+  },
+  {
+    "value": "1162.926 days",
+    "count": 1
+  },
+  {
+    "value": "1165.019 days",
+    "count": 1
+  },
+  {
+    "value": "1165.956 days",
+    "count": 1
+  },
+  {
+    "value": "1168.578 days",
+    "count": 1
+  },
+  {
+    "value": "117,061 km",
+    "count": 1
+  },
+  {
+    "value": "117,700 km",
+    "count": 1
+  },
+  {
+    "value": "117.62 ly",
+    "count": 1
+  },
+  {
+    "value": "1172.722 days",
+    "count": 1
+  },
+  {
+    "value": "118.26 ly",
+    "count": 1
+  },
+  {
+    "value": "1187.067 days",
+    "count": 1
+  },
+  {
+    "value": "119.6°",
+    "count": 1
+  },
+  {
+    "value": "1195.129 days",
+    "count": 1
+  },
+  {
+    "value": "1198.990 days",
+    "count": 1
+  },
+  {
+    "value": "1199.10 ly",
+    "count": 1
+  },
+  {
+    "value": "12,133,700 km",
+    "count": 1
+  },
+  {
+    "value": "12,193,200 km",
+    "count": 1
+  },
+  {
+    "value": "12,257,900 km",
+    "count": 1
+  },
+  {
+    "value": "12,823,500 km",
+    "count": 1
+  },
+  {
+    "value": "12,929,400 km",
+    "count": 1
+  },
+  {
+    "value": "12.0 Mly",
+    "count": 1
+  },
+  {
+    "value": "12.29",
+    "count": 1
+  },
+  {
+    "value": "12.3 Mly",
+    "count": 1
+  },
+  {
+    "value": "12.33",
+    "count": 1
+  },
+  {
+    "value": "12.40 ly",
+    "count": 1
+  },
+  {
+    "value": "12.5 Mly",
+    "count": 1
+  },
+  {
+    "value": "12.66",
+    "count": 1
+  },
+  {
+    "value": "12.68",
+    "count": 1
+  },
+  {
+    "value": "12.76 ly",
+    "count": 1
+  },
+  {
+    "value": "12.87 ly",
+    "count": 1
+  },
+  {
+    "value": "12.88",
+    "count": 1
+  },
+  {
+    "value": "120.35 ly",
+    "count": 1
+  },
+  {
+    "value": "1201.019 days",
+    "count": 1
+  },
+  {
+    "value": "1201.692 days",
+    "count": 1
+  },
+  {
+    "value": "1202.016 days",
+    "count": 1
+  },
+  {
+    "value": "1204.815 days",
+    "count": 1
+  },
+  {
+    "value": "1207.183 days",
+    "count": 1
+  },
+  {
+    "value": "1208.849 days",
+    "count": 1
+  },
+  {
+    "value": "121.70 ly",
+    "count": 1
+  },
+  {
+    "value": "1214.526 days",
+    "count": 1
+  },
+  {
+    "value": "1215.606 days",
+    "count": 1
+  },
+  {
+    "value": "1217.804 days",
+    "count": 1
+  },
+  {
+    "value": "1217.810 days",
+    "count": 1
+  },
+  {
+    "value": "1218.274 days",
+    "count": 1
+  },
+  {
+    "value": "122.89 ly",
+    "count": 1
+  },
+  {
+    "value": "1220.976 days",
+    "count": 1
+  },
+  {
+    "value": "1229.863 days",
+    "count": 1
+  },
+  {
+    "value": "123.83 ly",
+    "count": 1
+  },
+  {
+    "value": "1237.610 days",
+    "count": 1
+  },
+  {
+    "value": "124.11 ly",
+    "count": 1
+  },
+  {
+    "value": "124.20 ly",
+    "count": 1
+  },
+  {
+    "value": "124.96 ly",
+    "count": 1
+  },
+  {
+    "value": "1240.046 days",
+    "count": 1
+  },
+  {
+    "value": "1240.762 days",
+    "count": 1
+  },
+  {
+    "value": "1243.449 days",
+    "count": 1
+  },
+  {
+    "value": "1244.87 ly",
+    "count": 1
+  },
+  {
+    "value": "1245.921 days",
+    "count": 1
+  },
+  {
+    "value": "1247.192 days",
+    "count": 1
+  },
+  {
+    "value": "125.35 ly",
+    "count": 1
+  },
+  {
+    "value": "125.83 ly",
+    "count": 1
+  },
+  {
+    "value": "1250.464 days",
+    "count": 1
+  },
+  {
+    "value": "1251.685 days",
+    "count": 1
+  },
+  {
+    "value": "1254.607 days",
+    "count": 1
+  },
+  {
+    "value": "1256.504 days",
+    "count": 1
+  },
+  {
+    "value": "1262.344 days",
+    "count": 1
+  },
+  {
+    "value": "1265.567 days",
+    "count": 1
+  },
+  {
+    "value": "127.8°",
+    "count": 1
+  },
+  {
+    "value": "127.95 ly",
+    "count": 1
+  },
+  {
+    "value": "1278.962 days",
+    "count": 1
+  },
+  {
+    "value": "128,000 km",
+    "count": 1
+  },
+  {
+    "value": "128.4°",
+    "count": 1
+  },
+  {
+    "value": "1281.140 days",
+    "count": 1
+  },
+  {
+    "value": "1282.092 days",
+    "count": 1
+  },
+  {
+    "value": "1286.000 days",
+    "count": 1
+  },
+  {
+    "value": "1286.029 days",
+    "count": 1
+  },
+  {
+    "value": "129,000 km",
+    "count": 1
+  },
+  {
+    "value": "129,390 km",
+    "count": 1
+  },
+  {
+    "value": "129.27 ly",
+    "count": 1
+  },
+  {
+    "value": "129.48 ly",
+    "count": 1
+  },
+  {
+    "value": "129.968 days",
+    "count": 1
+  },
+  {
+    "value": "1295.524 days",
+    "count": 1
+  },
+  {
+    "value": "1295.850 days",
+    "count": 1
+  },
+  {
+    "value": "1298.682 days",
+    "count": 1
+  },
+  {
+    "value": "13,000 ly",
+    "count": 1
+  },
+  {
+    "value": "13,167,500 km",
+    "count": 1
+  },
+  {
+    "value": "13,193,700 km",
+    "count": 1
+  },
+  {
+    "value": "13,670,200 km",
+    "count": 1
+  },
+  {
+    "value": "13.05 ly",
+    "count": 1
+  },
+  {
+    "value": "13.46 days",
+    "count": 1
+  },
+  {
+    "value": "13.46 ly",
+    "count": 1
+  },
+  {
+    "value": "13.5",
+    "count": 1
+  },
+  {
+    "value": "13.90 ly",
+    "count": 1
+  },
+  {
+    "value": "13.92",
+    "count": 1
+  },
+  {
+    "value": "130.10 ly",
+    "count": 1
+  },
+  {
+    "value": "130.31 ly",
+    "count": 1
+  },
+  {
+    "value": "130.57 ly",
+    "count": 1
+  },
+  {
+    "value": "130.94 ly",
+    "count": 1
+  },
+  {
+    "value": "1304.965 days",
+    "count": 1
+  },
+  {
+    "value": "1306.160 days",
+    "count": 1
+  },
+  {
+    "value": "1314.267 days",
+    "count": 1
+  },
+  {
+    "value": "1316.117 days",
+    "count": 1
+  },
+  {
+    "value": "1318.742 days",
+    "count": 1
+  },
+  {
+    "value": "1324.946 days",
+    "count": 1
+  },
+  {
+    "value": "1326.184 days",
+    "count": 1
+  },
+  {
+    "value": "133,600 km",
+    "count": 1
+  },
+  {
+    "value": "133.34 ly",
+    "count": 1
+  },
+  {
+    "value": "133.89 ly",
+    "count": 1
+  },
+  {
+    "value": "133.95 ly",
+    "count": 1
+  },
+  {
+    "value": "1331.322 days",
+    "count": 1
+  },
+  {
+    "value": "1335.804 days",
+    "count": 1
+  },
+  {
+    "value": "1339.210 days",
+    "count": 1
+  },
+  {
+    "value": "1339.847 days",
+    "count": 1
+  },
+  {
+    "value": "134.16 ly",
+    "count": 1
+  },
+  {
+    "value": "134.28 ly",
+    "count": 1
+  },
+  {
+    "value": "134.94 ly",
+    "count": 1
+  },
+  {
+    "value": "1345.792 days",
+    "count": 1
+  },
+  {
+    "value": "135 km",
+    "count": 1
+  },
+  {
+    "value": "135.2°",
+    "count": 1
+  },
+  {
+    "value": "1351.832 days",
+    "count": 1
+  },
+  {
+    "value": "1352.435 days",
+    "count": 1
+  },
+  {
+    "value": "136,500 km",
+    "count": 1
+  },
+  {
+    "value": "136.5°",
+    "count": 1
+  },
+  {
+    "value": "136.53 ly",
+    "count": 1
+  },
+  {
+    "value": "1360.467 days",
+    "count": 1
+  },
+  {
+    "value": "1366.822 days",
+    "count": 1
+  },
+  {
+    "value": "1369.644 days",
+    "count": 1
+  },
+  {
+    "value": "1369.756 days",
+    "count": 1
+  },
+  {
+    "value": "137,700 km",
+    "count": 1
+  },
+  {
+    "value": "137.50 ly",
+    "count": 1
+  },
+  {
+    "value": "1371.020 days",
+    "count": 1
+  },
+  {
+    "value": "1376.19 ly",
+    "count": 1
+  },
+  {
+    "value": "138.3°",
+    "count": 1
+  },
+  {
+    "value": "1387.90 ly",
+    "count": 1
+  },
+  {
+    "value": "139,400 km",
+    "count": 1
+  },
+  {
+    "value": "139.14 ly",
+    "count": 1
+  },
+  {
+    "value": "139.38 ly",
+    "count": 1
+  },
+  {
+    "value": "139.44 ly",
+    "count": 1
+  },
+  {
+    "value": "1395.877 days",
+    "count": 1
+  },
+  {
+    "value": "1397.975 days",
+    "count": 1
+  },
+  {
+    "value": "14 km",
+    "count": 1
+  },
+  {
+    "value": "14,018,800 km",
+    "count": 1
+  },
+  {
+    "value": "14,025,900 km",
+    "count": 1
+  },
+  {
+    "value": "14,046,100 km",
+    "count": 1
+  },
+  {
+    "value": "14,300 ly",
+    "count": 1
+  },
+  {
+    "value": "14,406,700 km",
+    "count": 1
+  },
+  {
+    "value": "14,425,000 km",
+    "count": 1
+  },
+  {
+    "value": "14,500 ly",
+    "count": 1
+  },
+  {
+    "value": "14,976,500 km",
+    "count": 1
+  },
+  {
+    "value": "14,997,700 km",
+    "count": 1
+  },
+  {
+    "value": "14.00 ly",
+    "count": 1
+  },
+  {
+    "value": "14.67",
+    "count": 1
+  },
+  {
+    "value": "1400.930 days",
+    "count": 1
+  },
+  {
+    "value": "141,700 km",
+    "count": 1
+  },
+  {
+    "value": "141.4°",
+    "count": 1
+  },
+  {
+    "value": "141.7°",
+    "count": 1
+  },
+  {
+    "value": "1411.145 days",
+    "count": 1
+  },
+  {
+    "value": "1411.93 ly",
+    "count": 1
+  },
+  {
+    "value": "142.2°",
+    "count": 1
+  },
+  {
+    "value": "142.4°",
+    "count": 1
+  },
+  {
+    "value": "142.7°",
+    "count": 1
+  },
+  {
+    "value": "143.2°",
+    "count": 1
+  },
+  {
+    "value": "143.30 ly",
+    "count": 1
+  },
+  {
+    "value": "143.6°",
+    "count": 1
+  },
+  {
+    "value": "143.9°",
+    "count": 1
+  },
+  {
+    "value": "1431.298 days",
+    "count": 1
+  },
+  {
+    "value": "1436.81 ly",
+    "count": 1
+  },
+  {
+    "value": "144.2°",
+    "count": 1
+  },
+  {
+    "value": "144.25 ly",
+    "count": 1
+  },
+  {
+    "value": "144.4°",
+    "count": 1
+  },
+  {
+    "value": "144.6°",
+    "count": 1
+  },
+  {
+    "value": "144.9°",
+    "count": 1
+  },
+  {
+    "value": "145.3°",
+    "count": 1
+  },
+  {
+    "value": "145.34 ly",
+    "count": 1
+  },
+  {
+    "value": "145.5°",
+    "count": 1
+  },
+  {
+    "value": "145.6°",
+    "count": 1
+  },
+  {
+    "value": "145.67 ly",
+    "count": 1
+  },
+  {
+    "value": "145.7°",
+    "count": 1
+  },
+  {
+    "value": "1450.272 days",
+    "count": 1
+  },
+  {
+    "value": "146.2°",
+    "count": 1
+  },
+  {
+    "value": "146.65 ly",
+    "count": 1
+  },
+  {
+    "value": "147.4°",
+    "count": 1
+  },
+  {
+    "value": "1470.362 days",
+    "count": 1
+  },
+  {
+    "value": "148.0°",
+    "count": 1
+  },
+  {
+    "value": "148.2°",
+    "count": 1
+  },
+  {
+    "value": "148.7°",
+    "count": 1
+  },
+  {
+    "value": "1485.042 days",
+    "count": 1
+  },
+  {
+    "value": "149.55 ly",
+    "count": 1
+  },
+  {
+    "value": "149.6°",
+    "count": 1
+  },
+  {
+    "value": "1494.408 days",
+    "count": 1
+  },
+  {
+    "value": "1494.783 days",
+    "count": 1
+  },
+  {
+    "value": "15 °C",
+    "count": 1
+  },
+  {
+    "value": "15 million °C",
+    "count": 1
+  },
+  {
+    "value": "15 Mly",
+    "count": 1
+  },
+  {
+    "value": "15-25 km",
+    "count": 1
+  },
+  {
+    "value": "15,109,500 km",
+    "count": 1
+  },
+  {
+    "value": "15,193,000 km",
+    "count": 1
+  },
+  {
+    "value": "15,500,200 km",
+    "count": 1
+  },
+  {
+    "value": "15,575,400 km",
+    "count": 1
+  },
+  {
+    "value": "15,700 ly",
+    "count": 1
+  },
+  {
+    "value": "15,805,900 km",
+    "count": 1
+  },
+  {
+    "value": "15,835,600 km",
+    "count": 1
+  },
+  {
+    "value": "15,931,600 km",
+    "count": 1
+  },
+  {
+    "value": "15,939,100 km",
+    "count": 1
+  },
+  {
+    "value": "15,956,300 km",
+    "count": 1
+  },
+  {
+    "value": "15.1 km",
+    "count": 1
+  },
+  {
+    "value": "15.95 days",
+    "count": 1
+  },
+  {
+    "value": "150.0°",
+    "count": 1
+  },
+  {
+    "value": "150.1°",
+    "count": 1
+  },
+  {
+    "value": "150.2°",
+    "count": 1
+  },
+  {
+    "value": "150.37 ly",
+    "count": 1
+  },
+  {
+    "value": "150.5°",
+    "count": 1
+  },
+  {
+    "value": "150.58 ly",
+    "count": 1
+  },
+  {
+    "value": "150.72 ly",
+    "count": 1
+  },
+  {
+    "value": "1503.968 days",
+    "count": 1
+  },
+  {
+    "value": "1505.312 days",
+    "count": 1
+  },
+  {
+    "value": "151,400 km",
+    "count": 1
+  },
+  {
+    "value": "151,500 km",
+    "count": 1
+  },
+  {
+    "value": "151.1°",
+    "count": 1
+  },
+  {
+    "value": "151.6°",
+    "count": 1
+  },
+  {
+    "value": "151.7°",
+    "count": 1
+  },
+  {
+    "value": "151.8°",
+    "count": 1
+  },
+  {
+    "value": "1512.384 days",
+    "count": 1
+  },
+  {
+    "value": "152.5°",
+    "count": 1
+  },
+  {
+    "value": "1528.037 days",
+    "count": 1
+  },
+  {
+    "value": "153.0°",
+    "count": 1
+  },
+  {
+    "value": "153.2°",
+    "count": 1
+  },
+  {
+    "value": "153.3°",
+    "count": 1
+  },
+  {
+    "value": "153.63 ly",
+    "count": 1
+  },
+  {
+    "value": "153.9°",
+    "count": 1
+  },
+  {
+    "value": "154.0°",
+    "count": 1
+  },
+  {
+    "value": "154.2°",
+    "count": 1
+  },
+  {
+    "value": "154.28 ly",
+    "count": 1
+  },
+  {
+    "value": "154.6°",
+    "count": 1
+  },
+  {
+    "value": "154.65 ly",
+    "count": 1
+  },
+  {
+    "value": "155.4°",
+    "count": 1
+  },
+  {
+    "value": "155.5°",
+    "count": 1
+  },
+  {
+    "value": "155.6°",
+    "count": 1
+  },
+  {
+    "value": "155.61 ly",
+    "count": 1
+  },
+  {
+    "value": "155.7°",
+    "count": 1
+  },
+  {
+    "value": "155.8°",
+    "count": 1
+  },
+  {
+    "value": "1554.399 days",
+    "count": 1
+  },
+  {
+    "value": "156.0°",
+    "count": 1
+  },
+  {
+    "value": "157.0°",
+    "count": 1
+  },
+  {
+    "value": "157.03 ly",
+    "count": 1
+  },
+  {
+    "value": "157.1°",
+    "count": 1
+  },
+  {
+    "value": "157.4°",
+    "count": 1
+  },
+  {
+    "value": "157.5°",
+    "count": 1
+  },
+  {
+    "value": "157.72 ly",
+    "count": 1
+  },
+  {
+    "value": "157.8°",
+    "count": 1
+  },
+  {
+    "value": "1574.254 days",
+    "count": 1
+  },
+  {
+    "value": "158.0°",
+    "count": 1
+  },
+  {
+    "value": "158.2°",
+    "count": 1
+  },
+  {
+    "value": "158.9°",
+    "count": 1
+  },
+  {
+    "value": "159.18 ly",
+    "count": 1
+  },
+  {
+    "value": "159.3°",
+    "count": 1
+  },
+  {
+    "value": "159.4°",
+    "count": 1
+  },
+  {
+    "value": "159.41 ly",
+    "count": 1
+  },
+  {
+    "value": "159.5°",
+    "count": 1
+  },
+  {
+    "value": "159.6°",
+    "count": 1
+  },
+  {
+    "value": "159.7°",
+    "count": 1
+  },
+  {
+    "value": "159.8°",
+    "count": 1
+  },
+  {
+    "value": "159.80 ly",
+    "count": 1
+  },
+  {
+    "value": "16",
+    "count": 1
+  },
+  {
+    "value": "16 h 6 m",
+    "count": 1
+  },
+  {
+    "value": "16 Mly",
+    "count": 1
+  },
+  {
+    "value": "16,050,700 km",
+    "count": 1
+  },
+  {
+    "value": "16,075,600 km",
+    "count": 1
+  },
+  {
+    "value": "16,186,200 km",
+    "count": 1
+  },
+  {
+    "value": "16,221,000 km",
+    "count": 1
+  },
+  {
+    "value": "16,267,000 km",
+    "count": 1
+  },
+  {
+    "value": "16,328,500 km",
+    "count": 1
+  },
+  {
+    "value": "16,329,200 km",
+    "count": 1
+  },
+  {
+    "value": "16,560,300 km",
+    "count": 1
+  },
+  {
+    "value": "16,590,500 km",
+    "count": 1
+  },
+  {
+    "value": "16,729,200 km",
+    "count": 1
+  },
+  {
+    "value": "16,853,000 km",
+    "count": 1
+  },
+  {
+    "value": "16,875,100 km",
+    "count": 1
+  },
+  {
+    "value": "16,963,400 km",
+    "count": 1
+  },
+  {
+    "value": "16.26 ly",
+    "count": 1
+  },
+  {
+    "value": "16.69 days",
+    "count": 1
+  },
+  {
+    "value": "16.73 ly",
+    "count": 1
+  },
+  {
+    "value": "160.2°",
+    "count": 1
+  },
+  {
+    "value": "160.35 ly",
+    "count": 1
+  },
+  {
+    "value": "160.4°",
+    "count": 1
+  },
+  {
+    "value": "160.59 ly",
+    "count": 1
+  },
+  {
+    "value": "160.6°",
+    "count": 1
+  },
+  {
+    "value": "160.9°",
+    "count": 1
+  },
+  {
+    "value": "1605.280 days",
+    "count": 1
+  },
+  {
+    "value": "1605.887 days",
+    "count": 1
+  },
+  {
+    "value": "1606.68 ly",
+    "count": 1
+  },
+  {
+    "value": "161.1°",
+    "count": 1
+  },
+  {
+    "value": "161.23 ly",
+    "count": 1
+  },
+  {
+    "value": "161.3°",
+    "count": 1
+  },
+  {
+    "value": "161.7°",
+    "count": 1
+  },
+  {
+    "value": "161.78 ly",
+    "count": 1
+  },
+  {
+    "value": "162.1°",
+    "count": 1
+  },
+  {
+    "value": "162.5°",
+    "count": 1
+  },
+  {
+    "value": "162.8°",
+    "count": 1
+  },
+  {
+    "value": "162.83 ly",
+    "count": 1
+  },
+  {
+    "value": "1625.293 days",
+    "count": 1
+  },
+  {
+    "value": "1625.900 days",
+    "count": 1
+  },
+  {
+    "value": "163,000 ly",
+    "count": 1
+  },
+  {
+    "value": "163.16 ly",
+    "count": 1
+  },
+  {
+    "value": "163.3°",
+    "count": 1
+  },
+  {
+    "value": "163.73 ly",
+    "count": 1
+  },
+  {
+    "value": "163.8°",
+    "count": 1
+  },
+  {
+    "value": "1638.110 days",
+    "count": 1
+  },
+  {
+    "value": "164.0°",
+    "count": 1
+  },
+  {
+    "value": "164.06 ly",
+    "count": 1
+  },
+  {
+    "value": "164.1°",
+    "count": 1
+  },
+  {
+    "value": "164.3°",
+    "count": 1
+  },
+  {
+    "value": "164.4°",
+    "count": 1
+  },
+  {
+    "value": "164.8 years",
+    "count": 1
+  },
+  {
+    "value": "164.98 ly",
+    "count": 1
+  },
+  {
+    "value": "165.06 ly",
+    "count": 1
+  },
+  {
+    "value": "165.3°",
+    "count": 1
+  },
+  {
+    "value": "165.56 ly",
+    "count": 1
+  },
+  {
+    "value": "165.6°",
+    "count": 1
+  },
+  {
+    "value": "165.64 ly",
+    "count": 1
+  },
+  {
+    "value": "1655.000 days",
+    "count": 1
+  },
+  {
+    "value": "166.3°",
+    "count": 1
+  },
+  {
+    "value": "166.32 ly",
+    "count": 1
+  },
+  {
+    "value": "166.4°",
+    "count": 1
+  },
+  {
+    "value": "166.5°",
+    "count": 1
+  },
+  {
+    "value": "1665",
+    "count": 1
+  },
+  {
+    "value": "167,500 km",
+    "count": 1
+  },
+  {
+    "value": "167.4°",
+    "count": 1
+  },
+  {
+    "value": "167.7°",
+    "count": 1
+  },
+  {
+    "value": "168.0°",
+    "count": 1
+  },
+  {
+    "value": "168.1°",
+    "count": 1
+  },
+  {
+    "value": "168.9°",
+    "count": 1
+  },
+  {
+    "value": "1680.641 days",
+    "count": 1
+  },
+  {
+    "value": "169.0°",
+    "count": 1
+  },
+  {
+    "value": "169.3°",
+    "count": 1
+  },
+  {
+    "value": "169.43 ly",
+    "count": 1
+  },
+  {
+    "value": "169.70 ly",
+    "count": 1
+  },
+  {
+    "value": "169.9°",
+    "count": 1
+  },
+  {
+    "value": "17 h 14 m, retrograde",
+    "count": 1
+  },
+  {
+    "value": "17 Mly",
+    "count": 1
+  },
+  {
+    "value": "17,005,300 km",
+    "count": 1
+  },
+  {
+    "value": "17,027,300 km",
+    "count": 1
+  },
+  {
+    "value": "17,039,500 km",
+    "count": 1
+  },
+  {
+    "value": "17,048,900 km",
+    "count": 1
+  },
+  {
+    "value": "17,063,900 km",
+    "count": 1
+  },
+  {
+    "value": "17,077,400 km",
+    "count": 1
+  },
+  {
+    "value": "17,090 ly",
+    "count": 1
+  },
+  {
+    "value": "17,094,200 km",
+    "count": 1
+  },
+  {
+    "value": "17,181,100 km",
+    "count": 1
+  },
+  {
+    "value": "17,206,000 km",
+    "count": 1
+  },
+  {
+    "value": "17,261,000 km",
+    "count": 1
+  },
+  {
+    "value": "17,353,900 km",
+    "count": 1
+  },
+  {
+    "value": "17,381,700 km",
+    "count": 1
+  },
+  {
+    "value": "17,385,300 km",
+    "count": 1
+  },
+  {
+    "value": "17,394,000 km",
+    "count": 1
+  },
+  {
+    "value": "17,434,400 km",
+    "count": 1
+  },
+  {
+    "value": "17,485,100 km",
+    "count": 1
+  },
+  {
+    "value": "17,493,700 km",
+    "count": 1
+  },
+  {
+    "value": "17,496,000 km",
+    "count": 1
+  },
+  {
+    "value": "17,497,100 km",
+    "count": 1
+  },
+  {
+    "value": "17,506,900 km",
+    "count": 1
+  },
+  {
+    "value": "17,519,800 km",
+    "count": 1
+  },
+  {
+    "value": "17,590,300 km",
+    "count": 1
+  },
+  {
+    "value": "17,600 ly",
+    "count": 1
+  },
+  {
+    "value": "17,623,400 km",
+    "count": 1
+  },
+  {
+    "value": "17,646,400 km",
+    "count": 1
+  },
+  {
+    "value": "17,709,900 km",
+    "count": 1
+  },
+  {
+    "value": "17,726,700 km",
+    "count": 1
+  },
+  {
+    "value": "17,739,100 km",
+    "count": 1
+  },
+  {
+    "value": "17,751,000 km",
+    "count": 1
+  },
+  {
+    "value": "17,755,400 km",
+    "count": 1
+  },
+  {
+    "value": "17,764,600 km",
+    "count": 1
+  },
+  {
+    "value": "17,777,900 km",
+    "count": 1
+  },
+  {
+    "value": "17,800 ly",
+    "count": 1
+  },
+  {
+    "value": "17,852,800 km",
+    "count": 1
+  },
+  {
+    "value": "17,869,000 km",
+    "count": 1
+  },
+  {
+    "value": "17,881,100 km",
+    "count": 1
+  },
+  {
+    "value": "17,951,900 km",
+    "count": 1
+  },
+  {
+    "value": "17,960,500 km",
+    "count": 1
+  },
+  {
+    "value": "17,997,300 km",
+    "count": 1
+  },
+  {
+    "value": "170 km",
+    "count": 1
+  },
+  {
+    "value": "170.1°",
+    "count": 1
+  },
+  {
+    "value": "170.3°",
+    "count": 1
+  },
+  {
+    "value": "170.4°",
+    "count": 1
+  },
+  {
+    "value": "170.41 ly",
+    "count": 1
+  },
+  {
+    "value": "170.5°",
+    "count": 1
+  },
+  {
+    "value": "170.9°",
+    "count": 1
+  },
+  {
+    "value": "171.1°",
+    "count": 1
+  },
+  {
+    "value": "171.12 ly",
+    "count": 1
+  },
+  {
+    "value": "171.57 ly",
+    "count": 1
+  },
+  {
+    "value": "171.6°",
+    "count": 1
+  },
+  {
+    "value": "171.7°",
+    "count": 1
+  },
+  {
+    "value": "171.8°",
+    "count": 1
+  },
+  {
+    "value": "172.0°",
+    "count": 1
+  },
+  {
+    "value": "172.1°",
+    "count": 1
+  },
+  {
+    "value": "172.11 ly",
+    "count": 1
+  },
+  {
+    "value": "172.6°",
+    "count": 1
+  },
+  {
+    "value": "1725.69 ly",
+    "count": 1
+  },
+  {
+    "value": "173.0°",
+    "count": 1
+  },
+  {
+    "value": "173.1°",
+    "count": 1
+  },
+  {
+    "value": "173.12 ly",
+    "count": 1
+  },
+  {
+    "value": "173.3°",
+    "count": 1
+  },
+  {
+    "value": "173.86 ly",
+    "count": 1
+  },
+  {
+    "value": "174.0°",
+    "count": 1
+  },
+  {
+    "value": "174.1°",
+    "count": 1
+  },
+  {
+    "value": "174.4°",
+    "count": 1
+  },
+  {
+    "value": "174.5°",
+    "count": 1
+  },
+  {
+    "value": "174.8°",
+    "count": 1
+  },
+  {
+    "value": "174.9°",
+    "count": 1
+  },
+  {
+    "value": "1745",
+    "count": 1
+  },
+  {
+    "value": "175.0°",
+    "count": 1
+  },
+  {
+    "value": "175.2°",
+    "count": 1
+  },
+  {
+    "value": "175.5°",
+    "count": 1
+  },
+  {
+    "value": "175.6°",
+    "count": 1
+  },
+  {
+    "value": "175.7°",
+    "count": 1
+  },
+  {
+    "value": "176.97 ly",
+    "count": 1
+  },
+  {
+    "value": "1764",
+    "count": 1
+  },
+  {
+    "value": "177.16 ly",
+    "count": 1
+  },
+  {
+    "value": "177.2°",
+    "count": 1
+  },
+  {
+    "value": "177.3°",
+    "count": 1
+  },
+  {
+    "value": "177.4°",
+    "count": 1
+  },
+  {
+    "value": "177.7°",
+    "count": 1
+  },
+  {
+    "value": "177.84 ly",
+    "count": 1
+  },
+  {
+    "value": "1779",
+    "count": 1
+  },
+  {
+    "value": "178.62 ly",
+    "count": 1
+  },
+  {
+    "value": "178.72 ly",
+    "count": 1
+  },
+  {
+    "value": "178.82 ly",
+    "count": 1
+  },
+  {
+    "value": "1781",
+    "count": 1
+  },
+  {
+    "value": "1786",
+    "count": 1
+  },
+  {
+    "value": "179.11 ly",
+    "count": 1
+  },
+  {
+    "value": "18,056,800 km",
+    "count": 1
+  },
+  {
+    "value": "18,067,700 km",
+    "count": 1
+  },
+  {
+    "value": "18,095,400 km",
+    "count": 1
+  },
+  {
+    "value": "18,107,300 km",
+    "count": 1
+  },
+  {
+    "value": "18,150,500 km",
+    "count": 1
+  },
+  {
+    "value": "18,205,600 km",
+    "count": 1
+  },
+  {
+    "value": "18,210,700 km",
+    "count": 1
+  },
+  {
+    "value": "18,216,600 km",
+    "count": 1
+  },
+  {
+    "value": "18,236,400 km",
+    "count": 1
+  },
+  {
+    "value": "18,238,300 km",
+    "count": 1
+  },
+  {
+    "value": "18,240,700 km",
+    "count": 1
+  },
+  {
+    "value": "18,241,300 km",
+    "count": 1
+  },
+  {
+    "value": "18,254,500 km",
+    "count": 1
+  },
+  {
+    "value": "18,269,700 km",
+    "count": 1
+  },
+  {
+    "value": "18,340,900 km",
+    "count": 1
+  },
+  {
+    "value": "18,351,800 km",
+    "count": 1
+  },
+  {
+    "value": "18,380,000 km",
+    "count": 1
+  },
+  {
+    "value": "18,391,000 km",
+    "count": 1
+  },
+  {
+    "value": "18,446,800 km",
+    "count": 1
+  },
+  {
+    "value": "18,453,700 km",
+    "count": 1
+  },
+  {
+    "value": "18,482,600 km",
+    "count": 1
+  },
+  {
+    "value": "18,502,500 km",
+    "count": 1
+  },
+  {
+    "value": "18,545,000 km",
+    "count": 1
+  },
+  {
+    "value": "18,557,800 km",
+    "count": 1
+  },
+  {
+    "value": "18,572,400 km",
+    "count": 1
+  },
+  {
+    "value": "18,577,500 km",
+    "count": 1
+  },
+  {
+    "value": "18,588,200 km",
+    "count": 1
+  },
+  {
+    "value": "18,619,300 km",
+    "count": 1
+  },
+  {
+    "value": "18,690,100 km",
+    "count": 1
+  },
+  {
+    "value": "18,696,100 km",
+    "count": 1
+  },
+  {
+    "value": "18,746,300 km",
+    "count": 1
+  },
+  {
+    "value": "18,783,700 km",
+    "count": 1
+  },
+  {
+    "value": "18,862,100 km",
+    "count": 1
+  },
+  {
+    "value": "18,892,100 km",
+    "count": 1
+  },
+  {
+    "value": "18,935,700 km",
+    "count": 1
+  },
+  {
+    "value": "18,979,900 km",
+    "count": 1
+  },
+  {
+    "value": "18.5 km",
+    "count": 1
+  },
+  {
+    "value": "18.77 ly",
+    "count": 1
+  },
+  {
+    "value": "181,400 km",
+    "count": 1
+  },
+  {
+    "value": "181.20 ly",
+    "count": 1
+  },
+  {
+    "value": "181.80 ly",
+    "count": 1
+  },
+  {
+    "value": "183.54 ly",
+    "count": 1
+  },
+  {
+    "value": "1832.34 ly",
+    "count": 1
+  },
+  {
+    "value": "185,539 km",
+    "count": 1
+  },
+  {
+    "value": "185.11 ly",
+    "count": 1
+  },
+  {
+    "value": "186.48 ly",
+    "count": 1
+  },
+  {
+    "value": "186.91 ly",
+    "count": 1
+  },
+  {
+    "value": "187.45 ly",
+    "count": 1
+  },
+  {
+    "value": "1879.000 days",
+    "count": 1
+  },
+  {
+    "value": "188.31 ly",
+    "count": 1
+  },
+  {
+    "value": "188.75 ly",
+    "count": 1
+  },
+  {
+    "value": "189.41 ly",
+    "count": 1
+  },
+  {
+    "value": "19,090,100 km",
+    "count": 1
+  },
+  {
+    "value": "19,136,600 km",
+    "count": 1
+  },
+  {
+    "value": "19,170,700 km",
+    "count": 1
+  },
+  {
+    "value": "19,205,700 km",
+    "count": 1
+  },
+  {
+    "value": "19,250,600 km",
+    "count": 1
+  },
+  {
+    "value": "19,261,900 km",
+    "count": 1
+  },
+  {
+    "value": "19,268,100 km",
+    "count": 1
+  },
+  {
+    "value": "19,273,500 km",
+    "count": 1
+  },
+  {
+    "value": "19,285,000 km",
+    "count": 1
+  },
+  {
+    "value": "19,292,400 km",
+    "count": 1
+  },
+  {
+    "value": "19,391,900 km",
+    "count": 1
+  },
+  {
+    "value": "19,443,000 km",
+    "count": 1
+  },
+  {
+    "value": "19,515,400 km",
+    "count": 1
+  },
+  {
+    "value": "19,517,000 km",
+    "count": 1
+  },
+  {
+    "value": "19,570,300 km",
+    "count": 1
+  },
+  {
+    "value": "19,591 km",
+    "count": 1
+  },
+  {
+    "value": "19,614,400 km",
+    "count": 1
+  },
+  {
+    "value": "19,693,700 km",
+    "count": 1
+  },
+  {
+    "value": "19,695,000 km",
+    "count": 1
+  },
+  {
+    "value": "19,699,000 km",
+    "count": 1
+  },
+  {
+    "value": "19,711,900 km",
+    "count": 1
+  },
+  {
+    "value": "19,801,000 km",
+    "count": 1
+  },
+  {
+    "value": "19,801,500 km",
+    "count": 1
+  },
+  {
+    "value": "19,820,100 km",
+    "count": 1
+  },
+  {
+    "value": "19,844,600 km",
+    "count": 1
+  },
+  {
+    "value": "19,881,000 km",
+    "count": 1
+  },
+  {
+    "value": "19,889,800 km",
+    "count": 1
+  },
+  {
+    "value": "19,894,300 km",
+    "count": 1
+  },
+  {
+    "value": "19,903,200 km",
+    "count": 1
+  },
+  {
+    "value": "19,953,300 km",
+    "count": 1
+  },
+  {
+    "value": "19,996,900 km",
+    "count": 1
+  },
+  {
+    "value": "19.35 ly",
+    "count": 1
+  },
+  {
+    "value": "19.42 ly",
+    "count": 1
+  },
+  {
+    "value": "19.52 ly",
+    "count": 1
+  },
+  {
+    "value": "19.71 ly",
+    "count": 1
+  },
+  {
+    "value": "190,900 km",
+    "count": 1
+  },
+  {
+    "value": "190.29 ly",
+    "count": 1
+  },
+  {
+    "value": "192.54 ly",
+    "count": 1
+  },
+  {
+    "value": "194,700 km",
+    "count": 1
+  },
+  {
+    "value": "1941.40 ly",
+    "count": 1
+  },
+  {
+    "value": "196.01 ly",
+    "count": 1
+  },
+  {
+    "value": "197.43 ly",
+    "count": 1
+  },
+  {
+    "value": "1974.000 days",
+    "count": 1
+  },
+  {
+    "value": "1976.70 ly",
+    "count": 1
+  },
+  {
+    "value": "198,100 km",
+    "count": 1
+  },
+  {
+    "value": "198.2 km",
+    "count": 1
+  },
+  {
+    "value": "198.39 ly",
+    "count": 1
+  },
+  {
+    "value": "1986",
+    "count": 1
+  },
+  {
+    "value": "1988.76 ly",
+    "count": 1
+  },
+  {
+    "value": "199.85 ly",
+    "count": 1
+  },
+  {
+    "value": "2",
+    "count": 1
+  },
+  {
+    "value": "2,030 ly",
+    "count": 1
+  },
+  {
+    "value": "2,150 ly",
+    "count": 1
+  },
+  {
+    "value": "2,300 ly",
+    "count": 1
+  },
+  {
+    "value": "2,410.3 km",
+    "count": 1
+  },
+  {
+    "value": "2,439.7 km",
+    "count": 1
+  },
+  {
+    "value": "2,500 ly",
+    "count": 1
+  },
+  {
+    "value": "2,570 ly",
+    "count": 1
+  },
+  {
+    "value": "2,574.7 km",
+    "count": 1
+  },
+  {
+    "value": "2,590 ly",
+    "count": 1
+  },
+  {
+    "value": "2,634.1 km",
+    "count": 1
+  },
+  {
+    "value": "2,700 ly",
+    "count": 1
+  },
+  {
+    "value": "2,800 ly",
+    "count": 1
+  },
+  {
+    "value": "2.0°",
+    "count": 1
+  },
+  {
+    "value": "2.00e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.00e-4 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.00e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.01e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.02e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.03e-3 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.04",
+    "count": 1
+  },
+  {
+    "value": "2.05",
+    "count": 1
+  },
+  {
+    "value": "2.05 Mly",
+    "count": 1
+  },
+  {
+    "value": "2.06",
+    "count": 1
+  },
+  {
+    "value": "2.06e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.07e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.08",
+    "count": 1
+  },
+  {
+    "value": "2.09",
+    "count": 1
+  },
+  {
+    "value": "2.09e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.09e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.09e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.10",
+    "count": 1
+  },
+  {
+    "value": "2.10e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.12e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.14",
+    "count": 1
+  },
+  {
+    "value": "2.15",
+    "count": 1
+  },
+  {
+    "value": "2.15e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.15e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.17e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.2 Mly",
+    "count": 1
+  },
+  {
+    "value": "2.20e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.22",
+    "count": 1
+  },
+  {
+    "value": "2.23e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.24e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.25",
+    "count": 1
+  },
+  {
+    "value": "2.25e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.26e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.28",
+    "count": 1
+  },
+  {
+    "value": "2.28e+4 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.3°",
+    "count": 1
+  },
+  {
+    "value": "2.30e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.33e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.34",
+    "count": 1
+  },
+  {
+    "value": "2.34e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.35",
+    "count": 1
+  },
+  {
+    "value": "2.35e-2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.36e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.38",
+    "count": 1
+  },
+  {
+    "value": "2.39e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.39e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.4 Mly",
+    "count": 1
+  },
+  {
+    "value": "2.40",
+    "count": 1
+  },
+  {
+    "value": "2.40e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.41",
+    "count": 1
+  },
+  {
+    "value": "2.43",
+    "count": 1
+  },
+  {
+    "value": "2.44",
+    "count": 1
+  },
+  {
+    "value": "2.44e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.45e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.45e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.47",
+    "count": 1
+  },
+  {
+    "value": "2.48",
+    "count": 1
+  },
+  {
+    "value": "2.48e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.48e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.49",
+    "count": 1
+  },
+  {
+    "value": "2.49 Mly",
+    "count": 1
+  },
+  {
+    "value": "2.49e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.49e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.50e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.51e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.52 days",
+    "count": 1
+  },
+  {
+    "value": "2.53 Mly",
+    "count": 1
+  },
+  {
+    "value": "2.53e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.54",
+    "count": 1
+  },
+  {
+    "value": "2.54 Mly",
+    "count": 1
+  },
+  {
+    "value": "2.54e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.54e+8 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.55e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.56e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.56e+6 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.60",
+    "count": 1
+  },
+  {
+    "value": "2.60e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.60e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.61",
+    "count": 1
+  },
+  {
+    "value": "2.61e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.63",
+    "count": 1
+  },
+  {
+    "value": "2.64",
+    "count": 1
+  },
+  {
+    "value": "2.64e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.65e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.66",
+    "count": 1
+  },
+  {
+    "value": "2.67e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.68",
+    "count": 1
+  },
+  {
+    "value": "2.69",
+    "count": 1
+  },
+  {
+    "value": "2.69 Mly",
+    "count": 1
+  },
+  {
+    "value": "2.69e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.7°",
+    "count": 1
+  },
+  {
+    "value": "2.70",
+    "count": 1
+  },
+  {
+    "value": "2.70e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.73 Mly",
+    "count": 1
+  },
+  {
+    "value": "2.73e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.74",
+    "count": 1
+  },
+  {
+    "value": "2.74 days",
+    "count": 1
+  },
+  {
+    "value": "2.75e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.76",
+    "count": 1
+  },
+  {
+    "value": "2.76e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.76e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.77e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.78e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.78e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.81",
+    "count": 1
+  },
+  {
+    "value": "2.82e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.82e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.84e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.86",
+    "count": 1
+  },
+  {
+    "value": "2.86e-2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.87",
+    "count": 1
+  },
+  {
+    "value": "2.89e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.92e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.92e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.92e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.93",
+    "count": 1
+  },
+  {
+    "value": "2.93e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.94",
+    "count": 1
+  },
+  {
+    "value": "2.95",
+    "count": 1
+  },
+  {
+    "value": "2.95e-3 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.96e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "2.98",
+    "count": 1
+  },
+  {
+    "value": "20,029,200 km",
+    "count": 1
+  },
+  {
+    "value": "20,042,400 km",
+    "count": 1
+  },
+  {
+    "value": "20,064,000 km",
+    "count": 1
+  },
+  {
+    "value": "20,174,600 km",
+    "count": 1
+  },
+  {
+    "value": "20,185,100 km",
+    "count": 1
+  },
+  {
+    "value": "20,287,400 km",
+    "count": 1
+  },
+  {
+    "value": "20,290,700 km",
+    "count": 1
+  },
+  {
+    "value": "20,330,500 km",
+    "count": 1
+  },
+  {
+    "value": "20,332,800 km",
+    "count": 1
+  },
+  {
+    "value": "20,337,800 km",
+    "count": 1
+  },
+  {
+    "value": "20,359,700 km",
+    "count": 1
+  },
+  {
+    "value": "20,421,400 km",
+    "count": 1
+  },
+  {
+    "value": "20,454,400 km",
+    "count": 1
+  },
+  {
+    "value": "20,513,800 km",
+    "count": 1
+  },
+  {
+    "value": "20,536,100 km",
+    "count": 1
+  },
+  {
+    "value": "20,591,500 km",
+    "count": 1
+  },
+  {
+    "value": "20,618,300 km",
+    "count": 1
+  },
+  {
+    "value": "20,664,200 km",
+    "count": 1
+  },
+  {
+    "value": "20,664,400 km",
+    "count": 1
+  },
+  {
+    "value": "20,700,300 km",
+    "count": 1
+  },
+  {
+    "value": "20,703,700 km",
+    "count": 1
+  },
+  {
+    "value": "20,729,200 km",
+    "count": 1
+  },
+  {
+    "value": "20,763,400 km",
+    "count": 1
+  },
+  {
+    "value": "20,763,700 km",
+    "count": 1
+  },
+  {
+    "value": "20,776,600 km",
+    "count": 1
+  },
+  {
+    "value": "20,786,900 km",
+    "count": 1
+  },
+  {
+    "value": "20,796,700 km",
+    "count": 1
+  },
+  {
+    "value": "20,803,900 km",
+    "count": 1
+  },
+  {
+    "value": "20,815,800 km",
+    "count": 1
+  },
+  {
+    "value": "20,822,900 km",
+    "count": 1
+  },
+  {
+    "value": "20,824,500 km",
+    "count": 1
+  },
+  {
+    "value": "20,877,500 km",
+    "count": 1
+  },
+  {
+    "value": "20,887,500 km",
+    "count": 1
+  },
+  {
+    "value": "20,895,000 km",
+    "count": 1
+  },
+  {
+    "value": "20,897,800 km",
+    "count": 1
+  },
+  {
+    "value": "20,900 ly",
+    "count": 1
+  },
+  {
+    "value": "20,911,400 km",
+    "count": 1
+  },
+  {
+    "value": "20,926,600 km",
+    "count": 1
+  },
+  {
+    "value": "20,931,100 km",
+    "count": 1
+  },
+  {
+    "value": "20,936,500 km",
+    "count": 1
+  },
+  {
+    "value": "20,947,500 km",
+    "count": 1
+  },
+  {
+    "value": "20,954,700 km",
+    "count": 1
+  },
+  {
+    "value": "20,959,300 km",
+    "count": 1
+  },
+  {
+    "value": "20,960,400 km",
+    "count": 1
+  },
+  {
+    "value": "20,964,500 km",
+    "count": 1
+  },
+  {
+    "value": "20,972,300 km",
+    "count": 1
+  },
+  {
+    "value": "20,972,700 km",
+    "count": 1
+  },
+  {
+    "value": "20,978,900 km",
+    "count": 1
+  },
+  {
+    "value": "20,986,900 km",
+    "count": 1
+  },
+  {
+    "value": "20,992,900 km",
+    "count": 1
+  },
+  {
+    "value": "20.160 days",
+    "count": 1
+  },
+  {
+    "value": "200,000 ly",
+    "count": 1
+  },
+  {
+    "value": "2019 (EHT)",
+    "count": 1
+  },
+  {
+    "value": "202.33 ly",
+    "count": 1
+  },
+  {
+    "value": "202.58 ly",
+    "count": 1
+  },
+  {
+    "value": "2022 (EHT)",
+    "count": 1
+  },
+  {
+    "value": "203.34 ly",
+    "count": 1
+  },
+  {
+    "value": "204.36 ly",
+    "count": 1
+  },
+  {
+    "value": "2061",
+    "count": 1
+  },
+  {
+    "value": "207.74 ly",
+    "count": 1
+  },
+  {
+    "value": "208 km",
+    "count": 1
+  },
+  {
+    "value": "21 Mly",
+    "count": 1
+  },
+  {
+    "value": "21,015,100 km",
+    "count": 1
+  },
+  {
+    "value": "21,029,500 km",
+    "count": 1
+  },
+  {
+    "value": "21,065,100 km",
+    "count": 1
+  },
+  {
+    "value": "21,075,800 km",
+    "count": 1
+  },
+  {
+    "value": "21,103,600 km",
+    "count": 1
+  },
+  {
+    "value": "21,141,800 km",
+    "count": 1
+  },
+  {
+    "value": "21,191,100 km",
+    "count": 1
+  },
+  {
+    "value": "21,253,300 km",
+    "count": 1
+  },
+  {
+    "value": "21,264,400 km",
+    "count": 1
+  },
+  {
+    "value": "21,286,400 km",
+    "count": 1
+  },
+  {
+    "value": "21,327,600 km",
+    "count": 1
+  },
+  {
+    "value": "21,353,100 km",
+    "count": 1
+  },
+  {
+    "value": "21,364,900 km",
+    "count": 1
+  },
+  {
+    "value": "21,397,400 km",
+    "count": 1
+  },
+  {
+    "value": "21,447,400 km",
+    "count": 1
+  },
+  {
+    "value": "21,489,800 km",
+    "count": 1
+  },
+  {
+    "value": "21,621,900 km",
+    "count": 1
+  },
+  {
+    "value": "21,721,200 km",
+    "count": 1
+  },
+  {
+    "value": "21,764,200 km",
+    "count": 1
+  },
+  {
+    "value": "21,766,500 km",
+    "count": 1
+  },
+  {
+    "value": "21,790,700 km",
+    "count": 1
+  },
+  {
+    "value": "21,799,600 km",
+    "count": 1
+  },
+  {
+    "value": "21,802,300 km",
+    "count": 1
+  },
+  {
+    "value": "21,837,000 km",
+    "count": 1
+  },
+  {
+    "value": "21,865,900 km",
+    "count": 1
+  },
+  {
+    "value": "21,884,100 km",
+    "count": 1
+  },
+  {
+    "value": "21,955,100 km",
+    "count": 1
+  },
+  {
+    "value": "21,967,200 km",
+    "count": 1
+  },
+  {
+    "value": "21,993,700 km",
+    "count": 1
+  },
+  {
+    "value": "21,993,800 km",
+    "count": 1
+  },
+  {
+    "value": "21,998,400 km",
+    "count": 1
+  },
+  {
+    "value": "21.277 days",
+    "count": 1
+  },
+  {
+    "value": "21.5 km",
+    "count": 1
+  },
+  {
+    "value": "2104.23 ly",
+    "count": 1
+  },
+  {
+    "value": "211.10 ly",
+    "count": 1
+  },
+  {
+    "value": "212,300 km",
+    "count": 1
+  },
+  {
+    "value": "2131.74 ly",
+    "count": 1
+  },
+  {
+    "value": "214.01 ly",
+    "count": 1
+  },
+  {
+    "value": "214.29 ly",
+    "count": 1
+  },
+  {
+    "value": "214.43 ly",
+    "count": 1
+  },
+  {
+    "value": "215.43 ly",
+    "count": 1
+  },
+  {
+    "value": "22,032,100 km",
+    "count": 1
+  },
+  {
+    "value": "22,137,400 km",
+    "count": 1
+  },
+  {
+    "value": "22,200 ly",
+    "count": 1
+  },
+  {
+    "value": "22,230,600 km",
+    "count": 1
+  },
+  {
+    "value": "22,239,900 km",
+    "count": 1
+  },
+  {
+    "value": "22,259,400 km",
+    "count": 1
+  },
+  {
+    "value": "22,269,700 km",
+    "count": 1
+  },
+  {
+    "value": "22,301,400 km",
+    "count": 1
+  },
+  {
+    "value": "22,330,800 km",
+    "count": 1
+  },
+  {
+    "value": "22,345,000 km",
+    "count": 1
+  },
+  {
+    "value": "22,384,200 km",
+    "count": 1
+  },
+  {
+    "value": "22,399,400 km",
+    "count": 1
+  },
+  {
+    "value": "22,435,600 km",
+    "count": 1
+  },
+  {
+    "value": "22,457,300 km",
+    "count": 1
+  },
+  {
+    "value": "22,528,000 km",
+    "count": 1
+  },
+  {
+    "value": "22,563,900 km",
+    "count": 1
+  },
+  {
+    "value": "22,600,200 km",
+    "count": 1
+  },
+  {
+    "value": "22,719,300 km",
+    "count": 1
+  },
+  {
+    "value": "22,722,700 km",
+    "count": 1
+  },
+  {
+    "value": "22,744,700 km",
+    "count": 1
+  },
+  {
+    "value": "22,748,000 km",
+    "count": 1
+  },
+  {
+    "value": "22,760,600 km",
+    "count": 1
+  },
+  {
+    "value": "22,793,400 km",
+    "count": 1
+  },
+  {
+    "value": "22,806,200 km",
+    "count": 1
+  },
+  {
+    "value": "22,819,600 km",
+    "count": 1
+  },
+  {
+    "value": "22,840,800 km",
+    "count": 1
+  },
+  {
+    "value": "22,842,700 km",
+    "count": 1
+  },
+  {
+    "value": "22,870,400 km",
+    "count": 1
+  },
+  {
+    "value": "22,882,400 km",
+    "count": 1
+  },
+  {
+    "value": "22,894,500 km",
+    "count": 1
+  },
+  {
+    "value": "22,903,400 km",
+    "count": 1
+  },
+  {
+    "value": "22,919,200 km",
+    "count": 1
+  },
+  {
+    "value": "22,922,300 km",
+    "count": 1
+  },
+  {
+    "value": "22,922,500 km",
+    "count": 1
+  },
+  {
+    "value": "22,923,800 km",
+    "count": 1
+  },
+  {
+    "value": "22,926,300 km",
+    "count": 1
+  },
+  {
+    "value": "22,949,600 km",
+    "count": 1
+  },
+  {
+    "value": "22,955,600 km",
+    "count": 1
+  },
+  {
+    "value": "22,976,300 km",
+    "count": 1
+  },
+  {
+    "value": "22,991,300 km",
+    "count": 1
+  },
+  {
+    "value": "221,900 km",
+    "count": 1
+  },
+  {
+    "value": "2215.000 days",
+    "count": 1
+  },
+  {
+    "value": "2218.75 ly",
+    "count": 1
+  },
+  {
+    "value": "225 days",
+    "count": 1
+  },
+  {
+    "value": "225.25 ly",
+    "count": 1
+  },
+  {
+    "value": "227.76 ly",
+    "count": 1
+  },
+  {
+    "value": "228.24 ly",
+    "count": 1
+  },
+  {
+    "value": "229.85 ly",
+    "count": 1
+  },
+  {
+    "value": "23 h 56 m",
+    "count": 1
+  },
+  {
+    "value": "23 Mly",
+    "count": 1
+  },
+  {
+    "value": "23,007,800 km",
+    "count": 1
+  },
+  {
+    "value": "23,017,100 km",
+    "count": 1
+  },
+  {
+    "value": "23,019,700 km",
+    "count": 1
+  },
+  {
+    "value": "23,027,200 km",
+    "count": 1
+  },
+  {
+    "value": "23,030,300 km",
+    "count": 1
+  },
+  {
+    "value": "23,044,400 km",
+    "count": 1
+  },
+  {
+    "value": "23,047,800 km",
+    "count": 1
+  },
+  {
+    "value": "23,051,300 km",
+    "count": 1
+  },
+  {
+    "value": "23,059,400 km",
+    "count": 1
+  },
+  {
+    "value": "23,062,400 km",
+    "count": 1
+  },
+  {
+    "value": "23,073,400 km",
+    "count": 1
+  },
+  {
+    "value": "23,093,200 km",
+    "count": 1
+  },
+  {
+    "value": "23,103,400 km",
+    "count": 1
+  },
+  {
+    "value": "23,113,900 km",
+    "count": 1
+  },
+  {
+    "value": "23,120,800 km",
+    "count": 1
+  },
+  {
+    "value": "23,139,200 km",
+    "count": 1
+  },
+  {
+    "value": "23,139,500 km",
+    "count": 1
+  },
+  {
+    "value": "23,146,700 km",
+    "count": 1
+  },
+  {
+    "value": "23,153,100 km",
+    "count": 1
+  },
+  {
+    "value": "23,160,900 km",
+    "count": 1
+  },
+  {
+    "value": "23,170,300 km",
+    "count": 1
+  },
+  {
+    "value": "23,185,600 km",
+    "count": 1
+  },
+  {
+    "value": "23,192,400 km",
+    "count": 1
+  },
+  {
+    "value": "23,195,100 km",
+    "count": 1
+  },
+  {
+    "value": "23,202,000 km",
+    "count": 1
+  },
+  {
+    "value": "23,238,700 km",
+    "count": 1
+  },
+  {
+    "value": "23,251,200 km",
+    "count": 1
+  },
+  {
+    "value": "23,265,200 km",
+    "count": 1
+  },
+  {
+    "value": "23,269,900 km",
+    "count": 1
+  },
+  {
+    "value": "23,270,500 km",
+    "count": 1
+  },
+  {
+    "value": "23,279,800 km",
+    "count": 1
+  },
+  {
+    "value": "23,298,000 km",
+    "count": 1
+  },
+  {
+    "value": "23,305,900 km",
+    "count": 1
+  },
+  {
+    "value": "23,338,200 km",
+    "count": 1
+  },
+  {
+    "value": "23,342,600 km",
+    "count": 1
+  },
+  {
+    "value": "23,384,400 km",
+    "count": 1
+  },
+  {
+    "value": "23,390,800 km",
+    "count": 1
+  },
+  {
+    "value": "23,400,200 km",
+    "count": 1
+  },
+  {
+    "value": "23,412,500 km",
+    "count": 1
+  },
+  {
+    "value": "23,414,600 km",
+    "count": 1
+  },
+  {
+    "value": "23,414,700 km",
+    "count": 1
+  },
+  {
+    "value": "23,431,500 km",
+    "count": 1
+  },
+  {
+    "value": "23,438,400 km",
+    "count": 1
+  },
+  {
+    "value": "23,462,100 km",
+    "count": 1
+  },
+  {
+    "value": "23,463,200 km",
+    "count": 1
+  },
+  {
+    "value": "23,464 km",
+    "count": 1
+  },
+  {
+    "value": "23,499,900 km",
+    "count": 1
+  },
+  {
+    "value": "23,507,700 km",
+    "count": 1
+  },
+  {
+    "value": "23,527,800 km",
+    "count": 1
+  },
+  {
+    "value": "23,538,700 km",
+    "count": 1
+  },
+  {
+    "value": "23,577,500 km",
+    "count": 1
+  },
+  {
+    "value": "23,581,000 km",
+    "count": 1
+  },
+  {
+    "value": "23,583,900 km",
+    "count": 1
+  },
+  {
+    "value": "23,640,100 km",
+    "count": 1
+  },
+  {
+    "value": "23,650,000 km",
+    "count": 1
+  },
+  {
+    "value": "23,677,900 km",
+    "count": 1
+  },
+  {
+    "value": "23,679,300 km",
+    "count": 1
+  },
+  {
+    "value": "23,739,600 km",
+    "count": 1
+  },
+  {
+    "value": "23,751,800 km",
+    "count": 1
+  },
+  {
+    "value": "23,773,100 km",
+    "count": 1
+  },
+  {
+    "value": "23,784,500 km",
+    "count": 1
+  },
+  {
+    "value": "23,785,200 km",
+    "count": 1
+  },
+  {
+    "value": "23,785,900 km",
+    "count": 1
+  },
+  {
+    "value": "23,789,400 km",
+    "count": 1
+  },
+  {
+    "value": "23,800,500 km",
+    "count": 1
+  },
+  {
+    "value": "23,824,000 km",
+    "count": 1
+  },
+  {
+    "value": "23,862,900 km",
+    "count": 1
+  },
+  {
+    "value": "23.4°",
+    "count": 1
+  },
+  {
+    "value": "23.42 ly",
+    "count": 1
+  },
+  {
+    "value": "23.8 Mly",
+    "count": 1
+  },
+  {
+    "value": "230.34 ly",
+    "count": 1
+  },
+  {
+    "value": "231.65 ly",
+    "count": 1
+  },
+  {
+    "value": "2329.69 ly",
+    "count": 1
+  },
+  {
+    "value": "234.98 ly",
+    "count": 1
+  },
+  {
+    "value": "235.8 km",
+    "count": 1
+  },
+  {
+    "value": "237,948 km",
+    "count": 1
+  },
+  {
+    "value": "239.052 days",
+    "count": 1
+  },
+  {
+    "value": "24 h 37 m",
+    "count": 1
+  },
+  {
+    "value": "24,087,800 km",
+    "count": 1
+  },
+  {
+    "value": "24,111,600 km",
+    "count": 1
+  },
+  {
+    "value": "24,145,800 km",
+    "count": 1
+  },
+  {
+    "value": "24,203,300 km",
+    "count": 1
+  },
+  {
+    "value": "24,262,400 km",
+    "count": 1
+  },
+  {
+    "value": "24,493,600 km",
+    "count": 1
+  },
+  {
+    "value": "24,500 ly",
+    "count": 1
+  },
+  {
+    "value": "24,622 km",
+    "count": 1
+  },
+  {
+    "value": "24,708,900 km",
+    "count": 1
+  },
+  {
+    "value": "24,936,800 km",
+    "count": 1
+  },
+  {
+    "value": "24.31 ly",
+    "count": 1
+  },
+  {
+    "value": "24.850 days",
+    "count": 1
+  },
+  {
+    "value": "240.326 days",
+    "count": 1
+  },
+  {
+    "value": "243 days, retrograde",
+    "count": 1
+  },
+  {
+    "value": "243.40 ly",
+    "count": 1
+  },
+  {
+    "value": "244.68 ly",
+    "count": 1
+  },
+  {
+    "value": "245.60 ly",
+    "count": 1
+  },
+  {
+    "value": "246.71 ly",
+    "count": 1
+  },
+  {
+    "value": "247.09 ly",
+    "count": 1
+  },
+  {
+    "value": "248 years",
+    "count": 1
+  },
+  {
+    "value": "248.615 days",
+    "count": 1
+  },
+  {
+    "value": "249.16 ly",
+    "count": 1
+  },
+  {
+    "value": "249.275 days",
+    "count": 1
+  },
+  {
+    "value": "249.74 ly",
+    "count": 1
+  },
+  {
+    "value": "249.909 days",
+    "count": 1
+  },
+  {
+    "value": "25,102,300 km",
+    "count": 1
+  },
+  {
+    "value": "25,207,100 km",
+    "count": 1
+  },
+  {
+    "value": "25,212,100 km",
+    "count": 1
+  },
+  {
+    "value": "25,315,300 km",
+    "count": 1
+  },
+  {
+    "value": "25,329,400 km",
+    "count": 1
+  },
+  {
+    "value": "25,362 km",
+    "count": 1
+  },
+  {
+    "value": "25,408,700 km",
+    "count": 1
+  },
+  {
+    "value": "25,583,500 km",
+    "count": 1
+  },
+  {
+    "value": "25,800 ly",
+    "count": 1
+  },
+  {
+    "value": "25,876,400 km",
+    "count": 1
+  },
+  {
+    "value": "25.05 ly",
+    "count": 1
+  },
+  {
+    "value": "25.13 ly",
+    "count": 1
+  },
+  {
+    "value": "25.51 ly",
+    "count": 1
+  },
+  {
+    "value": "250.12 ly",
+    "count": 1
+  },
+  {
+    "value": "251.232 days",
+    "count": 1
+  },
+  {
+    "value": "251.47 ly",
+    "count": 1
+  },
+  {
+    "value": "252.1 km",
+    "count": 1
+  },
+  {
+    "value": "252.44 ly",
+    "count": 1
+  },
+  {
+    "value": "253.23 ly",
+    "count": 1
+  },
+  {
+    "value": "253.82 ly",
+    "count": 1
+  },
+  {
+    "value": "254.81 ly",
+    "count": 1
+  },
+  {
+    "value": "258.24 ly",
+    "count": 1
+  },
+  {
+    "value": "258.503 days",
+    "count": 1
+  },
+  {
+    "value": "258.886 days",
+    "count": 1
+  },
+  {
+    "value": "259.06 ly",
+    "count": 1
+  },
+  {
+    "value": "259.087 days",
+    "count": 1
+  },
+  {
+    "value": "26,097,500 km",
+    "count": 1
+  },
+  {
+    "value": "26,439,500 km",
+    "count": 1
+  },
+  {
+    "value": "26,446,400 km",
+    "count": 1
+  },
+  {
+    "value": "26,657,400 km",
+    "count": 1
+  },
+  {
+    "value": "26,664,100 km",
+    "count": 1
+  },
+  {
+    "value": "26,700 ly",
+    "count": 1
+  },
+  {
+    "value": "26,796,900 km",
+    "count": 1
+  },
+  {
+    "value": "26.31 ly",
+    "count": 1
+  },
+  {
+    "value": "26.57 ly",
+    "count": 1
+  },
+  {
+    "value": "261.066 days",
+    "count": 1
+  },
+  {
+    "value": "261.34 ly",
+    "count": 1
+  },
+  {
+    "value": "263.24 ly",
+    "count": 1
+  },
+  {
+    "value": "263.88 ly",
+    "count": 1
+  },
+  {
+    "value": "264.31 ly",
+    "count": 1
+  },
+  {
+    "value": "265.38 ly",
+    "count": 1
+  },
+  {
+    "value": "266,000 km",
+    "count": 1
+  },
+  {
+    "value": "267.000 days",
+    "count": 1
+  },
+  {
+    "value": "27 Mly",
+    "count": 1
+  },
+  {
+    "value": "27,100 ly",
+    "count": 1
+  },
+  {
+    "value": "27,259,400 km",
+    "count": 1
+  },
+  {
+    "value": "27.3 days",
+    "count": 1
+  },
+  {
+    "value": "27.30 ly",
+    "count": 1
+  },
+  {
+    "value": "27.53 ly",
+    "count": 1
+  },
+  {
+    "value": "27.6°",
+    "count": 1
+  },
+  {
+    "value": "27.7°",
+    "count": 1
+  },
+  {
+    "value": "27.8°",
+    "count": 1
+  },
+  {
+    "value": "270+ known",
+    "count": 1
+  },
+  {
+    "value": "274.08 ly",
+    "count": 1
+  },
+  {
+    "value": "277.247 days",
+    "count": 1
+  },
+  {
+    "value": "2788.000 days",
+    "count": 1
+  },
+  {
+    "value": "279.48 ly",
+    "count": 1
+  },
+  {
+    "value": "279.96 ly",
+    "count": 1
+  },
+  {
+    "value": "28",
+    "count": 1
+  },
+  {
+    "value": "28,700 ly",
+    "count": 1
+  },
+  {
+    "value": "28.2°",
+    "count": 1
+  },
+  {
+    "value": "28.3°",
+    "count": 1
+  },
+  {
+    "value": "28.4°",
+    "count": 1
+  },
+  {
+    "value": "28.5°",
+    "count": 1
+  },
+  {
+    "value": "28.9°",
+    "count": 1
+  },
+  {
+    "value": "280.93 ly",
+    "count": 1
+  },
+  {
+    "value": "288.38 ly",
+    "count": 1
+  },
+  {
+    "value": "288.89 ly",
+    "count": 1
+  },
+  {
+    "value": "29 km",
+    "count": 1
+  },
+  {
+    "value": "29,400 ly",
+    "count": 1
+  },
+  {
+    "value": "29,700 ly",
+    "count": 1
+  },
+  {
+    "value": "29.1°",
+    "count": 1
+  },
+  {
+    "value": "29.46 years",
+    "count": 1
+  },
+  {
+    "value": "29.49 ly",
+    "count": 1
+  },
+  {
+    "value": "29.65 ly",
+    "count": 1
+  },
+  {
+    "value": "29.7-49.3 AU",
+    "count": 1
+  },
+  {
+    "value": "2919.000 days",
+    "count": 1
+  },
+  {
+    "value": "294,619 km",
+    "count": 1
+  },
+  {
+    "value": "294.90 ly",
+    "count": 1
+  },
+  {
+    "value": "296.24 ly",
+    "count": 1
+  },
+  {
+    "value": "297.32 ly",
+    "count": 1
+  },
+  {
+    "value": "298.68 ly",
+    "count": 1
+  },
+  {
+    "value": "298.95 ly",
+    "count": 1
+  },
+  {
+    "value": "3,300 ly",
+    "count": 1
+  },
+  {
+    "value": "3,389.5 km",
+    "count": 1
+  },
+  {
+    "value": "3,560,820 km",
+    "count": 1
+  },
+  {
+    "value": "3.0°",
+    "count": 1
+  },
+  {
+    "value": "3.00e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.00e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.01e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.02",
+    "count": 1
+  },
+  {
+    "value": "3.02e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.03",
+    "count": 1
+  },
+  {
+    "value": "3.03e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.04",
+    "count": 1
+  },
+  {
+    "value": "3.07",
+    "count": 1
+  },
+  {
+    "value": "3.07e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.09e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.1°",
+    "count": 1
+  },
+  {
+    "value": "3.11e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.12e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.15e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.16e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.17",
+    "count": 1
+  },
+  {
+    "value": "3.17e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.18",
+    "count": 1
+  },
+  {
+    "value": "3.21",
+    "count": 1
+  },
+  {
+    "value": "3.21e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.21e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.21e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.22e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.24e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.27",
+    "count": 1
+  },
+  {
+    "value": "3.27e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.29",
+    "count": 1
+  },
+  {
+    "value": "3.3 years",
+    "count": 1
+  },
+  {
+    "value": "3.31",
+    "count": 1
+  },
+  {
+    "value": "3.32",
+    "count": 1
+  },
+  {
+    "value": "3.32e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.33",
+    "count": 1
+  },
+  {
+    "value": "3.34",
+    "count": 1
+  },
+  {
+    "value": "3.34e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.38e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.39e+4 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.40",
+    "count": 1
+  },
+  {
+    "value": "3.40e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.41",
+    "count": 1
+  },
+  {
+    "value": "3.41e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.41e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.42",
+    "count": 1
+  },
+  {
+    "value": "3.42e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.43",
+    "count": 1
+  },
+  {
+    "value": "3.45",
+    "count": 1
+  },
+  {
+    "value": "3.46",
+    "count": 1
+  },
+  {
+    "value": "3.47",
+    "count": 1
+  },
+  {
+    "value": "3.49e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.50",
+    "count": 1
+  },
+  {
+    "value": "3.50e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.50e-4 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.51",
+    "count": 1
+  },
+  {
+    "value": "3.51e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.54e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.55 days",
+    "count": 1
+  },
+  {
+    "value": "3.56",
+    "count": 1
+  },
+  {
+    "value": "3.57",
+    "count": 1
+  },
+  {
+    "value": "3.57e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.57e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.57e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.58",
+    "count": 1
+  },
+  {
+    "value": "3.59e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.60e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.61",
+    "count": 1
+  },
+  {
+    "value": "3.61e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.63e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.63e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.63e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.64",
+    "count": 1
+  },
+  {
+    "value": "3.65",
+    "count": 1
+  },
+  {
+    "value": "3.66",
+    "count": 1
+  },
+  {
+    "value": "3.66e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.66e-2 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.67",
+    "count": 1
+  },
+  {
+    "value": "3.68e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.7 m/s²",
+    "count": 1
+  },
+  {
+    "value": "3.71",
+    "count": 1
+  },
+  {
+    "value": "3.71e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.71e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.72",
+    "count": 1
+  },
+  {
+    "value": "3.73e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.74",
+    "count": 1
+  },
+  {
+    "value": "3.74e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.74e+4 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.78",
+    "count": 1
+  },
+  {
+    "value": "3.80",
+    "count": 1
+  },
+  {
+    "value": "3.81",
+    "count": 1
+  },
+  {
+    "value": "3.81e-3 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.81e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.83e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.86e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.86e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.90",
+    "count": 1
+  },
+  {
+    "value": "3.91",
+    "count": 1
+  },
+  {
+    "value": "3.91e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.92",
+    "count": 1
+  },
+  {
+    "value": "3.92e+4 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.93e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.97",
+    "count": 1
+  },
+  {
+    "value": "3.97e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "3.98",
+    "count": 1
+  },
+  {
+    "value": "3.99",
+    "count": 1
+  },
+  {
+    "value": "30 Mly",
+    "count": 1
+  },
+  {
+    "value": "30,300 ly",
+    "count": 1
+  },
+  {
+    "value": "30.3 hours",
+    "count": 1
+  },
+  {
+    "value": "300.33 ly",
+    "count": 1
+  },
+  {
+    "value": "303.12 ly",
+    "count": 1
+  },
+  {
+    "value": "303.40 ly",
+    "count": 1
+  },
+  {
+    "value": "306.54 ly",
+    "count": 1
+  },
+  {
+    "value": "309.15 ly",
+    "count": 1
+  },
+  {
+    "value": "31 Mly",
+    "count": 1
+  },
+  {
+    "value": "310.92 ly",
+    "count": 1
+  },
+  {
+    "value": "313.61 ly",
+    "count": 1
+  },
+  {
+    "value": "314.82 ly",
+    "count": 1
+  },
+  {
+    "value": "3151.000 days",
+    "count": 1
+  },
+  {
+    "value": "316.66 ly",
+    "count": 1
+  },
+  {
+    "value": "3168.000 days",
+    "count": 1
+  },
+  {
+    "value": "318 Earths",
+    "count": 1
+  },
+  {
+    "value": "319.45 ly",
+    "count": 1
+  },
+  {
+    "value": "32 Mly",
+    "count": 1
+  },
+  {
+    "value": "32,600 ly",
+    "count": 1
+  },
+  {
+    "value": "32,900 ly",
+    "count": 1
+  },
+  {
+    "value": "32.170 days",
+    "count": 1
+  },
+  {
+    "value": "32.19 ly",
+    "count": 1
+  },
+  {
+    "value": "320.39 ly",
+    "count": 1
+  },
+  {
+    "value": "321.02 ly",
+    "count": 1
+  },
+  {
+    "value": "321.97 ly",
+    "count": 1
+  },
+  {
+    "value": "326.81 ly",
+    "count": 1
+  },
+  {
+    "value": "328.46 ly",
+    "count": 1
+  },
+  {
+    "value": "329.12 ly",
+    "count": 1
+  },
+  {
+    "value": "33,600 ly",
+    "count": 1
+  },
+  {
+    "value": "33,900 ly",
+    "count": 1
+  },
+  {
+    "value": "33.08 ly",
+    "count": 1
+  },
+  {
+    "value": "33.78 ly",
+    "count": 1
+  },
+  {
+    "value": "330.45 ly",
+    "count": 1
+  },
+  {
+    "value": "333.15 ly",
+    "count": 1
+  },
+  {
+    "value": "34.5°",
+    "count": 1
+  },
+  {
+    "value": "34.6°",
+    "count": 1
+  },
+  {
+    "value": "345.14 ly",
+    "count": 1
+  },
+  {
+    "value": "347.71 ly",
+    "count": 1
+  },
+  {
+    "value": "349.58 ly",
+    "count": 1
+  },
+  {
+    "value": "35,000 ly",
+    "count": 1
+  },
+  {
+    "value": "35.5°",
+    "count": 1
+  },
+  {
+    "value": "35.65 ly",
+    "count": 1
+  },
+  {
+    "value": "35.88 ly",
+    "count": 1
+  },
+  {
+    "value": "351.46 ly",
+    "count": 1
+  },
+  {
+    "value": "354,759 km",
+    "count": 1
+  },
+  {
+    "value": "358.41 ly",
+    "count": 1
+  },
+  {
+    "value": "358.81 ly",
+    "count": 1
+  },
+  {
+    "value": "359.60 ly",
+    "count": 1
+  },
+  {
+    "value": "36.2°",
+    "count": 1
+  },
+  {
+    "value": "36.7°",
+    "count": 1
+  },
+  {
+    "value": "36.72 ly",
+    "count": 1
+  },
+  {
+    "value": "36.8°",
+    "count": 1
+  },
+  {
+    "value": "36.9°",
+    "count": 1
+  },
+  {
+    "value": "360.133 days",
+    "count": 1
+  },
+  {
+    "value": "360.79 ly",
+    "count": 1
+  },
+  {
+    "value": "362.40 ly",
+    "count": 1
+  },
+  {
+    "value": "365.25 days",
+    "count": 1
+  },
+  {
+    "value": "367.71 ly",
+    "count": 1
+  },
+  {
+    "value": "369.37 ly",
+    "count": 1
+  },
+  {
+    "value": "37.17 ly",
+    "count": 1
+  },
+  {
+    "value": "37.4°",
+    "count": 1
+  },
+  {
+    "value": "37.6°",
+    "count": 1
+  },
+  {
+    "value": "37.7°",
+    "count": 1
+  },
+  {
+    "value": "371.90 ly",
+    "count": 1
+  },
+  {
+    "value": "372.75 ly",
+    "count": 1
+  },
+  {
+    "value": "377,396 km",
+    "count": 1
+  },
+  {
+    "value": "377.06 ly",
+    "count": 1
+  },
+  {
+    "value": "38.11 ly",
+    "count": 1
+  },
+  {
+    "value": "38.200 days",
+    "count": 1
+  },
+  {
+    "value": "38.70 ly",
+    "count": 1
+  },
+  {
+    "value": "383.26 ly",
+    "count": 1
+  },
+  {
+    "value": "384,400 km",
+    "count": 1
+  },
+  {
+    "value": "384.62 ly",
+    "count": 1
+  },
+  {
+    "value": "385.07 ly",
+    "count": 1
+  },
+  {
+    "value": "386.44 ly",
+    "count": 1
+  },
+  {
+    "value": "39.8°",
+    "count": 1
+  },
+  {
+    "value": "390.61 ly",
+    "count": 1
+  },
+  {
+    "value": "391.54 ly",
+    "count": 1
+  },
+  {
+    "value": "392.01 ly",
+    "count": 1
+  },
+  {
+    "value": "392.96 ly",
+    "count": 1
+  },
+  {
+    "value": "393.43 ly",
+    "count": 1
+  },
+  {
+    "value": "394.86 ly",
+    "count": 1
+  },
+  {
+    "value": "398.24 ly",
+    "count": 1
+  },
+  {
+    "value": "398.72 ly",
+    "count": 1
+  },
+  {
+    "value": "399.21 ly",
+    "count": 1
+  },
+  {
+    "value": "399.70 ly",
+    "count": 1
+  },
+  {
+    "value": "4,200 ly",
+    "count": 1
+  },
+  {
+    "value": "4,250 ly",
+    "count": 1
+  },
+  {
+    "value": "4,275,700 km",
+    "count": 1
+  },
+  {
+    "value": "4,500 ly",
+    "count": 1
+  },
+  {
+    "value": "4,900 ly",
+    "count": 1
+  },
+  {
+    "value": "4.0°",
+    "count": 1
+  },
+  {
+    "value": "4.00",
+    "count": 1
+  },
+  {
+    "value": "4.00e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.01",
+    "count": 1
+  },
+  {
+    "value": "4.02",
+    "count": 1
+  },
+  {
+    "value": "4.03",
+    "count": 1
+  },
+  {
+    "value": "4.03e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.04",
+    "count": 1
+  },
+  {
+    "value": "4.04e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.05e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.06e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.07",
+    "count": 1
+  },
+  {
+    "value": "4.08",
+    "count": 1
+  },
+  {
+    "value": "4.09",
+    "count": 1
+  },
+  {
+    "value": "4.10",
+    "count": 1
+  },
+  {
+    "value": "4.12e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.12e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.13e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.13e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.14",
+    "count": 1
+  },
+  {
+    "value": "4.14 days",
+    "count": 1
+  },
+  {
+    "value": "4.17",
+    "count": 1
+  },
+  {
+    "value": "4.18e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.23 ly",
+    "count": 1
+  },
+  {
+    "value": "4.24",
+    "count": 1
+  },
+  {
+    "value": "4.25",
+    "count": 1
+  },
+  {
+    "value": "4.25e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.27",
+    "count": 1
+  },
+  {
+    "value": "4.27e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.27e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.29e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.3 million Suns",
+    "count": 1
+  },
+  {
+    "value": "4.30",
+    "count": 1
+  },
+  {
+    "value": "4.31",
+    "count": 1
+  },
+  {
+    "value": "4.31e-3 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.31e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.32e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.36e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.39",
+    "count": 1
+  },
+  {
+    "value": "4.39e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.40e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.41",
+    "count": 1
+  },
+  {
+    "value": "4.42",
+    "count": 1
+  },
+  {
+    "value": "4.43e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.44",
+    "count": 1
+  },
+  {
+    "value": "4.44e-3 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.44e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.45",
+    "count": 1
+  },
+  {
+    "value": "4.46e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.48",
+    "count": 1
+  },
+  {
+    "value": "4.52 days",
+    "count": 1
+  },
+  {
+    "value": "4.52e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.58",
+    "count": 1
+  },
+  {
+    "value": "4.6 billion years",
+    "count": 1
+  },
+  {
+    "value": "4.60e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.62e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.64e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.66",
+    "count": 1
+  },
+  {
+    "value": "4.68",
+    "count": 1
+  },
+  {
+    "value": "4.69",
+    "count": 1
+  },
+  {
+    "value": "4.7°",
+    "count": 1
+  },
+  {
+    "value": "4.70",
+    "count": 1
+  },
+  {
+    "value": "4.71",
+    "count": 1
+  },
+  {
+    "value": "4.74e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.74e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.76",
+    "count": 1
+  },
+  {
+    "value": "4.76e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.77",
+    "count": 1
+  },
+  {
+    "value": "4.79e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.81",
+    "count": 1
+  },
+  {
+    "value": "4.82",
+    "count": 1
+  },
+  {
+    "value": "4.83e-3 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.84",
+    "count": 1
+  },
+  {
+    "value": "4.84e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.86",
+    "count": 1
+  },
+  {
+    "value": "4.87",
+    "count": 1
+  },
+  {
+    "value": "4.87e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.88e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.89",
+    "count": 1
+  },
+  {
+    "value": "4.90",
+    "count": 1
+  },
+  {
+    "value": "4.90e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.94",
+    "count": 1
+  },
+  {
+    "value": "4.94e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.98",
+    "count": 1
+  },
+  {
+    "value": "4.98e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "4.99e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "40 km",
+    "count": 1
+  },
+  {
+    "value": "40 Mly",
+    "count": 1
+  },
+  {
+    "value": "40.1°",
+    "count": 1
+  },
+  {
+    "value": "40.25 ly",
+    "count": 1
+  },
+  {
+    "value": "40.6 km",
+    "count": 1
+  },
+  {
+    "value": "400+",
+    "count": 1
+  },
+  {
+    "value": "403.16 ly",
+    "count": 1
+  },
+  {
+    "value": "404.16 ly",
+    "count": 1
+  },
+  {
+    "value": "404.66 ly",
+    "count": 1
+  },
+  {
+    "value": "405.16 ly",
+    "count": 1
+  },
+  {
+    "value": "408.20 ly",
+    "count": 1
+  },
+  {
+    "value": "408.72 ly",
+    "count": 1
+  },
+  {
+    "value": "414.43 ly",
+    "count": 1
+  },
+  {
+    "value": "42.14 ly",
+    "count": 1
+  },
+  {
+    "value": "42.80 ly",
+    "count": 1
+  },
+  {
+    "value": "421,700 km",
+    "count": 1
+  },
+  {
+    "value": "425.24 ly",
+    "count": 1
+  },
+  {
+    "value": "426.265 days",
+    "count": 1
+  },
+  {
+    "value": "427.47 ly",
+    "count": 1
+  },
+  {
+    "value": "43,200 km",
+    "count": 1
+  },
+  {
+    "value": "43.1 km",
+    "count": 1
+  },
+  {
+    "value": "43.8°",
+    "count": 1
+  },
+  {
+    "value": "432.57 ly",
+    "count": 1
+  },
+  {
+    "value": "434.30 ly",
+    "count": 1
+  },
+  {
+    "value": "436,300 km",
+    "count": 1
+  },
+  {
+    "value": "437.79 ly",
+    "count": 1
+  },
+  {
+    "value": "44.00 ly",
+    "count": 1
+  },
+  {
+    "value": "44.3°",
+    "count": 1
+  },
+  {
+    "value": "44.68 ly",
+    "count": 1
+  },
+  {
+    "value": "44.7°",
+    "count": 1
+  },
+  {
+    "value": "441.35 ly",
+    "count": 1
+  },
+  {
+    "value": "441.94 ly",
+    "count": 1
+  },
+  {
+    "value": "442.863 days",
+    "count": 1
+  },
+  {
+    "value": "444 ly",
+    "count": 1
+  },
+  {
+    "value": "444.96 ly",
+    "count": 1
+  },
+  {
+    "value": "445.170 days",
+    "count": 1
+  },
+  {
+    "value": "447.141 days",
+    "count": 1
+  },
+  {
+    "value": "447.746 days",
+    "count": 1
+  },
+  {
+    "value": "448.162 days",
+    "count": 1
+  },
+  {
+    "value": "448.211 days",
+    "count": 1
+  },
+  {
+    "value": "448.775 days",
+    "count": 1
+  },
+  {
+    "value": "448.838 days",
+    "count": 1
+  },
+  {
+    "value": "448.908 days",
+    "count": 1
+  },
+  {
+    "value": "449.053 days",
+    "count": 1
+  },
+  {
+    "value": "449.081 days",
+    "count": 1
+  },
+  {
+    "value": "449.327 days",
+    "count": 1
+  },
+  {
+    "value": "449.925 days",
+    "count": 1
+  },
+  {
+    "value": "45.4°",
+    "count": 1
+  },
+  {
+    "value": "45.8°",
+    "count": 1
+  },
+  {
+    "value": "45.87 ly",
+    "count": 1
+  },
+  {
+    "value": "45.9°",
+    "count": 1
+  },
+  {
+    "value": "45.99 ly",
+    "count": 1
+  },
+  {
+    "value": "450.218 days",
+    "count": 1
+  },
+  {
+    "value": "450.772 days",
+    "count": 1
+  },
+  {
+    "value": "451.120 days",
+    "count": 1
+  },
+  {
+    "value": "451.753 days",
+    "count": 1
+  },
+  {
+    "value": "452.074 days",
+    "count": 1
+  },
+  {
+    "value": "452.358 days",
+    "count": 1
+  },
+  {
+    "value": "453.888 days",
+    "count": 1
+  },
+  {
+    "value": "454.400 days",
+    "count": 1
+  },
+  {
+    "value": "454.89 ly",
+    "count": 1
+  },
+  {
+    "value": "455.387 days",
+    "count": 1
+  },
+  {
+    "value": "457.44 ly",
+    "count": 1
+  },
+  {
+    "value": "46 Mly",
+    "count": 1
+  },
+  {
+    "value": "46.0°",
+    "count": 1
+  },
+  {
+    "value": "46.3°",
+    "count": 1
+  },
+  {
+    "value": "46.4°",
+    "count": 1
+  },
+  {
+    "value": "46.43 ly",
+    "count": 1
+  },
+  {
+    "value": "46.7°",
+    "count": 1
+  },
+  {
+    "value": "46.9°",
+    "count": 1
+  },
+  {
+    "value": "46.96 ly",
+    "count": 1
+  },
+  {
+    "value": "465 °C",
+    "count": 1
+  },
+  {
+    "value": "469.820 days",
+    "count": 1
+  },
+  {
+    "value": "47 Mly",
+    "count": 1
+  },
+  {
+    "value": "47,646,600 km",
+    "count": 1
+  },
+  {
+    "value": "47.3°",
+    "count": 1
+  },
+  {
+    "value": "47.33 ly",
+    "count": 1
+  },
+  {
+    "value": "47.4°",
+    "count": 1
+  },
+  {
+    "value": "47.5°",
+    "count": 1
+  },
+  {
+    "value": "47.7°",
+    "count": 1
+  },
+  {
+    "value": "47.8°",
+    "count": 1
+  },
+  {
+    "value": "472.01 ly",
+    "count": 1
+  },
+  {
+    "value": "48,300 km",
+    "count": 1
+  },
+  {
+    "value": "48.5°",
+    "count": 1
+  },
+  {
+    "value": "48.59 ly",
+    "count": 1
+  },
+  {
+    "value": "48.72 ly",
+    "count": 1
+  },
+  {
+    "value": "48.8°",
+    "count": 1
+  },
+  {
+    "value": "48.9°",
+    "count": 1
+  },
+  {
+    "value": "480 ly",
+    "count": 1
+  },
+  {
+    "value": "486.80 ly",
+    "count": 1
+  },
+  {
+    "value": "487.909 days",
+    "count": 1
+  },
+  {
+    "value": "49,300 km",
+    "count": 1
+  },
+  {
+    "value": "49,755 km",
+    "count": 1
+  },
+  {
+    "value": "49,897,800 km",
+    "count": 1
+  },
+  {
+    "value": "49.05 ly",
+    "count": 1
+  },
+  {
+    "value": "49.2°",
+    "count": 1
+  },
+  {
+    "value": "49.3 km",
+    "count": 1
+  },
+  {
+    "value": "49.5°",
+    "count": 1
+  },
+  {
+    "value": "491.20 ly",
+    "count": 1
+  },
+  {
+    "value": "492.68 ly",
+    "count": 1
+  },
+  {
+    "value": "493.43 ly",
+    "count": 1
+  },
+  {
+    "value": "497.95 ly",
+    "count": 1
+  },
+  {
+    "value": "499.010 days",
+    "count": 1
+  },
+  {
+    "value": "5",
+    "count": 1
+  },
+  {
+    "value": "5,500 ly",
+    "count": 1
+  },
+  {
+    "value": "5,505 °C",
+    "count": 1
+  },
+  {
+    "value": "5,513,900 km",
+    "count": 1
+  },
+  {
+    "value": "5,700 ly",
+    "count": 1
+  },
+  {
+    "value": "5.03",
+    "count": 1
+  },
+  {
+    "value": "5.04",
+    "count": 1
+  },
+  {
+    "value": "5.05",
+    "count": 1
+  },
+  {
+    "value": "5.05e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.07",
+    "count": 1
+  },
+  {
+    "value": "5.1°",
+    "count": 1
+  },
+  {
+    "value": "5.10e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.16",
+    "count": 1
+  },
+  {
+    "value": "5.16e+4 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.17e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.17e+4 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.18e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.2",
+    "count": 1
+  },
+  {
+    "value": "5.2 km",
+    "count": 1
+  },
+  {
+    "value": "5.21",
+    "count": 1
+  },
+  {
+    "value": "5.22",
+    "count": 1
+  },
+  {
+    "value": "5.23",
+    "count": 1
+  },
+  {
+    "value": "5.24e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.25e-3 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.27e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.30e-4 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.32e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.33e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.33e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.36e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.40",
+    "count": 1
+  },
+  {
+    "value": "5.41e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.42",
+    "count": 1
+  },
+  {
+    "value": "5.42e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.43",
+    "count": 1
+  },
+  {
+    "value": "5.43e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.44e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.48e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.50e-4 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.51",
+    "count": 1
+  },
+  {
+    "value": "5.51e-3 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.51e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.54e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.57e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.61",
+    "count": 1
+  },
+  {
+    "value": "5.62e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.63",
+    "count": 1
+  },
+  {
+    "value": "5.68e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.74",
+    "count": 1
+  },
+  {
+    "value": "5.74e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.74e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.75",
+    "count": 1
+  },
+  {
+    "value": "5.78",
+    "count": 1
+  },
+  {
+    "value": "5.79",
+    "count": 1
+  },
+  {
+    "value": "5.80",
+    "count": 1
+  },
+  {
+    "value": "5.81",
+    "count": 1
+  },
+  {
+    "value": "5.81e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.88 days, retrograde",
+    "count": 1
+  },
+  {
+    "value": "5.92",
+    "count": 1
+  },
+  {
+    "value": "5.92e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.92e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.95 ly",
+    "count": 1
+  },
+  {
+    "value": "5.95e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.96",
+    "count": 1
+  },
+  {
+    "value": "5.97e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "5.98e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "50,100 km",
+    "count": 1
+  },
+  {
+    "value": "50,700,200 km",
+    "count": 1
+  },
+  {
+    "value": "50.59 ly",
+    "count": 1
+  },
+  {
+    "value": "50.8°",
+    "count": 1
+  },
+  {
+    "value": "50.87 ly",
+    "count": 1
+  },
+  {
+    "value": "50.91 ly",
+    "count": 1
+  },
+  {
+    "value": "501.01 ly",
+    "count": 1
+  },
+  {
+    "value": "506.46 ly",
+    "count": 1
+  },
+  {
+    "value": "509.62 ly",
+    "count": 1
+  },
+  {
+    "value": "51.55 ly",
+    "count": 1
+  },
+  {
+    "value": "515.25 ly",
+    "count": 1
+  },
+  {
+    "value": "519.36 ly",
+    "count": 1
+  },
+  {
+    "value": "52,600 km",
+    "count": 1
+  },
+  {
+    "value": "521.85 ly",
+    "count": 1
+  },
+  {
+    "value": "522.074 days",
+    "count": 1
+  },
+  {
+    "value": "523.53 ly",
+    "count": 1
+  },
+  {
+    "value": "527,108 km",
+    "count": 1
+  },
+  {
+    "value": "53,765 km",
+    "count": 1
+  },
+  {
+    "value": "53.3°",
+    "count": 1
+  },
+  {
+    "value": "53.5 Mly",
+    "count": 1
+  },
+  {
+    "value": "531.1 km",
+    "count": 1
+  },
+  {
+    "value": "532.94 ly",
+    "count": 1
+  },
+  {
+    "value": "537.33 ly",
+    "count": 1
+  },
+  {
+    "value": "54.74 ly",
+    "count": 1
+  },
+  {
+    "value": "544.50 ly",
+    "count": 1
+  },
+  {
+    "value": "546.178 days",
+    "count": 1
+  },
+  {
+    "value": "546.315 days",
+    "count": 1
+  },
+  {
+    "value": "549.08 ly",
+    "count": 1
+  },
+  {
+    "value": "55,000 ly",
+    "count": 1
+  },
+  {
+    "value": "550.304 days",
+    "count": 1
+  },
+  {
+    "value": "553.74 ly",
+    "count": 1
+  },
+  {
+    "value": "561.4 km",
+    "count": 1
+  },
+  {
+    "value": "564.114 days",
+    "count": 1
+  },
+  {
+    "value": "565.789 days",
+    "count": 1
+  },
+  {
+    "value": "57,844 km",
+    "count": 1
+  },
+  {
+    "value": "571.20 ly",
+    "count": 1
+  },
+  {
+    "value": "572.20 ly",
+    "count": 1
+  },
+  {
+    "value": "576.25 ly",
+    "count": 1
+  },
+  {
+    "value": "577 ly",
+    "count": 1
+  },
+  {
+    "value": "578.9 km",
+    "count": 1
+  },
+  {
+    "value": "58,000 ly",
+    "count": 1
+  },
+  {
+    "value": "58,232 km",
+    "count": 1
+  },
+  {
+    "value": "58,300 km",
+    "count": 1
+  },
+  {
+    "value": "58.14 ly",
+    "count": 1
+  },
+  {
+    "value": "58.2 km",
+    "count": 1
+  },
+  {
+    "value": "58.43 ly",
+    "count": 1
+  },
+  {
+    "value": "58.6 days",
+    "count": 1
+  },
+  {
+    "value": "58.66 ly",
+    "count": 1
+  },
+  {
+    "value": "58.70 ly",
+    "count": 1
+  },
+  {
+    "value": "58.82 ly",
+    "count": 1
+  },
+  {
+    "value": "580.000 days",
+    "count": 1
+  },
+  {
+    "value": "583,500 km",
+    "count": 1
+  },
+  {
+    "value": "584.7 km",
+    "count": 1
+  },
+  {
+    "value": "585.56 ly",
+    "count": 1
+  },
+  {
+    "value": "586.61 ly",
+    "count": 1
+  },
+  {
+    "value": "59,170 km",
+    "count": 1
+  },
+  {
+    "value": "592.333 days",
+    "count": 1
+  },
+  {
+    "value": "593.01 ly",
+    "count": 1
+  },
+  {
+    "value": "596.694 days",
+    "count": 1
+  },
+  {
+    "value": "6 km",
+    "count": 1
+  },
+  {
+    "value": "6,051.8 km",
+    "count": 1
+  },
+  {
+    "value": "6,200 ly",
+    "count": 1
+  },
+  {
+    "value": "6,371 km",
+    "count": 1
+  },
+  {
+    "value": "6,500 ly",
+    "count": 1
+  },
+  {
+    "value": "6.01e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.03e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.04",
+    "count": 1
+  },
+  {
+    "value": "6.05e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.08e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.08e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.14e+4 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.2 km",
+    "count": 1
+  },
+  {
+    "value": "6.27e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.27e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.28e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.29e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.34e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.39 days",
+    "count": 1
+  },
+  {
+    "value": "6.4 days",
+    "count": 1
+  },
+  {
+    "value": "6.42",
+    "count": 1
+  },
+  {
+    "value": "6.43",
+    "count": 1
+  },
+  {
+    "value": "6.43e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.44e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.45",
+    "count": 1
+  },
+  {
+    "value": "6.45e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.47",
+    "count": 1
+  },
+  {
+    "value": "6.48e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.49e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.5 billion Suns",
+    "count": 1
+  },
+  {
+    "value": "6.50e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.51",
+    "count": 1
+  },
+  {
+    "value": "6.51e-3 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.57",
+    "count": 1
+  },
+  {
+    "value": "6.66e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.67",
+    "count": 1
+  },
+  {
+    "value": "6.75e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.75e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.75e+4 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.76e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.83",
+    "count": 1
+  },
+  {
+    "value": "6.87e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.89",
+    "count": 1
+  },
+  {
+    "value": "6.93e-3 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.93e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.98e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "6.99",
+    "count": 1
+  },
+  {
+    "value": "60.47 ly",
+    "count": 1
+  },
+  {
+    "value": "60.5°",
+    "count": 1
+  },
+  {
+    "value": "606 km",
+    "count": 1
+  },
+  {
+    "value": "61 Cygni B",
+    "count": 1
+  },
+  {
+    "value": "61 Mly",
+    "count": 1
+  },
+  {
+    "value": "61,770 km",
+    "count": 1
+  },
+  {
+    "value": "611.316 days",
+    "count": 1
+  },
+  {
+    "value": "611.874 days",
+    "count": 1
+  },
+  {
+    "value": "612.351 days",
+    "count": 1
+  },
+  {
+    "value": "612.781 days",
+    "count": 1
+  },
+  {
+    "value": "613.610 days",
+    "count": 1
+  },
+  {
+    "value": "613.928 days",
+    "count": 1
+  },
+  {
+    "value": "614.23 ly",
+    "count": 1
+  },
+  {
+    "value": "616.344 days",
+    "count": 1
+  },
+  {
+    "value": "616.783 days",
+    "count": 1
+  },
+  {
+    "value": "617.235 days",
+    "count": 1
+  },
+  {
+    "value": "617.862 days",
+    "count": 1
+  },
+  {
+    "value": "618.503 days",
+    "count": 1
+  },
+  {
+    "value": "618.723 days",
+    "count": 1
+  },
+  {
+    "value": "618.965 days",
+    "count": 1
+  },
+  {
+    "value": "619.691 days",
+    "count": 1
+  },
+  {
+    "value": "619.769 days",
+    "count": 1
+  },
+  {
+    "value": "619.961 days",
+    "count": 1
+  },
+  {
+    "value": "62,000 km",
+    "count": 1
+  },
+  {
+    "value": "62,663 km",
+    "count": 1
+  },
+  {
+    "value": "620.017 days",
+    "count": 1
+  },
+  {
+    "value": "620.07 ly",
+    "count": 1
+  },
+  {
+    "value": "620.149 days",
+    "count": 1
+  },
+  {
+    "value": "620.546 days",
+    "count": 1
+  },
+  {
+    "value": "620.587 days",
+    "count": 1
+  },
+  {
+    "value": "620.849 days",
+    "count": 1
+  },
+  {
+    "value": "621.471 days",
+    "count": 1
+  },
+  {
+    "value": "621.493 days",
+    "count": 1
+  },
+  {
+    "value": "622.436 days",
+    "count": 1
+  },
+  {
+    "value": "623.110 days",
+    "count": 1
+  },
+  {
+    "value": "624.548 days",
+    "count": 1
+  },
+  {
+    "value": "625.149 days",
+    "count": 1
+  },
+  {
+    "value": "626.380 days",
+    "count": 1
+  },
+  {
+    "value": "63.33 ly",
+    "count": 1
+  },
+  {
+    "value": "63.54 ly",
+    "count": 1
+  },
+  {
+    "value": "63.71 ly",
+    "count": 1
+  },
+  {
+    "value": "632.08 ly",
+    "count": 1
+  },
+  {
+    "value": "64,362 km",
+    "count": 1
+  },
+  {
+    "value": "643.672 days",
+    "count": 1
+  },
+  {
+    "value": "645.577 days",
+    "count": 1
+  },
+  {
+    "value": "647.14 ly",
+    "count": 1
+  },
+  {
+    "value": "65,200 km",
+    "count": 1
+  },
+  {
+    "value": "65.81 ly",
+    "count": 1
+  },
+  {
+    "value": "656.048 days",
+    "count": 1
+  },
+  {
+    "value": "66,101 km",
+    "count": 1
+  },
+  {
+    "value": "66.64 ly",
+    "count": 1
+  },
+  {
+    "value": "671,034 km",
+    "count": 1
+  },
+  {
+    "value": "677.000 days",
+    "count": 1
+  },
+  {
+    "value": "68.30 ly",
+    "count": 1
+  },
+  {
+    "value": "681.000 days",
+    "count": 1
+  },
+  {
+    "value": "684.276 days",
+    "count": 1
+  },
+  {
+    "value": "685.20 ly",
+    "count": 1
+  },
+  {
+    "value": "685.715 days",
+    "count": 1
+  },
+  {
+    "value": "687 days",
+    "count": 1
+  },
+  {
+    "value": "689.55 ly",
+    "count": 1
+  },
+  {
+    "value": "69,911 km",
+    "count": 1
+  },
+  {
+    "value": "69,930 km",
+    "count": 1
+  },
+  {
+    "value": "692.47 ly",
+    "count": 1
+  },
+  {
+    "value": "693.415 days",
+    "count": 1
+  },
+  {
+    "value": "694.204 days",
+    "count": 1
+  },
+  {
+    "value": "695,700 km",
+    "count": 1
+  },
+  {
+    "value": "696.91 ly",
+    "count": 1
+  },
+  {
+    "value": "699.180 days",
+    "count": 1
+  },
+  {
+    "value": "699.758 days",
+    "count": 1
+  },
+  {
+    "value": "7,100 ly",
+    "count": 1
+  },
+  {
+    "value": "7,167,000 km",
+    "count": 1
+  },
+  {
+    "value": "7,200 ly",
+    "count": 1
+  },
+  {
+    "value": "7,397,000 km",
+    "count": 1
+  },
+  {
+    "value": "7,951,400 km",
+    "count": 1
+  },
+  {
+    "value": "7,976,600 km",
+    "count": 1
+  },
+  {
+    "value": "7.01",
+    "count": 1
+  },
+  {
+    "value": "7.05e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.05e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.07e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.13e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.15 days",
+    "count": 1
+  },
+  {
+    "value": "7.17",
+    "count": 1
+  },
+  {
+    "value": "7.17e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.28",
+    "count": 1
+  },
+  {
+    "value": "7.28e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.35",
+    "count": 1
+  },
+  {
+    "value": "7.35e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.36",
+    "count": 1
+  },
+  {
+    "value": "7.39",
+    "count": 1
+  },
+  {
+    "value": "7.41e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.43e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.47e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.5",
+    "count": 1
+  },
+  {
+    "value": "7.54e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.54e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.55",
+    "count": 1
+  },
+  {
+    "value": "7.60",
+    "count": 1
+  },
+  {
+    "value": "7.61e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.62",
+    "count": 1
+  },
+  {
+    "value": "7.69e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.7 hours",
+    "count": 1
+  },
+  {
+    "value": "7.72",
+    "count": 1
+  },
+  {
+    "value": "7.73e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.76e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "7.78",
+    "count": 1
+  },
+  {
+    "value": "7.80",
+    "count": 1
+  },
+  {
+    "value": "7.80 ly",
+    "count": 1
+  },
+  {
+    "value": "7.81",
+    "count": 1
+  },
+  {
+    "value": "7.82",
+    "count": 1
+  },
+  {
+    "value": "7.84",
+    "count": 1
+  },
+  {
+    "value": "7.86",
+    "count": 1
+  },
+  {
+    "value": "7.88",
+    "count": 1
+  },
+  {
+    "value": "7.91",
+    "count": 1
+  },
+  {
+    "value": "7.95",
+    "count": 1
+  },
+  {
+    "value": "7.99e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "700.933 days",
+    "count": 1
+  },
+  {
+    "value": "703.194 days",
+    "count": 1
+  },
+  {
+    "value": "704.418 days",
+    "count": 1
+  },
+  {
+    "value": "705.409 days",
+    "count": 1
+  },
+  {
+    "value": "705.497 days",
+    "count": 1
+  },
+  {
+    "value": "706.765 days",
+    "count": 1
+  },
+  {
+    "value": "707.335 days",
+    "count": 1
+  },
+  {
+    "value": "707.857 days",
+    "count": 1
+  },
+  {
+    "value": "708.293 days",
+    "count": 1
+  },
+  {
+    "value": "709.123 days",
+    "count": 1
+  },
+  {
+    "value": "709.240 days",
+    "count": 1
+  },
+  {
+    "value": "709.362 days",
+    "count": 1
+  },
+  {
+    "value": "710.421 days",
+    "count": 1
+  },
+  {
+    "value": "711.660 days",
+    "count": 1
+  },
+  {
+    "value": "712.383 days",
+    "count": 1
+  },
+  {
+    "value": "713.129 days",
+    "count": 1
+  },
+  {
+    "value": "713.593 days",
+    "count": 1
+  },
+  {
+    "value": "713.706 days",
+    "count": 1
+  },
+  {
+    "value": "714.054 days",
+    "count": 1
+  },
+  {
+    "value": "715.016 days",
+    "count": 1
+  },
+  {
+    "value": "715.191 days",
+    "count": 1
+  },
+  {
+    "value": "715.540 days",
+    "count": 1
+  },
+  {
+    "value": "715.687 days",
+    "count": 1
+  },
+  {
+    "value": "716.210 days",
+    "count": 1
+  },
+  {
+    "value": "717.106 days",
+    "count": 1
+  },
+  {
+    "value": "717.592 days",
+    "count": 1
+  },
+  {
+    "value": "718.038 days",
+    "count": 1
+  },
+  {
+    "value": "718.415 days",
+    "count": 1
+  },
+  {
+    "value": "719.281 days",
+    "count": 1
+  },
+  {
+    "value": "719.626 days",
+    "count": 1
+  },
+  {
+    "value": "719.922 days",
+    "count": 1
+  },
+  {
+    "value": "72.53 ly",
+    "count": 1
+  },
+  {
+    "value": "72.71 ly",
+    "count": 1
+  },
+  {
+    "value": "720.493 days",
+    "count": 1
+  },
+  {
+    "value": "720.654 days",
+    "count": 1
+  },
+  {
+    "value": "721.426 days",
+    "count": 1
+  },
+  {
+    "value": "721.58 ly",
+    "count": 1
+  },
+  {
+    "value": "721.879 days",
+    "count": 1
+  },
+  {
+    "value": "722.197 days",
+    "count": 1
+  },
+  {
+    "value": "723.934 days",
+    "count": 1
+  },
+  {
+    "value": "724.469 days",
+    "count": 1
+  },
+  {
+    "value": "725.379 days",
+    "count": 1
+  },
+  {
+    "value": "725.399 days",
+    "count": 1
+  },
+  {
+    "value": "725.731 days",
+    "count": 1
+  },
+  {
+    "value": "726.701 days",
+    "count": 1
+  },
+  {
+    "value": "727.010 days",
+    "count": 1
+  },
+  {
+    "value": "728.774 days",
+    "count": 1
+  },
+  {
+    "value": "73,600 km",
+    "count": 1
+  },
+  {
+    "value": "73.96 ly",
+    "count": 1
+  },
+  {
+    "value": "73% hydrogen, 25% helium",
+    "count": 1
+  },
+  {
+    "value": "730.737 days",
+    "count": 1
+  },
+  {
+    "value": "731.487 days",
+    "count": 1
+  },
+  {
+    "value": "732.042 days",
+    "count": 1
+  },
+  {
+    "value": "732.153 days",
+    "count": 1
+  },
+  {
+    "value": "734.376 days",
+    "count": 1
+  },
+  {
+    "value": "734.422 days",
+    "count": 1
+  },
+  {
+    "value": "734.5 km",
+    "count": 1
+  },
+  {
+    "value": "736.24 ly",
+    "count": 1
+  },
+  {
+    "value": "737.465 days",
+    "count": 1
+  },
+  {
+    "value": "737.954 days",
+    "count": 1
+  },
+  {
+    "value": "739.58 ly",
+    "count": 1
+  },
+  {
+    "value": "739.987 days",
+    "count": 1
+  },
+  {
+    "value": "74 km",
+    "count": 1
+  },
+  {
+    "value": "74,396 km",
+    "count": 1
+  },
+  {
+    "value": "74.08 ly",
+    "count": 1
+  },
+  {
+    "value": "74.48 ly",
+    "count": 1
+  },
+  {
+    "value": "741.26 ly",
+    "count": 1
+  },
+  {
+    "value": "741.917 days",
+    "count": 1
+  },
+  {
+    "value": "742.771 days",
+    "count": 1
+  },
+  {
+    "value": "743.206 days",
+    "count": 1
+  },
+  {
+    "value": "744.006 days",
+    "count": 1
+  },
+  {
+    "value": "744.595 days",
+    "count": 1
+  },
+  {
+    "value": "747.438 days",
+    "count": 1
+  },
+  {
+    "value": "749.000 days",
+    "count": 1
+  },
+  {
+    "value": "749.071 days",
+    "count": 1
+  },
+  {
+    "value": "749.610 days",
+    "count": 1
+  },
+  {
+    "value": "749.791 days",
+    "count": 1
+  },
+  {
+    "value": "75,258 km",
+    "count": 1
+  },
+  {
+    "value": "75.05 ly",
+    "count": 1
+  },
+  {
+    "value": "75.06 ly",
+    "count": 1
+  },
+  {
+    "value": "75.13 ly",
+    "count": 1
+  },
+  {
+    "value": "75.22 ly",
+    "count": 1
+  },
+  {
+    "value": "75.80 ly",
+    "count": 1
+  },
+  {
+    "value": "750.796 days",
+    "count": 1
+  },
+  {
+    "value": "751.331 days",
+    "count": 1
+  },
+  {
+    "value": "751.399 days",
+    "count": 1
+  },
+  {
+    "value": "752.547 days",
+    "count": 1
+  },
+  {
+    "value": "753.277 days",
+    "count": 1
+  },
+  {
+    "value": "759.220 days",
+    "count": 1
+  },
+  {
+    "value": "76,418 km",
+    "count": 1
+  },
+  {
+    "value": "760.999 days",
+    "count": 1
+  },
+  {
+    "value": "761.4 km",
+    "count": 1
+  },
+  {
+    "value": "763.8 km",
+    "count": 1
+  },
+  {
+    "value": "765.63 ly",
+    "count": 1
+  },
+  {
+    "value": "768.862 days",
+    "count": 1
+  },
+  {
+    "value": "769.423 days",
+    "count": 1
+  },
+  {
+    "value": "774.633 days",
+    "count": 1
+  },
+  {
+    "value": "779.070 days",
+    "count": 1
+  },
+  {
+    "value": "78.18 ly",
+    "count": 1
+  },
+  {
+    "value": "785.92 ly",
+    "count": 1
+  },
+  {
+    "value": "788.4 km",
+    "count": 1
+  },
+  {
+    "value": "79 km",
+    "count": 1
+  },
+  {
+    "value": "79.3 days",
+    "count": 1
+  },
+  {
+    "value": "79.30 ly",
+    "count": 1
+  },
+  {
+    "value": "79.36 ly",
+    "count": 1
+  },
+  {
+    "value": "79.61 ly",
+    "count": 1
+  },
+  {
+    "value": "79.75 ly",
+    "count": 1
+  },
+  {
+    "value": "795.672 days",
+    "count": 1
+  },
+  {
+    "value": "8,502,600 km",
+    "count": 1
+  },
+  {
+    "value": "8.02",
+    "count": 1
+  },
+  {
+    "value": "8.02e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "8.03",
+    "count": 1
+  },
+  {
+    "value": "8.04",
+    "count": 1
+  },
+  {
+    "value": "8.06",
+    "count": 1
+  },
+  {
+    "value": "8.07",
+    "count": 1
+  },
+  {
+    "value": "8.08e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "8.09",
+    "count": 1
+  },
+  {
+    "value": "8.10e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "8.15",
+    "count": 1
+  },
+  {
+    "value": "8.17",
+    "count": 1
+  },
+  {
+    "value": "8.18e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "8.2 km",
+    "count": 1
+  },
+  {
+    "value": "8.20",
+    "count": 1
+  },
+  {
+    "value": "8.21",
+    "count": 1
+  },
+  {
+    "value": "8.30",
+    "count": 1
+  },
+  {
+    "value": "8.31 ly",
+    "count": 1
+  },
+  {
+    "value": "8.33e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "8.34",
+    "count": 1
+  },
+  {
+    "value": "8.36",
+    "count": 1
+  },
+  {
+    "value": "8.42",
+    "count": 1
+  },
+  {
+    "value": "8.54",
+    "count": 1
+  },
+  {
+    "value": "8.56",
+    "count": 1
+  },
+  {
+    "value": "8.59",
+    "count": 1
+  },
+  {
+    "value": "8.59e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "8.60 ly",
+    "count": 1
+  },
+  {
+    "value": "8.71",
+    "count": 1
+  },
+  {
+    "value": "8.71 days",
+    "count": 1
+  },
+  {
+    "value": "8.71e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "8.71e+5 L☉",
+    "count": 1
+  },
+  {
+    "value": "8.72",
+    "count": 1
+  },
+  {
+    "value": "8.73",
+    "count": 1
+  },
+  {
+    "value": "8.75",
+    "count": 1
+  },
+  {
+    "value": "8.83",
+    "count": 1
+  },
+  {
+    "value": "8.84",
+    "count": 1
+  },
+  {
+    "value": "8.85",
+    "count": 1
+  },
+  {
+    "value": "8.86",
+    "count": 1
+  },
+  {
+    "value": "8.89e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "8.94",
+    "count": 1
+  },
+  {
+    "value": "8.94e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "8.97",
+    "count": 1
+  },
+  {
+    "value": "8.98",
+    "count": 1
+  },
+  {
+    "value": "80.00 ly",
+    "count": 1
+  },
+  {
+    "value": "80.51 ly",
+    "count": 1
+  },
+  {
+    "value": "80.55 ly",
+    "count": 1
+  },
+  {
+    "value": "807.824 days",
+    "count": 1
+  },
+  {
+    "value": "81.11 ly",
+    "count": 1
+  },
+  {
+    "value": "81.72 ly",
+    "count": 1
+  },
+  {
+    "value": "81.81 ly",
+    "count": 1
+  },
+  {
+    "value": "81.85 ly",
+    "count": 1
+  },
+  {
+    "value": "816.862 days",
+    "count": 1
+  },
+  {
+    "value": "818.513 days",
+    "count": 1
+  },
+  {
+    "value": "82.55 ly",
+    "count": 1
+  },
+  {
+    "value": "824.923 days",
+    "count": 1
+  },
+  {
+    "value": "825 ly",
+    "count": 1
+  },
+  {
+    "value": "827.911 days",
+    "count": 1
+  },
+  {
+    "value": "829.644 days",
+    "count": 1
+  },
+  {
+    "value": "83 Mly",
+    "count": 1
+  },
+  {
+    "value": "83.03 ly",
+    "count": 1
+  },
+  {
+    "value": "83.18 ly",
+    "count": 1
+  },
+  {
+    "value": "83.5 km",
+    "count": 1
+  },
+  {
+    "value": "831.211 days",
+    "count": 1
+  },
+  {
+    "value": "832.274 days",
+    "count": 1
+  },
+  {
+    "value": "833.192 days",
+    "count": 1
+  },
+  {
+    "value": "834.447 days",
+    "count": 1
+  },
+  {
+    "value": "84 years",
+    "count": 1
+  },
+  {
+    "value": "84.72 ly",
+    "count": 1
+  },
+  {
+    "value": "84.76 ly",
+    "count": 1
+  },
+  {
+    "value": "840.818 days",
+    "count": 1
+  },
+  {
+    "value": "842.681 days",
+    "count": 1
+  },
+  {
+    "value": "844.96 ly",
+    "count": 1
+  },
+  {
+    "value": "846.765 days",
+    "count": 1
+  },
+  {
+    "value": "85 km",
+    "count": 1
+  },
+  {
+    "value": "85.81 ly",
+    "count": 1
+  },
+  {
+    "value": "853.623 days",
+    "count": 1
+  },
+  {
+    "value": "855.654 days",
+    "count": 1
+  },
+  {
+    "value": "855.935 days",
+    "count": 1
+  },
+  {
+    "value": "856.534 days",
+    "count": 1
+  },
+  {
+    "value": "859.526 days",
+    "count": 1
+  },
+  {
+    "value": "86,004 km",
+    "count": 1
+  },
+  {
+    "value": "86.01 ly",
+    "count": 1
+  },
+  {
+    "value": "86.79 ly",
+    "count": 1
+  },
+  {
+    "value": "86.86 ly",
+    "count": 1
+  },
+  {
+    "value": "862.85 ly",
+    "count": 1
+  },
+  {
+    "value": "863.349 days",
+    "count": 1
+  },
+  {
+    "value": "863.923 days",
+    "count": 1
+  },
+  {
+    "value": "863.963 days",
+    "count": 1
+  },
+  {
+    "value": "864.094 days",
+    "count": 1
+  },
+  {
+    "value": "864.924 days",
+    "count": 1
+  },
+  {
+    "value": "87,400 ly",
+    "count": 1
+  },
+  {
+    "value": "87.18 ly",
+    "count": 1
+  },
+  {
+    "value": "870.923 days",
+    "count": 1
+  },
+  {
+    "value": "873.574 days",
+    "count": 1
+  },
+  {
+    "value": "875.001 days",
+    "count": 1
+  },
+  {
+    "value": "879.13 ly",
+    "count": 1
+  },
+  {
+    "value": "879.971 days",
+    "count": 1
+  },
+  {
+    "value": "88 days",
+    "count": 1
+  },
+  {
+    "value": "88.20 ly",
+    "count": 1
+  },
+  {
+    "value": "88.37 ly",
+    "count": 1
+  },
+  {
+    "value": "88.56 ly",
+    "count": 1
+  },
+  {
+    "value": "881.043 days",
+    "count": 1
+  },
+  {
+    "value": "882.241 days",
+    "count": 1
+  },
+  {
+    "value": "882.851 days",
+    "count": 1
+  },
+  {
+    "value": "883.308 days",
+    "count": 1
+  },
+  {
+    "value": "884.111 days",
+    "count": 1
+  },
+  {
+    "value": "885.115 days",
+    "count": 1
+  },
+  {
+    "value": "89.2 km",
+    "count": 1
+  },
+  {
+    "value": "89.36 ly",
+    "count": 1
+  },
+  {
+    "value": "89.85 ly",
+    "count": 1
+  },
+  {
+    "value": "89.92 ly",
+    "count": 1
+  },
+  {
+    "value": "890.587 days",
+    "count": 1
+  },
+  {
+    "value": "891.858 days",
+    "count": 1
+  },
+  {
+    "value": "892.680 days",
+    "count": 1
+  },
+  {
+    "value": "898.089 days",
+    "count": 1
+  },
+  {
+    "value": "898.708 days",
+    "count": 1
+  },
+  {
+    "value": "9 h 56 m",
+    "count": 1
+  },
+  {
+    "value": "9,376 km",
+    "count": 1
+  },
+  {
+    "value": "9.00e-5 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.00e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.06e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.10",
+    "count": 1
+  },
+  {
+    "value": "9.19e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.23e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.26e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.31e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.36e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.37",
+    "count": 1
+  },
+  {
+    "value": "9.42e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.45e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.45e+3 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.5",
+    "count": 1
+  },
+  {
+    "value": "9.53e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.58e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.59",
+    "count": 1
+  },
+  {
+    "value": "9.59e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.62e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.64e+2 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.66e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.69 ly",
+    "count": 1
+  },
+  {
+    "value": "9.70",
+    "count": 1
+  },
+  {
+    "value": "9.78",
+    "count": 1
+  },
+  {
+    "value": "9.79",
+    "count": 1
+  },
+  {
+    "value": "9.80e-1 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.84",
+    "count": 1
+  },
+  {
+    "value": "9.84e+1 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.92",
+    "count": 1
+  },
+  {
+    "value": "9.95e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "9.96e+0 L☉",
+    "count": 1
+  },
+  {
+    "value": "90.85 ly",
+    "count": 1
+  },
+  {
+    "value": "901.525 days",
+    "count": 1
+  },
+  {
+    "value": "905.841 days",
+    "count": 1
+  },
+  {
+    "value": "906.849 days",
+    "count": 1
+  },
+  {
+    "value": "908.892 days",
+    "count": 1
+  },
+  {
+    "value": "909.578 days",
+    "count": 1
+  },
+  {
+    "value": "913.074 days",
+    "count": 1
+  },
+  {
+    "value": "9149.000 days",
+    "count": 1
+  },
+  {
+    "value": "917.106 days",
+    "count": 1
+  },
+  {
+    "value": "917.559 days",
+    "count": 1
+  },
+  {
+    "value": "917.984 days",
+    "count": 1
+  },
+  {
+    "value": "919.517 days",
+    "count": 1
+  },
+  {
+    "value": "919.714 days",
+    "count": 1
+  },
+  {
+    "value": "919.885 days",
+    "count": 1
+  },
+  {
+    "value": "919.935 days",
+    "count": 1
+  },
+  {
+    "value": "92 bar",
+    "count": 1
+  },
+  {
+    "value": "92.08 ly",
+    "count": 1
+  },
+  {
+    "value": "92.29 ly",
+    "count": 1
+  },
+  {
+    "value": "920.803 days",
+    "count": 1
+  },
+  {
+    "value": "921.863 days",
+    "count": 1
+  },
+  {
+    "value": "927.457 days",
+    "count": 1
+  },
+  {
+    "value": "928.245 days",
+    "count": 1
+  },
+  {
+    "value": "93.13 ly",
+    "count": 1
+  },
+  {
+    "value": "930.439 days",
+    "count": 1
+  },
+  {
+    "value": "931.189 days",
+    "count": 1
+  },
+  {
+    "value": "935.447 days",
+    "count": 1
+  },
+  {
+    "value": "936.089 days",
+    "count": 1
+  },
+  {
+    "value": "938.255 days",
+    "count": 1
+  },
+  {
+    "value": "939.745 days",
+    "count": 1
+  },
+  {
+    "value": "94.45 ly",
+    "count": 1
+  },
+  {
+    "value": "94.87 ly",
+    "count": 1
+  },
+  {
+    "value": "942.979 days",
+    "count": 1
+  },
+  {
+    "value": "943.999 days",
+    "count": 1
+  },
+  {
+    "value": "945.068 days",
+    "count": 1
+  },
+  {
+    "value": "945.370 days",
+    "count": 1
+  },
+  {
+    "value": "946.290 days",
+    "count": 1
+  },
+  {
+    "value": "948.672 days",
+    "count": 1
+  },
+  {
+    "value": "95.53 ly",
+    "count": 1
+  },
+  {
+    "value": "95+ known",
+    "count": 1
+  },
+  {
+    "value": "954.534 days",
+    "count": 1
+  },
+  {
+    "value": "958.324 days",
+    "count": 1
+  },
+  {
+    "value": "96 km",
+    "count": 1
+  },
+  {
+    "value": "96.32 ly",
+    "count": 1
+  },
+  {
+    "value": "96.53 ly",
+    "count": 1
+  },
+  {
+    "value": "96.67 ly",
+    "count": 1
+  },
+  {
+    "value": "96.87 ly",
+    "count": 1
+  },
+  {
+    "value": "961.224 days",
+    "count": 1
+  },
+  {
+    "value": "962.11 ly",
+    "count": 1
+  },
+  {
+    "value": "967.260 days",
+    "count": 1
+  },
+  {
+    "value": "969.596 days",
+    "count": 1
+  },
+  {
+    "value": "97,737 km",
+    "count": 1
+  },
+  {
+    "value": "97.01 ly",
+    "count": 1
+  },
+  {
+    "value": "97.42 ly",
+    "count": 1
+  },
+  {
+    "value": "97.8°",
+    "count": 1
+  },
+  {
+    "value": "972.853 days",
+    "count": 1
+  },
+  {
+    "value": "976.344 days",
+    "count": 1
+  },
+  {
+    "value": "9805.000 days",
+    "count": 1
+  },
+  {
+    "value": "984.872 days",
+    "count": 1
+  },
+  {
+    "value": "988.528 days",
+    "count": 1
+  },
+  {
+    "value": "99.01 ly",
+    "count": 1
+  },
+  {
+    "value": "99.41 ly",
+    "count": 1
+  },
+  {
+    "value": "991.182 days",
+    "count": 1
+  },
+  {
+    "value": "993.789 days",
+    "count": 1
+  },
+  {
+    "value": "997.332 days",
+    "count": 1
+  },
+  {
+    "value": "998.619 days",
+    "count": 1
+  },
+  {
+    "value": "999.127 days",
+    "count": 1
+  },
+  {
+    "value": "999.942 days",
+    "count": 1
+  },
+  {
+    "value": "A m",
+    "count": 1
+  },
+  {
+    "value": "A0",
+    "count": 1
+  },
+  {
+    "value": "A0/A1V",
+    "count": 1
+  },
+  {
+    "value": "A0III SB",
+    "count": 1
+  },
+  {
+    "value": "A0IV",
+    "count": 1
+  },
+  {
+    "value": "A0p Si",
+    "count": 1
+  },
+  {
+    "value": "A0sh",
+    "count": 1
+  },
+  {
+    "value": "A0spe...",
+    "count": 1
+  },
+  {
+    "value": "A0V SB",
+    "count": 1
+  },
+  {
+    "value": "A0Vn",
+    "count": 1
+  },
+  {
+    "value": "A0Vvar",
+    "count": 1
+  },
+  {
+    "value": "A1IV",
+    "count": 1
+  },
+  {
+    "value": "A1p Si",
+    "count": 1
+  },
+  {
+    "value": "A2",
+    "count": 1
+  },
+  {
+    "value": "A2.5Va",
+    "count": 1
+  },
+  {
+    "value": "A2Ia",
+    "count": 1
+  },
+  {
+    "value": "A2Vm",
+    "count": 1
+  },
+  {
+    "value": "A3II-III",
+    "count": 1
+  },
+  {
+    "value": "A3IIIvar",
+    "count": 1
+  },
+  {
+    "value": "A3IVv SB",
+    "count": 1
+  },
+  {
+    "value": "A3mA6-A9",
+    "count": 1
+  },
+  {
+    "value": "A4III+...",
+    "count": 1
+  },
+  {
+    "value": "A4V",
+    "count": 1
+  },
+  {
+    "value": "A5:n",
+    "count": 1
+  },
+  {
+    "value": "A5III",
+    "count": 1
+  },
+  {
+    "value": "A5mF2 (IV)",
+    "count": 1
+  },
+  {
+    "value": "A5n",
+    "count": 1
+  },
+  {
+    "value": "A5V SB",
+    "count": 1
+  },
+  {
+    "value": "A5V...",
+    "count": 1
+  },
+  {
+    "value": "A5V+...",
+    "count": 1
+  },
+  {
+    "value": "A5Vn",
+    "count": 1
+  },
+  {
+    "value": "A5Vv SB",
+    "count": 1
+  },
+  {
+    "value": "A7III",
+    "count": 1
+  },
+  {
+    "value": "A7III:mp...",
+    "count": 1
+  },
+  {
+    "value": "A7IIIvar",
+    "count": 1
+  },
+  {
+    "value": "A7V",
+    "count": 1
+  },
+  {
+    "value": "A8:V comp SB",
+    "count": 1
+  },
+  {
+    "value": "A8Ib",
+    "count": 1
+  },
+  {
+    "value": "A8III",
+    "count": 1
+  },
+  {
+    "value": "AE Aurigae",
+    "count": 1
+  },
+  {
+    "value": "Alpha Centauri A",
+    "count": 1
+  },
+  {
+    "value": "Alpha Centauri B",
+    "count": 1
+  },
+  {
+    "value": "Ant",
+    "count": 1
+  },
+  {
+    "value": "Antiquity",
+    "count": 1
+  },
+  {
+    "value": "Aps",
+    "count": 1
+  },
+  {
+    "value": "Aquarius",
+    "count": 1
+  },
+  {
+    "value": "B0.2IV",
+    "count": 1
+  },
+  {
+    "value": "B0.5Iavar",
+    "count": 1
+  },
+  {
+    "value": "B0.5III",
+    "count": 1
+  },
+  {
+    "value": "B0.5IV",
+    "count": 1
+  },
+  {
+    "value": "B0.5V",
+    "count": 1
+  },
+  {
+    "value": "B0Ia",
+    "count": 1
+  },
+  {
+    "value": "B0Ib",
+    "count": 1
+  },
+  {
+    "value": "B0IV:evar",
+    "count": 1
+  },
+  {
+    "value": "B0V",
+    "count": 1
+  },
+  {
+    "value": "B1.5IV + B",
+    "count": 1
+  },
+  {
+    "value": "B1.5IV+...",
+    "count": 1
+  },
+  {
+    "value": "B1II/III",
+    "count": 1
+  },
+  {
+    "value": "B1V",
+    "count": 1
+  },
+  {
+    "value": "B1V + B2V",
+    "count": 1
+  },
+  {
+    "value": "B2.5IV",
+    "count": 1
+  },
+  {
+    "value": "B2II",
+    "count": 1
+  },
+  {
+    "value": "B2III",
+    "count": 1
+  },
+  {
+    "value": "B2III:",
+    "count": 1
+  },
+  {
+    "value": "B2IIIv SB",
+    "count": 1
+  },
+  {
+    "value": "B2IV/V",
+    "count": 1
+  },
+  {
+    "value": "B2pvar",
+    "count": 1
+  },
+  {
+    "value": "B2V",
+    "count": 1
+  },
+  {
+    "value": "B3IV",
+    "count": 1
+  },
+  {
+    "value": "B3V",
+    "count": 1
+  },
+  {
+    "value": "B3V SB",
+    "count": 1
+  },
+  {
+    "value": "B3Vp",
+    "count": 1
+  },
+  {
+    "value": "B4IIIp",
+    "count": 1
+  },
+  {
+    "value": "B5Ia",
+    "count": 1
+  },
+  {
+    "value": "B6IV",
+    "count": 1
+  },
+  {
+    "value": "B6V",
+    "count": 1
+  },
+  {
+    "value": "B6V + B0V",
+    "count": 1
+  },
+  {
+    "value": "B6Ve",
+    "count": 1
+  },
+  {
+    "value": "B7p",
+    "count": 1
+  },
+  {
+    "value": "B7V",
+    "count": 1
+  },
+  {
+    "value": "B8",
+    "count": 1
+  },
+  {
+    "value": "B8:IV",
+    "count": 1
+  },
+  {
+    "value": "B8.5V",
+    "count": 1
+  },
+  {
+    "value": "B8Ia",
+    "count": 1
+  },
+  {
+    "value": "B8II",
+    "count": 1
+  },
+  {
+    "value": "B8Vn",
+    "count": 1
+  },
+  {
+    "value": "B8Vvar",
+    "count": 1
+  },
+  {
+    "value": "B9III",
+    "count": 1
+  },
+  {
+    "value": "B9IV",
+    "count": 1
+  },
+  {
+    "value": "B9p",
+    "count": 1
+  },
+  {
+    "value": "B9p Cr",
+    "count": 1
+  },
+  {
+    "value": "Barred spiral (M31)",
+    "count": 1
+  },
+  {
+    "value": "Barred spiral/starburst (NGC 253)",
+    "count": 1
+  },
+  {
+    "value": "BD+60 2522",
+    "count": 1
+  },
+  {
+    "value": "Blueshifted",
+    "count": 1
+  },
+  {
+    "value": "Bode, 1775",
+    "count": 1
+  },
+  {
+    "value": "C7Iab",
+    "count": 1
+  },
+  {
+    "value": "Camelopardalis",
+    "count": 1
+  },
+  {
+    "value": "Candidates reported",
+    "count": 1
+  },
+  {
+    "value": "Canis Minor",
+    "count": 1
+  },
+  {
+    "value": "Capricornus",
+    "count": 1
+  },
+  {
+    "value": "Carina",
+    "count": 1
+  },
+  {
+    "value": "Centaurus A/M83",
+    "count": 1
+  },
+  {
+    "value": "Cepheus",
+    "count": 1
+  },
+  {
+    "value": "Cha",
+    "count": 1
+  },
+  {
+    "value": "Classified as open until 1943",
+    "count": 1
+  },
+  {
+    "value": "Collapsed",
+    "count": 1
+  },
+  {
+    "value": "Com",
+    "count": 1
+  },
+  {
+    "value": "Coma I Group",
+    "count": 1
+  },
+  {
+    "value": "Compact elliptical",
+    "count": 1
+  },
+  {
+    "value": "Counter-rotating gas",
+    "count": 1
+  },
+  {
+    "value": "CrA",
+    "count": 1
+  },
+  {
+    "value": "Dark lane",
+    "count": 1
+  },
+  {
+    "value": "DG",
+    "count": 1
+  },
+  {
+    "value": "dM4",
+    "count": 1
+  },
+  {
+    "value": "dM6  e",
+    "count": 1
+  },
+  {
+    "value": "Dorado/Mensa",
+    "count": 1
+  },
+  {
+    "value": "DQ5",
+    "count": 1
+  },
+  {
+    "value": "Draco",
+    "count": 1
+  },
+  {
+    "value": "Dwarf elliptical",
+    "count": 1
+  },
+  {
+    "value": "Dwarf irregular (NGC 6822)",
+    "count": 1
+  },
+  {
+    "value": "Dwarf irregular (starburst)",
+    "count": 1
+  },
+  {
+    "value": "Dwarf spheroidal/elliptical",
+    "count": 1
+  },
+  {
+    "value": "E. E. Barnard, 1884",
+    "count": 1
+  },
+  {
+    "value": "Elliptical (NGC 205)",
+    "count": 1
+  },
+  {
+    "value": "Elliptical (NGC 4406)",
+    "count": 1
+  },
+  {
+    "value": "Emission + reflection nebula",
+    "count": 1
+  },
+  {
+    "value": "Emission nebula (M42)",
+    "count": 1
+  },
+  {
+    "value": "Emission nebula (NGC 2237)",
+    "count": 1
+  },
+  {
+    "value": "Emission nebula (NGC 7000)",
+    "count": 1
+  },
+  {
+    "value": "Emission/reflection nebula",
+    "count": 1
+  },
+  {
+    "value": "Epsilon Eridani b",
+    "count": 1
+  },
+  {
+    "value": "Equ",
+    "count": 1
+  },
+  {
+    "value": "Eridanus Cluster",
+    "count": 1
+  },
+  {
+    "value": "Extremely dense",
+    "count": 1
+  },
+  {
+    "value": "F0Ia",
+    "count": 1
+  },
+  {
+    "value": "F0IV...",
+    "count": 1
+  },
+  {
+    "value": "F0IV/V",
+    "count": 1
+  },
+  {
+    "value": "F0p",
+    "count": 1
+  },
+  {
+    "value": "F0V+...",
+    "count": 1
+  },
+  {
+    "value": "F1II",
+    "count": 1
+  },
+  {
+    "value": "F2II-III",
+    "count": 1
+  },
+  {
+    "value": "F2II/III",
+    "count": 1
+  },
+  {
+    "value": "F2III",
+    "count": 1
+  },
+  {
+    "value": "F2III-IV",
+    "count": 1
+  },
+  {
+    "value": "F2mF5IIp",
+    "count": 1
+  },
+  {
+    "value": "F3III",
+    "count": 1
+  },
+  {
+    "value": "F5Ib",
+    "count": 1
+  },
+  {
+    "value": "F5V",
+    "count": 1
+  },
+  {
+    "value": "F6 IV-V",
+    "count": 1
+  },
+  {
+    "value": "F6IV",
+    "count": 1
+  },
+  {
+    "value": "F6V",
+    "count": 1
+  },
+  {
+    "value": "F7 V",
+    "count": 1
+  },
+  {
+    "value": "F7:Ib-IIv SB",
+    "count": 1
+  },
+  {
+    "value": "F7IVw",
+    "count": 1
+  },
+  {
+    "value": "F7V comp",
+    "count": 1
+  },
+  {
+    "value": "F8Ia",
+    "count": 1
+  },
+  {
+    "value": "F8Ib",
+    "count": 1
+  },
+  {
+    "value": "F8IV",
+    "count": 1
+  },
+  {
+    "value": "Face-on spiral",
+    "count": 1
+  },
+  {
+    "value": "Face-on spiral (NGC 5457)",
+    "count": 1
+  },
+  {
+    "value": "Flocculent spiral",
+    "count": 1
+  },
+  {
+    "value": "G0Ib",
+    "count": 1
+  },
+  {
+    "value": "G0III+...",
+    "count": 1
+  },
+  {
+    "value": "G0IV",
+    "count": 1
+  },
+  {
+    "value": "G0V SB",
+    "count": 1
+  },
+  {
+    "value": "G1Vw...",
+    "count": 1
+  },
+  {
+    "value": "G2Ib",
+    "count": 1
+  },
+  {
+    "value": "G2II",
+    "count": 1
+  },
+  {
+    "value": "G2II-III..",
+    "count": 1
+  },
+  {
+    "value": "G2III",
+    "count": 1
+  },
+  {
+    "value": "G2IV-V",
+    "count": 1
+  },
+  {
+    "value": "G2V:",
+    "count": 1
+  },
+  {
+    "value": "G3/G5III",
+    "count": 1
+  },
+  {
+    "value": "G3Ibv SB",
+    "count": 1
+  },
+  {
+    "value": "G3IV",
+    "count": 1
+  },
+  {
+    "value": "G4II-III",
+    "count": 1
+  },
+  {
+    "value": "G5IV/V",
+    "count": 1
+  },
+  {
+    "value": "G6Ia",
+    "count": 1
+  },
+  {
+    "value": "G6III:",
+    "count": 1
+  },
+  {
+    "value": "G6IV/V",
+    "count": 1
+  },
+  {
+    "value": "G6V",
+    "count": 1
+  },
+  {
+    "value": "G8/K0IV",
+    "count": 1
+  },
+  {
+    "value": "G8/K0IV/V",
+    "count": 1
+  },
+  {
+    "value": "G8IIIvar",
+    "count": 1
+  },
+  {
+    "value": "G8IV",
+    "count": 1
+  },
+  {
+    "value": "G8IVvar",
+    "count": 1
+  },
+  {
+    "value": "G8Vp",
+    "count": 1
+  },
+  {
+    "value": "Galactic center",
+    "count": 1
+  },
+  {
+    "value": "Galaxy M87 (Virgo A)",
+    "count": 1
+  },
+  {
+    "value": "Giant elliptical (NGC 4649)",
+    "count": 1
+  },
+  {
+    "value": "Globular cluster (M13, NGC 6205)",
+    "count": 1
+  },
+  {
+    "value": "Globular cluster (NGC 104)",
+    "count": 1
+  },
+  {
+    "value": "Globular cluster (NGC 5139)",
+    "count": 1
+  },
+  {
+    "value": "Grand-design spiral (NGC 3031)",
+    "count": 1
+  },
+  {
+    "value": "Half Pluto's diameter",
+    "count": 1
+  },
+  {
+    "value": "HD 206267",
+    "count": 1
+  },
+  {
+    "value": "Heart Nebula",
+    "count": 1
+  },
+  {
+    "value": "Herschel, 139 km",
+    "count": 1
+  },
+  {
+    "value": "Hundreds",
+    "count": 1
+  },
+  {
+    "value": "IC 342/Maffei",
+    "count": 1
+  },
+  {
+    "value": "Interacting spiral (NGC 5194)",
+    "count": 1
+  },
+  {
+    "value": "Intermediate spiral",
+    "count": 1
+  },
+  {
+    "value": "K0/K1III",
+    "count": 1
+  },
+  {
+    "value": "K0/K1V",
+    "count": 1
+  },
+  {
+    "value": "K0II-IIIvar",
+    "count": 1
+  },
+  {
+    "value": "K0III...",
+    "count": 1
+  },
+  {
+    "value": "K0IIIb",
+    "count": 1
+  },
+  {
+    "value": "K0IIIvar",
+    "count": 1
+  },
+  {
+    "value": "K0IV",
+    "count": 1
+  },
+  {
+    "value": "K0IV/V",
+    "count": 1
+  },
+  {
+    "value": "K1 Ve",
+    "count": 1
+  },
+  {
+    "value": "K1.5III",
+    "count": 1
+  },
+  {
+    "value": "K1II",
+    "count": 1
+  },
+  {
+    "value": "K1III-IV",
+    "count": 1
+  },
+  {
+    "value": "K1IIIb",
+    "count": 1
+  },
+  {
+    "value": "K1IV",
+    "count": 1
+  },
+  {
+    "value": "K2",
+    "count": 1
+  },
+  {
+    "value": "K2 V",
+    "count": 1
+  },
+  {
+    "value": "K2:III:",
+    "count": 1
+  },
+  {
+    "value": "K2Ibvar",
+    "count": 1
+  },
+  {
+    "value": "K2IIb-IIIa",
+    "count": 1
+  },
+  {
+    "value": "K2IIIb",
+    "count": 1
+  },
+  {
+    "value": "K2IIIp",
+    "count": 1
+  },
+  {
+    "value": "K2IIIvar",
+    "count": 1
+  },
+  {
+    "value": "K3/K4III",
+    "count": 1
+  },
+  {
+    "value": "K3/K4IV",
+    "count": 1
+  },
+  {
+    "value": "K3Ib comp SB",
+    "count": 1
+  },
+  {
+    "value": "K3II",
+    "count": 1
+  },
+  {
+    "value": "K3II+...",
+    "count": 1
+  },
+  {
+    "value": "K3III SB",
+    "count": 1
+  },
+  {
+    "value": "K3III+B2V",
+    "count": 1
+  },
+  {
+    "value": "K3IIvar",
+    "count": 1
+  },
+  {
+    "value": "K4Ib-II",
+    "count": 1
+  },
+  {
+    "value": "K4II comp",
+    "count": 1
+  },
+  {
+    "value": "K4IIIvar",
+    "count": 1
+  },
+  {
+    "value": "K4V",
+    "count": 1
+  },
+  {
+    "value": "K5IIIvar",
+    "count": 1
+  },
+  {
+    "value": "Lac",
+    "count": 1
+  },
+  {
+    "value": "Largest moon",
+    "count": 1
+  },
+  {
+    "value": "Largest Uranian moon",
+    "count": 1
+  },
+  {
+    "value": "Lenticular",
+    "count": 1
+  },
+  {
+    "value": "Lenticular/elliptical (NGC 4374)",
+    "count": 1
+  },
+  {
+    "value": "Lenticular/spiral (M104, NGC 4594)",
+    "count": 1
+  },
+  {
+    "value": "Loose core",
+    "count": 1
+  },
+  {
+    "value": "Lowest of the Galileans",
+    "count": 1
+  },
+  {
+    "value": "M0",
+    "count": 1
+  },
+  {
+    "value": "M0 comp",
+    "count": 1
+  },
+  {
+    "value": "M0III SB",
+    "count": 1
+  },
+  {
+    "value": "M0V",
+    "count": 1
+  },
+  {
+    "value": "M1:",
+    "count": 1
+  },
+  {
+    "value": "M1: comp",
+    "count": 1
+  },
+  {
+    "value": "M1/M2V",
+    "count": 1
+  },
+  {
+    "value": "M101 Group",
+    "count": 1
+  },
+  {
+    "value": "M106 Group",
+    "count": 1
+  },
+  {
+    "value": "M1Ib + B2.5V",
+    "count": 1
+  },
+  {
+    "value": "M1IIIb Ca-1",
+    "count": 1
+  },
+  {
+    "value": "M1V",
+    "count": 1
+  },
+  {
+    "value": "M2",
+    "count": 1
+  },
+  {
+    "value": "M2/M3V",
+    "count": 1
+  },
+  {
+    "value": "M2Ib",
+    "count": 1
+  },
+  {
+    "value": "M2II-IIIvar",
+    "count": 1
+  },
+  {
+    "value": "M3",
+    "count": 1
+  },
+  {
+    "value": "M3.5Ve",
+    "count": 1
+  },
+  {
+    "value": "M3/M4III",
+    "count": 1
+  },
+  {
+    "value": "M32, M110",
+    "count": 1
+  },
+  {
+    "value": "M3IIIvar",
+    "count": 1
+  },
+  {
+    "value": "M4.5V",
+    "count": 1
+  },
+  {
+    "value": "M4.5Ve",
+    "count": 1
+  },
+  {
+    "value": "M4III",
+    "count": 1
+  },
+  {
+    "value": "M4V",
+    "count": 1
+  },
+  {
+    "value": "M5",
+    "count": 1
+  },
+  {
+    "value": "M5  e",
+    "count": 1
+  },
+  {
+    "value": "M5.5Ve",
+    "count": 1
+  },
+  {
+    "value": "M51 Group",
+    "count": 1
+  },
+  {
+    "value": "M5e-M9e",
+    "count": 1
+  },
+  {
+    "value": "M5III",
+    "count": 1
+  },
+  {
+    "value": "M5IIvar",
+    "count": 1
+  },
+  {
+    "value": "M6V",
+    "count": 1
+  },
+  {
+    "value": "M94 Group",
+    "count": 1
+  },
+  {
+    "value": "Magellanic spiral",
+    "count": 1
+  },
+  {
+    "value": "Many known",
+    "count": 1
+  },
+  {
+    "value": "Markarian's Chain",
+    "count": 1
+  },
+  {
+    "value": "Méchain 1782",
+    "count": 1
+  },
+  {
+    "value": "Méchain, 1780",
+    "count": 1
+  },
+  {
+    "value": "Melotte 15",
+    "count": 1
+  },
+  {
+    "value": "Men",
+    "count": 1
+  },
+  {
+    "value": "Messier, 1771",
+    "count": 1
+  },
+  {
+    "value": "Mic",
+    "count": 1
+  },
+  {
+    "value": "Millisecond pulsar",
+    "count": 1
+  },
+  {
+    "value": "Monoceros",
+    "count": 1
+  },
+  {
+    "value": "Multiple candidates",
+    "count": 1
+  },
+  {
+    "value": "Near Antares",
+    "count": 1
+  },
+  {
+    "value": "NGC 2244",
+    "count": 1
+  },
+  {
+    "value": "NGC 5195",
+    "count": 1
+  },
+  {
+    "value": "NGC 6530",
+    "count": 1
+  },
+  {
+    "value": "O-type, very hot",
+    "count": 1
+  },
+  {
+    "value": "O...",
+    "count": 1
+  },
+  {
+    "value": "O5IAf",
+    "count": 1
+  },
+  {
+    "value": "O7.5Iab:",
+    "count": 1
+  },
+  {
+    "value": "O9.5Ib SB",
+    "count": 1
+  },
+  {
+    "value": "O9.5II",
+    "count": 1
+  },
+  {
+    "value": "O9III",
+    "count": 1
+  },
+  {
+    "value": "Oct",
+    "count": 1
+  },
+  {
+    "value": "Only Local Group starburst",
+    "count": 1
+  },
+  {
+    "value": "Part of the M42 complex",
+    "count": 1
+  },
+  {
+    "value": "Pav",
+    "count": 1
+  },
+  {
+    "value": "Peculiar dwarf elliptical",
+    "count": 1
+  },
+  {
+    "value": "Pegasus",
+    "count": 1
+  },
+  {
+    "value": "Pelican Nebula",
+    "count": 1
+  },
+  {
+    "value": "Pic",
+    "count": 1
+  },
+  {
+    "value": "Pillars of Creation",
+    "count": 1
+  },
+  {
+    "value": "Pisces",
+    "count": 1
+  },
+  {
+    "value": "Planetary nebula NGC 2438",
+    "count": 1
+  },
+  {
+    "value": "Procyon B (white dwarf)",
+    "count": 1
+  },
+  {
+    "value": "Prominent dust lane",
+    "count": 1
+  },
+  {
+    "value": "Proxima b",
+    "count": 1
+  },
+  {
+    "value": "Reflection nebula",
+    "count": 1
+  },
+  {
+    "value": "Ret",
+    "count": 1
+  },
+  {
+    "value": "Sagitta",
+    "count": 1
+  },
+  {
+    "value": "Sagittarius A*",
+    "count": 1
+  },
+  {
+    "value": "Sagittarius Dwarf core",
+    "count": 1
+  },
+  {
+    "value": "Sculptor",
+    "count": 1
+  },
+  {
+    "value": "Sculptor Group",
+    "count": 1
+  },
+  {
+    "value": "Sex",
+    "count": 1
+  },
+  {
+    "value": "Seyfert spiral",
+    "count": 1
+  },
+  {
+    "value": "Seyfert spiral (NGC 4258)",
+    "count": 1
+  },
+  {
+    "value": "Sirius B (white dwarf)",
+    "count": 1
+  },
+  {
+    "value": "SN 1987A occurred here",
+    "count": 1
+  },
+  {
+    "value": "South polar",
+    "count": 1
+  },
+  {
+    "value": "Spiral (M33)",
+    "count": 1
+  },
+  {
+    "value": "Starburst (NGC 3034)",
+    "count": 1
+  },
+  {
+    "value": "Strongly oblate",
+    "count": 1
+  },
+  {
+    "value": "Supergiant elliptical (NGC 4472)",
+    "count": 1
+  },
+  {
+    "value": "Supernova remnant",
+    "count": 1
+  },
+  {
+    "value": "Supernova remnant (M1)",
+    "count": 1
+  },
+  {
+    "value": "Supernova remnant (NGC 6960)",
+    "count": 1
+  },
+  {
+    "value": "Taurids",
+    "count": 1
+  },
+  {
+    "value": "Theta Carinae",
+    "count": 1
+  },
+  {
+    "value": "Third largest locally",
+    "count": 1
+  },
+  {
+    "value": "Tidally locked",
+    "count": 1
+  },
+  {
+    "value": "TrA",
+    "count": 1
+  },
+  {
+    "value": "Tri",
+    "count": 1
+  },
+  {
+    "value": "Triangulum",
+    "count": 1
+  },
+  {
+    "value": "up to 2,100 km/h",
+    "count": 1
+  },
+  {
+    "value": "Verona Rupes, ~20 km",
+    "count": 1
+  },
+  {
+    "value": "Very dense",
+    "count": 1
+  },
+  {
+    "value": "Very low",
+    "count": 1
+  },
+  {
+    "value": "Vol",
+    "count": 1
+  },
+  {
+    "value": "Vul",
+    "count": 1
+  },
+  {
+    "value": "Vulpecula",
+    "count": 1
+  },
+  {
+    "value": "WC...",
+    "count": 1
+  },
+  {
+    "value": "White dwarf",
+    "count": 1
+  },
+  {
+    "value": "WN...",
+    "count": 1
+  }
+]

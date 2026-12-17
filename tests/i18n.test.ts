@@ -53,6 +53,18 @@ describe("i18n catalogs", () => {
     }
   });
 
+  it("localizes common values, composites and units", () => {
+    for (const entry of LANGUAGES.filter((language) => language.code !== "en")) {
+      const language = entry.code;
+      expect(translateTerm(language, "Not measured"), language).not.toBe("Not measured");
+      expect(translateTerm(language, "Globular cluster"), language).not.toBe("Globular cluster");
+      expect(translateTerm(language, "Giant elliptical (NGC 4649)"), language).not.toBe("Giant elliptical (NGC 4649)");
+      expect(translateTerm(language, "Giant elliptical (NGC 4649)"), language).toContain("(NGC 4649)");
+      expect(translateTerm(language, "1022.287 days"), language).not.toBe("1022.287 days");
+      expect(translateTerm(language, "11.86 years"), language).not.toBe("11.86 years");
+    }
+  });
+
   it("is right-to-left only for Arabic", () => {
     expect(directionFor("ar")).toBe("rtl");
     for (const entry of LANGUAGES.filter((language) => language.code !== "ar")) {

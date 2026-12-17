@@ -6,6 +6,31 @@ import { PROSE } from "./prose";
 type Translations = Partial<Record<Language, string>>;
 
 export const TERMS: Record<string, Translations> = {
+  "Barred spiral/starburst": { fr: "Spirale barrée à sursaut d'étoiles", es: "Espiral barrada con brote estelar", de: "Balkenspirale/Sternenausbruch", pt: "Espiral barrada com surto de estrelas", ar: "حلزونية قضيبية/انفجار نجمي", it: "Spirale barrata con starburst", ja: "棒渦巻銀河／スターバースト" },
+  "Face-on spiral": { fr: "Spirale vue de face", es: "Espiral de frente", de: "Frontalspirale", pt: "Espiral de face", ar: "حلزونية أمامية", it: "Spirale frontale", ja: "正面から見た渦巻銀河" },
+  "Interacting spiral": { fr: "Spirale en interaction", es: "Espiral en interacción", de: "Wechselwirkende Spirale", pt: "Espiral em interação", ar: "حلزونية متفاعلة", it: "Spirale interagente", ja: "相互作用する渦巻銀河" },
+  "Lenticular/elliptical": { fr: "Lenticulaire/elliptique", es: "Lenticular/elíptica", de: "Linsenförmig/elliptisch", pt: "Lenticular/elíptica", ar: "عدسية/إهليلجية", it: "Lenticolare/ellittica", ja: "レンズ状／楕円銀河" },
+  "Seyfert spiral": { fr: "Spirale de Seyfert", es: "Espiral Seyfert", de: "Seyfert-Spirale", pt: "Espiral Seyfert", ar: "حلزونية سيفرت", it: "Spirale di Seyfert", ja: "セイファート渦巻銀河" },
+  "Starburst": { fr: "Sursaut d'étoiles", es: "Brote estelar", de: "Sternenausbruch", pt: "Surto de estrelas", ar: "انفجار نجمي", it: "Starburst", ja: "スターバースト" },
+  "Supergiant elliptical": { fr: "Elliptique supergéante", es: "Elíptica supergigante", de: "Superriesige Elliptische", pt: "Elíptica supergigante", ar: "إهليلجية عظيمة", it: "Ellittica supergigante", ja: "超巨大楕円銀河" },
+  "Supernova remnant": { fr: "Rémanent de supernova", es: "Remanente de supernova", de: "Supernova-Überrest", pt: "Remanescente de supernova", ar: "بقايا مستعر أعظم", it: "Resto di supernova", ja: "超新星残骸" },
+  "Not measured": { fr: "Non mesuré", es: "No medido", de: "Nicht gemessen", pt: "Não medido", ar: "غير مقيس", it: "Non misurato", ja: "未測定" },
+  "Unknown": { fr: "Inconnu", es: "Desconocido", de: "Unbekannt", pt: "Desconhecido", ar: "غير معروف", it: "Sconosciuto", ja: "不明" },
+  "Globular cluster": { fr: "Amas globulaire", es: "Cúmulo globular", de: "Kugelsternhaufen", pt: "Enxame globular", ar: "عنقود كروي", it: "Ammasso globulare", ja: "球状星団" },
+  "Open cluster": { fr: "Amas ouvert", es: "Cúmulo abierto", de: "Offener Haufen", pt: "Enxame aberto", ar: "عنقود مفتوح", it: "Ammasso aperto", ja: "散開星団" },
+  "Spiral": { fr: "Spirale", es: "Espiral", de: "Spirale", pt: "Espiral", ar: "حلزونية", it: "Spirale", ja: "渦巻銀河" },
+  "Barred spiral": { fr: "Spirale barrée", es: "Espiral barrada", de: "Balkenspirale", pt: "Espiral barrada", ar: "حلزونية قضيبية", it: "Spirale barrata", ja: "棒渦巻銀河" },
+  "Elliptical": { fr: "Elliptique", es: "Elíptica", de: "Elliptisch", pt: "Elíptica", ar: "إهليلجية", it: "Ellittica", ja: "楕円銀河" },
+  "Giant elliptical": { fr: "Elliptique géante", es: "Elíptica gigante", de: "Riesige Elliptische", pt: "Elíptica gigante", ar: "إهليلجية عملاقة", it: "Ellittica gigante", ja: "巨大楕円銀河" },
+  "Planetary nebula": { fr: "Nébuleuse planétaire", es: "Nebulosa planetaria", de: "Planetarischer Nebel", pt: "Nebulosa planetária", ar: "سديم كوكبي", it: "Nebulosa planetaria", ja: "惑星状星雲" },
+  "Emission nebula": { fr: "Nébuleuse en émission", es: "Nebulosa de emisión", de: "Emissionsnebel", pt: "Nebulosa de emissão", ar: "سديم انبعاثي", it: "Nebulosa a emissione", ja: "輝線星雲" },
+  "Emission nebula + cluster": { fr: "Nébuleuse en émission + amas", es: "Nebulosa de emisión + cúmulo", de: "Emissionsnebel + Haufen", pt: "Nebulosa de emissão + enxame", ar: "سديم انبعاثي + عنقود", it: "Nebulosa a emissione + ammasso", ja: "輝線星雲＋星団" },
+  "Grand-design spiral": { fr: "Spirale de grand dessein", es: "Espiral de gran diseño", de: "Grand-Design-Spirale", pt: "Espiral de grande desenho", ar: "حلزونية كبيرة التصميم", it: "Spirale grand design", ja: "グランドデザイン渦巻銀河" },
+  "Dwarf irregular": { fr: "Naine irrégulière", es: "Enana irregular", de: "Irreguläre Zwerggalaxie", pt: "Anã irregular", ar: "قزمة غير منتظمة", it: "Nana irregolare", ja: "不規則矮銀河" },
+  "Edge-on spiral": { fr: "Spirale vue par la tranche", es: "Espiral de canto", de: "Kantenspirale", pt: "Espiral de perfil", ar: "حلزونية جانبية", it: "Spirale di taglio", ja: "真横から見た渦巻銀河" },
+  "Virgo Cluster": { fr: "Amas de la Vierge", es: "Cúmulo de Virgo", de: "Virgo-Haufen", pt: "Aglomerado de Virgem", ar: "عنقود العذراء", it: "Ammasso della Vergine", ja: "おとめ座銀河団" },
+  "~54 Mly (Virgo)": { fr: "~54 Mly (Vierge)", es: "~54 Mly (Virgo)", de: "~54 Mio. Lj (Jungfrau)", pt: "~54 Mly (Virgem)", ar: "~54 مليون سنة ضوئية (العذراء)", it: "~54 Mly (Vergine)", ja: "~54 Mly（おとめ座）" },
+  "~54 Mly (Virgo Cluster)": { fr: "~54 Mly (amas de la Vierge)", es: "~54 Mly (cúmulo de Virgo)", de: "~54 Mio. Lj (Virgo-Haufen)", pt: "~54 Mly (Aglomerado de Virgem)", ar: "~54 مليون سنة ضوئية (عنقود العذراء)", it: "~54 Mly (Ammasso della Vergine)", ja: "~54 Mly（おとめ座銀河団）" },
   "Added": { fr: "Ajouté", es: "Añadido", de: "Hinzugefügt", pt: "Adicionado", ar: "أُضيف", it: "Aggiunto", ja: "追加" },
   "Brightest member": { fr: "Membre le plus brillant", es: "Miembro más brillante", de: "Hellstes Mitglied", pt: "Membro mais brilhante", ar: "ألمع عضو", it: "Membro più luminoso", ja: "最も明るい天体" },
   "Cluster": { fr: "Amas", es: "Cúmulo", de: "Haufen", pt: "Enxame", ar: "العنقود", it: "Ammasso", ja: "星団" },
@@ -147,7 +172,27 @@ export const TERMS: Record<string, Translations> = {
   },
 };
 
+/** Unit words inside otherwise numeric values. */
+const NUMERIC_UNITS: Record<string, Partial<Record<Language, string>>> = {
+  days: { fr: "jours", es: "días", de: "Tage", pt: "dias", ar: "يومًا", it: "giorni", ja: "日" },
+  years: { fr: "ans", es: "años", de: "Jahre", pt: "anos", ar: "سنة", it: "anni", ja: "年" },
+};
+
 export function translateTerm(language: Language, term: string): string {
   if (language === "en") return term;
-  return TERMS[term]?.[language] ?? PROSE[term]?.[language] ?? term;
+  const exact = TERMS[term]?.[language] ?? PROSE[term]?.[language];
+  if (exact) return exact;
+  // "Giant elliptical (NGC 4649)": translate the descriptor, keep the designation.
+  const composite = /^(.+) (\((?:NGC|IC|M) [^)]+\))$/.exec(term);
+  if (composite) {
+    const head = translateTerm(language, composite[1]);
+    if (head !== composite[1]) return `${head} ${composite[2]}`;
+  }
+  // "1022.287 days": localize the unit only, numbers stay untouched.
+  const numeric = /^([~<>]?[\d.,]+) (days|years)$/.exec(term);
+  if (numeric) {
+    const unit = NUMERIC_UNITS[numeric[2]]?.[language];
+    if (unit) return `${numeric[1]} ${unit}`;
+  }
+  return term;
 }

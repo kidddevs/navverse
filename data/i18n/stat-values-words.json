@@ -1,0 +1,1038 @@
+[
+  {
+    "value": "Not measured",
+    "count": 414
+  },
+  {
+    "value": "Saturn",
+    "count": 285
+  },
+  {
+    "value": "Jupiter",
+    "count": 111
+  },
+  {
+    "value": "Globular cluster",
+    "count": 24
+  },
+  {
+    "value": "Uranus",
+    "count": 24
+  },
+  {
+    "value": "UMa",
+    "count": 23
+  },
+  {
+    "value": "Leo",
+    "count": 21
+  },
+  {
+    "value": "Open cluster",
+    "count": 21
+  },
+  {
+    "value": "Dra",
+    "count": 20
+  },
+  {
+    "value": "Eri",
+    "count": 19
+  },
+  {
+    "value": "Sco",
+    "count": 19
+  },
+  {
+    "value": "Sgr",
+    "count": 18
+  },
+  {
+    "value": "Tau",
+    "count": 17
+  },
+  {
+    "value": "Vir",
+    "count": 16
+  },
+  {
+    "value": "~54 Mly (Virgo)",
+    "count": 15
+  },
+  {
+    "value": "Neptune",
+    "count": 15
+  },
+  {
+    "value": "Oph",
+    "count": 13
+  },
+  {
+    "value": "Peg",
+    "count": 12
+  },
+  {
+    "value": "Sagittarius",
+    "count": 12
+  },
+  {
+    "value": "Aqr",
+    "count": 11
+  },
+  {
+    "value": "Boo",
+    "count": 11
+  },
+  {
+    "value": "Cnc",
+    "count": 11
+  },
+  {
+    "value": "Gem",
+    "count": 11
+  },
+  {
+    "value": "Psc",
+    "count": 11
+  },
+  {
+    "value": "Virgo Cluster",
+    "count": 11
+  },
+  {
+    "value": "And",
+    "count": 10
+  },
+  {
+    "value": "Ori",
+    "count": 10
+  },
+  {
+    "value": "Virgo",
+    "count": 10
+  },
+  {
+    "value": "Aur",
+    "count": 9
+  },
+  {
+    "value": "Barred spiral",
+    "count": 9
+  },
+  {
+    "value": "Cas",
+    "count": 9
+  },
+  {
+    "value": "Coma Berenices",
+    "count": 9
+  },
+  {
+    "value": "Cyg",
+    "count": 9
+  },
+  {
+    "value": "Her",
+    "count": 9
+  },
+  {
+    "value": "Cet",
+    "count": 8
+  },
+  {
+    "value": "CMa",
+    "count": 8
+  },
+  {
+    "value": "Hya",
+    "count": 8
+  },
+  {
+    "value": "Ursa Major",
+    "count": 8
+  },
+  {
+    "value": "Ophiuchus",
+    "count": 7
+  },
+  {
+    "value": "Spiral",
+    "count": 7
+  },
+  {
+    "value": "Aql",
+    "count": 6
+  },
+  {
+    "value": "Ari",
+    "count": 6
+  },
+  {
+    "value": "Car",
+    "count": 6
+  },
+  {
+    "value": "Cassiopeia",
+    "count": 6
+  },
+  {
+    "value": "Cru",
+    "count": 6
+  },
+  {
+    "value": "Per",
+    "count": 6
+  },
+  {
+    "value": "Ser",
+    "count": 6
+  },
+  {
+    "value": "Vel",
+    "count": 6
+  },
+  {
+    "value": "Canes Venatici",
+    "count": 5
+  },
+  {
+    "value": "Cap",
+    "count": 5
+  },
+  {
+    "value": "Cen",
+    "count": 5
+  },
+  {
+    "value": "Cep",
+    "count": 5
+  },
+  {
+    "value": "Lyr",
+    "count": 5
+  },
+  {
+    "value": "Planetary nebula",
+    "count": 5
+  },
+  {
+    "value": "UMi",
+    "count": 5
+  },
+  {
+    "value": "Andromeda",
+    "count": 4
+  },
+  {
+    "value": "Andromeda (M31)",
+    "count": 4
+  },
+  {
+    "value": "Auriga",
+    "count": 4
+  },
+  {
+    "value": "Centaurus",
+    "count": 4
+  },
+  {
+    "value": "Crv",
+    "count": 4
+  },
+  {
+    "value": "CVn",
+    "count": 4
+  },
+  {
+    "value": "Cygnus",
+    "count": 4
+  },
+  {
+    "value": "Del",
+    "count": 4
+  },
+  {
+    "value": "Emission nebula",
+    "count": 4
+  },
+  {
+    "value": "Emission nebula + cluster",
+    "count": 4
+  },
+  {
+    "value": "Gru",
+    "count": 4
+  },
+  {
+    "value": "Lib",
+    "count": 4
+  },
+  {
+    "value": "Mon",
+    "count": 4
+  },
+  {
+    "value": "Perseus",
+    "count": 4
+  },
+  {
+    "value": "Pluto",
+    "count": 4
+  },
+  {
+    "value": "Pup",
+    "count": 4
+  },
+  {
+    "value": "Scorpius",
+    "count": 4
+  },
+  {
+    "value": "Col",
+    "count": 3
+  },
+  {
+    "value": "CrB",
+    "count": 3
+  },
+  {
+    "value": "Elliptical",
+    "count": 3
+  },
+  {
+    "value": "Grand-design spiral",
+    "count": 3
+  },
+  {
+    "value": "Leo I Group",
+    "count": 3
+  },
+  {
+    "value": "Orion",
+    "count": 3
+  },
+  {
+    "value": "Phe",
+    "count": 3
+  },
+  {
+    "value": "PsA",
+    "count": 3
+  },
+  {
+    "value": "Tuc",
+    "count": 3
+  },
+  {
+    "value": "~100 million years",
+    "count": 2
+  },
+  {
+    "value": "~12 billion years",
+    "count": 2
+  },
+  {
+    "value": "~13 billion years",
+    "count": 2
+  },
+  {
+    "value": "~13 million years",
+    "count": 2
+  },
+  {
+    "value": "Ara",
+    "count": 2
+  },
+  {
+    "value": "Cam",
+    "count": 2
+  },
+  {
+    "value": "Cancer",
+    "count": 2
+  },
+  {
+    "value": "Canis Major",
+    "count": 2
+  },
+  {
+    "value": "Cetus",
+    "count": 2
+  },
+  {
+    "value": "CMi",
+    "count": 2
+  },
+  {
+    "value": "Crt",
+    "count": 2
+  },
+  {
+    "value": "Dwarf irregular",
+    "count": 2
+  },
+  {
+    "value": "Edge-on spiral",
+    "count": 2
+  },
+  {
+    "value": "Eridanus",
+    "count": 2
+  },
+  {
+    "value": "For",
+    "count": 2
+  },
+  {
+    "value": "Gemini",
+    "count": 2
+  },
+  {
+    "value": "Hercules",
+    "count": 2
+  },
+  {
+    "value": "Hydra",
+    "count": 2
+  },
+  {
+    "value": "Leo Triplet",
+    "count": 2
+  },
+  {
+    "value": "Lep",
+    "count": 2
+  },
+  {
+    "value": "LMi",
+    "count": 2
+  },
+  {
+    "value": "Lyn",
+    "count": 2
+  },
+  {
+    "value": "Lyra",
+    "count": 2
+  },
+  {
+    "value": "Mars",
+    "count": 2
+  },
+  {
+    "value": "Messier, 1764",
+    "count": 2
+  },
+  {
+    "value": "Messier, 1780",
+    "count": 2
+  },
+  {
+    "value": "Puppis",
+    "count": 2
+  },
+  {
+    "value": "Scl",
+    "count": 2
+  },
+  {
+    "value": "Scutum",
+    "count": 2
+  },
+  {
+    "value": "Serpens",
+    "count": 2
+  },
+  {
+    "value": "Sge",
+    "count": 2
+  },
+  {
+    "value": "Taurus",
+    "count": 2
+  },
+  {
+    "value": "Tucana",
+    "count": 2
+  },
+  {
+    "value": "Unknown",
+    "count": 2
+  },
+  {
+    "value": "~1 billion Suns",
+    "count": 1
+  },
+  {
+    "value": "~10 million",
+    "count": 1
+  },
+  {
+    "value": "~10,000 years ago",
+    "count": 1
+  },
+  {
+    "value": "~19 billion km radius",
+    "count": 1
+  },
+  {
+    "value": "~220 million years",
+    "count": 1
+  },
+  {
+    "value": "~230 million years",
+    "count": 1
+  },
+  {
+    "value": "~24 million km radius",
+    "count": 1
+  },
+  {
+    "value": "~30,000 years",
+    "count": 1
+  },
+  {
+    "value": "~4 billion years",
+    "count": 1
+  },
+  {
+    "value": "~4.5 billion Suns",
+    "count": 1
+  },
+  {
+    "value": "~5 million years",
+    "count": 1
+  },
+  {
+    "value": "~600 million years",
+    "count": 1
+  },
+  {
+    "value": "~76 years",
+    "count": 1
+  },
+  {
+    "value": "AE Aurigae",
+    "count": 1
+  },
+  {
+    "value": "Alpha Centauri A",
+    "count": 1
+  },
+  {
+    "value": "Alpha Centauri B",
+    "count": 1
+  },
+  {
+    "value": "Ant",
+    "count": 1
+  },
+  {
+    "value": "Antiquity",
+    "count": 1
+  },
+  {
+    "value": "Aps",
+    "count": 1
+  },
+  {
+    "value": "Aquarius",
+    "count": 1
+  },
+  {
+    "value": "Barred spiral (M31)",
+    "count": 1
+  },
+  {
+    "value": "Barred spiral/starburst (NGC 253)",
+    "count": 1
+  },
+  {
+    "value": "Blueshifted",
+    "count": 1
+  },
+  {
+    "value": "Bode, 1775",
+    "count": 1
+  },
+  {
+    "value": "Camelopardalis",
+    "count": 1
+  },
+  {
+    "value": "Candidates reported",
+    "count": 1
+  },
+  {
+    "value": "Canis Minor",
+    "count": 1
+  },
+  {
+    "value": "Capricornus",
+    "count": 1
+  },
+  {
+    "value": "Carina",
+    "count": 1
+  },
+  {
+    "value": "Centaurus A/M83",
+    "count": 1
+  },
+  {
+    "value": "Cepheus",
+    "count": 1
+  },
+  {
+    "value": "Cha",
+    "count": 1
+  },
+  {
+    "value": "Classified as open until 1943",
+    "count": 1
+  },
+  {
+    "value": "Collapsed",
+    "count": 1
+  },
+  {
+    "value": "Com",
+    "count": 1
+  },
+  {
+    "value": "Coma I Group",
+    "count": 1
+  },
+  {
+    "value": "Compact elliptical",
+    "count": 1
+  },
+  {
+    "value": "Counter-rotating gas",
+    "count": 1
+  },
+  {
+    "value": "CrA",
+    "count": 1
+  },
+  {
+    "value": "Dark lane",
+    "count": 1
+  },
+  {
+    "value": "Dorado/Mensa",
+    "count": 1
+  },
+  {
+    "value": "Draco",
+    "count": 1
+  },
+  {
+    "value": "Dwarf elliptical",
+    "count": 1
+  },
+  {
+    "value": "Dwarf irregular (NGC 6822)",
+    "count": 1
+  },
+  {
+    "value": "Dwarf irregular (starburst)",
+    "count": 1
+  },
+  {
+    "value": "Dwarf spheroidal/elliptical",
+    "count": 1
+  },
+  {
+    "value": "E. E. Barnard, 1884",
+    "count": 1
+  },
+  {
+    "value": "Elliptical (NGC 205)",
+    "count": 1
+  },
+  {
+    "value": "Elliptical (NGC 4406)",
+    "count": 1
+  },
+  {
+    "value": "Emission + reflection nebula",
+    "count": 1
+  },
+  {
+    "value": "Emission nebula (M42)",
+    "count": 1
+  },
+  {
+    "value": "Emission nebula (NGC 2237)",
+    "count": 1
+  },
+  {
+    "value": "Emission nebula (NGC 7000)",
+    "count": 1
+  },
+  {
+    "value": "Emission/reflection nebula",
+    "count": 1
+  },
+  {
+    "value": "Epsilon Eridani b",
+    "count": 1
+  },
+  {
+    "value": "Equ",
+    "count": 1
+  },
+  {
+    "value": "Eridanus Cluster",
+    "count": 1
+  },
+  {
+    "value": "Extremely dense",
+    "count": 1
+  },
+  {
+    "value": "Face-on spiral",
+    "count": 1
+  },
+  {
+    "value": "Face-on spiral (NGC 5457)",
+    "count": 1
+  },
+  {
+    "value": "Flocculent spiral",
+    "count": 1
+  },
+  {
+    "value": "Galactic center",
+    "count": 1
+  },
+  {
+    "value": "Galaxy M87 (Virgo A)",
+    "count": 1
+  },
+  {
+    "value": "Giant elliptical (NGC 4649)",
+    "count": 1
+  },
+  {
+    "value": "Globular cluster (M13, NGC 6205)",
+    "count": 1
+  },
+  {
+    "value": "Globular cluster (NGC 104)",
+    "count": 1
+  },
+  {
+    "value": "Globular cluster (NGC 5139)",
+    "count": 1
+  },
+  {
+    "value": "Grand-design spiral (NGC 3031)",
+    "count": 1
+  },
+  {
+    "value": "Half Pluto's diameter",
+    "count": 1
+  },
+  {
+    "value": "Heart Nebula",
+    "count": 1
+  },
+  {
+    "value": "Herschel, 139 km",
+    "count": 1
+  },
+  {
+    "value": "Hundreds",
+    "count": 1
+  },
+  {
+    "value": "Interacting spiral (NGC 5194)",
+    "count": 1
+  },
+  {
+    "value": "Intermediate spiral",
+    "count": 1
+  },
+  {
+    "value": "Lac",
+    "count": 1
+  },
+  {
+    "value": "Largest moon",
+    "count": 1
+  },
+  {
+    "value": "Largest Uranian moon",
+    "count": 1
+  },
+  {
+    "value": "Lenticular",
+    "count": 1
+  },
+  {
+    "value": "Lenticular/elliptical (NGC 4374)",
+    "count": 1
+  },
+  {
+    "value": "Lenticular/spiral (M104, NGC 4594)",
+    "count": 1
+  },
+  {
+    "value": "Loose core",
+    "count": 1
+  },
+  {
+    "value": "Lowest of the Galileans",
+    "count": 1
+  },
+  {
+    "value": "Magellanic spiral",
+    "count": 1
+  },
+  {
+    "value": "Many known",
+    "count": 1
+  },
+  {
+    "value": "Markarian's Chain",
+    "count": 1
+  },
+  {
+    "value": "Méchain 1782",
+    "count": 1
+  },
+  {
+    "value": "Méchain, 1780",
+    "count": 1
+  },
+  {
+    "value": "Melotte 15",
+    "count": 1
+  },
+  {
+    "value": "Men",
+    "count": 1
+  },
+  {
+    "value": "Messier, 1771",
+    "count": 1
+  },
+  {
+    "value": "Mic",
+    "count": 1
+  },
+  {
+    "value": "Millisecond pulsar",
+    "count": 1
+  },
+  {
+    "value": "Monoceros",
+    "count": 1
+  },
+  {
+    "value": "Multiple candidates",
+    "count": 1
+  },
+  {
+    "value": "Near Antares",
+    "count": 1
+  },
+  {
+    "value": "O-type, very hot",
+    "count": 1
+  },
+  {
+    "value": "Oct",
+    "count": 1
+  },
+  {
+    "value": "Only Local Group starburst",
+    "count": 1
+  },
+  {
+    "value": "Part of the M42 complex",
+    "count": 1
+  },
+  {
+    "value": "Pav",
+    "count": 1
+  },
+  {
+    "value": "Peculiar dwarf elliptical",
+    "count": 1
+  },
+  {
+    "value": "Pegasus",
+    "count": 1
+  },
+  {
+    "value": "Pelican Nebula",
+    "count": 1
+  },
+  {
+    "value": "Pic",
+    "count": 1
+  },
+  {
+    "value": "Pillars of Creation",
+    "count": 1
+  },
+  {
+    "value": "Pisces",
+    "count": 1
+  },
+  {
+    "value": "Planetary nebula NGC 2438",
+    "count": 1
+  },
+  {
+    "value": "Procyon B (white dwarf)",
+    "count": 1
+  },
+  {
+    "value": "Prominent dust lane",
+    "count": 1
+  },
+  {
+    "value": "Proxima b",
+    "count": 1
+  },
+  {
+    "value": "Reflection nebula",
+    "count": 1
+  },
+  {
+    "value": "Ret",
+    "count": 1
+  },
+  {
+    "value": "Sagitta",
+    "count": 1
+  },
+  {
+    "value": "Sagittarius A*",
+    "count": 1
+  },
+  {
+    "value": "Sagittarius Dwarf core",
+    "count": 1
+  },
+  {
+    "value": "Sculptor",
+    "count": 1
+  },
+  {
+    "value": "Sculptor Group",
+    "count": 1
+  },
+  {
+    "value": "Sex",
+    "count": 1
+  },
+  {
+    "value": "Seyfert spiral",
+    "count": 1
+  },
+  {
+    "value": "Seyfert spiral (NGC 4258)",
+    "count": 1
+  },
+  {
+    "value": "Sirius B (white dwarf)",
+    "count": 1
+  },
+  {
+    "value": "SN 1987A occurred here",
+    "count": 1
+  },
+  {
+    "value": "South polar",
+    "count": 1
+  },
+  {
+    "value": "Spiral (M33)",
+    "count": 1
+  },
+  {
+    "value": "Starburst (NGC 3034)",
+    "count": 1
+  },
+  {
+    "value": "Strongly oblate",
+    "count": 1
+  },
+  {
+    "value": "Supergiant elliptical (NGC 4472)",
+    "count": 1
+  },
+  {
+    "value": "Supernova remnant",
+    "count": 1
+  },
+  {
+    "value": "Supernova remnant (M1)",
+    "count": 1
+  },
+  {
+    "value": "Supernova remnant (NGC 6960)",
+    "count": 1
+  },
+  {
+    "value": "Taurids",
+    "count": 1
+  },
+  {
+    "value": "Theta Carinae",
+    "count": 1
+  },
+  {
+    "value": "Third largest locally",
+    "count": 1
+  },
+  {
+    "value": "Tidally locked",
+    "count": 1
+  },
+  {
+    "value": "TrA",
+    "count": 1
+  },
+  {
+    "value": "Tri",
+    "count": 1
+  },
+  {
+    "value": "Triangulum",
+    "count": 1
+  },
+  {
+    "value": "Verona Rupes, ~20 km",
+    "count": 1
+  },
+  {
+    "value": "Very dense",
+    "count": 1
+  },
+  {
+    "value": "Very low",
+    "count": 1
+  },
+  {
+    "value": "Vol",
+    "count": 1
+  },
+  {
+    "value": "Vul",
+    "count": 1
+  },
+  {
+    "value": "Vulpecula",
+    "count": 1
+  },
+  {
+    "value": "White dwarf",
+    "count": 1
+  }
+]
