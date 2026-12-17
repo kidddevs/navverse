@@ -1,6 +1,7 @@
 // Hand-written translations of catalog UI terms: stat labels and the
 // Sun's info card. Unknown strings fall back to English.
 import { Language } from "./catalog";
+import { PROSE } from "./prose";
 
 type Translations = Partial<Record<Language, string>>;
 
@@ -148,5 +149,5 @@ export const TERMS: Record<string, Translations> = {
 
 export function translateTerm(language: Language, term: string): string {
   if (language === "en") return term;
-  return TERMS[term]?.[language] ?? term;
+  return TERMS[term]?.[language] ?? PROSE[term]?.[language] ?? term;
 }

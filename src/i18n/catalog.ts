@@ -79,6 +79,15 @@ export const en = {
   "shortcut.browser": "Open the body browser",
   "shortcut.help": "Toggle this panel",
   "shortcut.escape": "Close panels",
+  "moon.tagline": "A named moon of {parent}",
+  "moon.fact.sibling": "One of {count} named moons of {parent}.",
+  "moon.fact.orbit": "Orbit computed from JPL mean elements.",
+  "moon.fact.size": "Its size has not been measured, so it is drawn as a small marker.",
+  "star.tagline": "A named star in the solar neighborhood",
+  "star.fact.magnitudeIn": "It shines at magnitude {mag} in {constellation}.",
+  "star.fact.magnitude": "It shines at magnitude {mag}.",
+  "star.fact.motion": "Its position and proper motion come from the HYG catalog, so it drifts across the sky as simulated time advances.",
+  "star.fact.radius": "Its radius is not modeled here; it is drawn at solar scale.",
 } as const;
 
 export type TranslationKey = keyof typeof en;
@@ -164,6 +173,15 @@ export const fr: Catalog = {
   "shortcut.browser": "Ouvrir l'explorateur de corps",
   "shortcut.help": "Afficher ou masquer ce panneau",
   "shortcut.escape": "Fermer les panneaux",
+  "moon.tagline": "Une lune de {parent}",
+  "moon.fact.sibling": "L'une des {count} lunes nommées de {parent}.",
+  "moon.fact.orbit": "Orbite calculée à partir des éléments moyens du JPL.",
+  "moon.fact.size": "Sa taille n'a pas été mesurée ; il est dessiné comme un petit repère.",
+  "star.tagline": "Une étoile nommée du voisinage solaire",
+  "star.fact.magnitudeIn": "Elle brille à la magnitude {mag} dans {constellation}.",
+  "star.fact.magnitude": "Elle brille à la magnitude {mag}.",
+  "star.fact.motion": "Sa position et son mouvement propre viennent du catalogue HYG : elle dérive dans le ciel à mesure que le temps simulé avance.",
+  "star.fact.radius": "Son rayon n'est pas modélisé ici ; elle est dessinée à l'échelle solaire.",
 };
 
 export const es: Catalog = {
@@ -244,6 +262,15 @@ export const es: Catalog = {
   "shortcut.browser": "Abrir el explorador de cuerpos",
   "shortcut.help": "Mostrar u ocultar este panel",
   "shortcut.escape": "Cerrar paneles",
+  "moon.tagline": "Una luna de {parent}",
+  "moon.fact.sibling": "Una de las {count} lunas con nombre de {parent}.",
+  "moon.fact.orbit": "Órbita calculada a partir de los elementos medios del JPL.",
+  "moon.fact.size": "Su tamaño no se ha medido, así que se dibuja como un pequeño marcador.",
+  "star.tagline": "Una estrella con nombre del vecindario solar",
+  "star.fact.magnitudeIn": "Brilla con magnitud {mag} en {constellation}.",
+  "star.fact.magnitude": "Brilla con magnitud {mag}.",
+  "star.fact.motion": "Su posición y movimiento propio provienen del catálogo HYG, así que se desplaza por el cielo al avanzar el tiempo simulado.",
+  "star.fact.radius": "Su radio no está modelado aquí; se dibuja a escala solar.",
 };
 
 export const de: Catalog = {
@@ -324,6 +351,15 @@ export const de: Catalog = {
   "shortcut.browser": "Körperbrowser öffnen",
   "shortcut.help": "Dieses Fenster umschalten",
   "shortcut.escape": "Fenster schließen",
+  "moon.tagline": "Ein benannter Mond von {parent}",
+  "moon.fact.sibling": "Einer von {count} benannten Monden von {parent}.",
+  "moon.fact.orbit": "Bahn aus mittleren JPL-Elementen berechnet.",
+  "moon.fact.size": "Seine Größe wurde nicht gemessen; er wird als kleiner Marker gezeichnet.",
+  "star.tagline": "Ein benannter Stern in der Sonnenumgebung",
+  "star.fact.magnitudeIn": "Er leuchtet mit Magnitude {mag} im Sternbild {constellation}.",
+  "star.fact.magnitude": "Er leuchtet mit Magnitude {mag}.",
+  "star.fact.motion": "Position und Eigenbewegung stammen aus dem HYG-Katalog; er wandert mit der simulierten Zeit über den Himmel.",
+  "star.fact.radius": "Sein Radius ist hier nicht modelliert; er wird im Sonnenmaßstab gezeichnet.",
 };
 
 export const pt: Catalog = {
@@ -404,6 +440,15 @@ export const pt: Catalog = {
   "shortcut.browser": "Abrir o explorador de corpos",
   "shortcut.help": "Alternar este painel",
   "shortcut.escape": "Fechar painéis",
+  "moon.tagline": "Uma lua de {parent}",
+  "moon.fact.sibling": "Uma das {count} luas nomeadas de {parent}.",
+  "moon.fact.orbit": "Órbita calculada a partir dos elementos médios do JPL.",
+  "moon.fact.size": "O seu tamanho não foi medido, por isso é desenhado como um pequeno marcador.",
+  "star.tagline": "Uma estrela nomeada da vizinhança solar",
+  "star.fact.magnitudeIn": "Brilha com magnitude {mag} em {constellation}.",
+  "star.fact.magnitude": "Brilha com magnitude {mag}.",
+  "star.fact.motion": "A sua posição e movimento próprio vêm do catálogo HYG, por isso desloca-se no céu à medida que o tempo simulado avança.",
+  "star.fact.radius": "O seu raio não é modelado aqui; é desenhada à escala solar.",
 };
 
 export const it: Catalog = {
@@ -484,6 +529,15 @@ export const it: Catalog = {
   "shortcut.browser": "Apri l'esploratore dei corpi",
   "shortcut.help": "Mostra/nascondi questo pannello",
   "shortcut.escape": "Chiudi pannelli",
+  "moon.tagline": "Una luna di {parent}",
+  "moon.fact.sibling": "Una delle {count} lune nominate di {parent}.",
+  "moon.fact.orbit": "Orbita calcolata dagli elementi medi del JPL.",
+  "moon.fact.size": "La sua dimensione non è stata misurata, quindi è disegnato come un piccolo marcatore.",
+  "star.tagline": "Una stella con nome del vicinato solare",
+  "star.fact.magnitudeIn": "Brilla di magnitudine {mag} in {constellation}.",
+  "star.fact.magnitude": "Brilla di magnitudine {mag}.",
+  "star.fact.motion": "Posizione e moto proprio provengono dal catalogo HYG, quindi si sposta nel cielo con il tempo simulato.",
+  "star.fact.radius": "Il suo raggio non è modellato qui; è disegnata in scala solare.",
 };
 
 export const ar: Catalog = {
@@ -564,6 +618,15 @@ export const ar: Catalog = {
   "shortcut.browser": "فتح متصفح الأجسام",
   "shortcut.help": "تبديل هذه اللوحة",
   "shortcut.escape": "إغلاق اللوحات",
+  "moon.tagline": "قمر مسمّى تابع لـ {parent}",
+  "moon.fact.sibling": "أحد {count} قمرًا مسمّى تابع لـ {parent}.",
+  "moon.fact.orbit": "حُسب المدار من العناصر المتوسطة لـ JPL.",
+  "moon.fact.size": "لم يُقس حجمه، لذا يُرسم كعلامة صغيرة.",
+  "star.tagline": "نجم مسمّى في الجوار الشمسي",
+  "star.fact.magnitudeIn": "يلمع بالقدر {mag} في {constellation}.",
+  "star.fact.magnitude": "يلمع بالقدر {mag}.",
+  "star.fact.motion": "موقعه وحركته الذاتية من فهرس HYG، لذا ينزاح في السماء مع تقدّم الزمن المحاكى.",
+  "star.fact.radius": "نصف قطره غير مُنمذج هنا؛ يُرسم بمقياس الشمس.",
 };
 
 export const ja: Catalog = {
@@ -644,6 +707,15 @@ export const ja: Catalog = {
   "shortcut.browser": "天体一覧を開く",
   "shortcut.help": "このパネルを切り替え",
   "shortcut.escape": "パネルを閉じる",
+  "moon.tagline": "{parent} の衛星",
+  "moon.fact.sibling": "{parent} の命名衛星 {count} 個のひとつ。",
+  "moon.fact.orbit": "軌道は JPL の平均要素から計算。",
+  "moon.fact.size": "大きさが未測定のため、小さなマーカーとして描画。",
+  "star.tagline": "太陽近傍の固有名を持つ恒星",
+  "star.fact.magnitudeIn": "明るさ {mag} 等級、{constellation} に位置。",
+  "star.fact.magnitude": "明るさ {mag} 等級。",
+  "star.fact.motion": "位置と固有運動は HYG カタログによるため、シミュレーション時間の進行とともに天球上を移動。",
+  "star.fact.radius": "半径はモデル化されておらず、太陽規模で描画。",
 };
 
 export const catalogs: Record<Language, Catalog> = { en, fr, es, de, pt, ar, it, ja };

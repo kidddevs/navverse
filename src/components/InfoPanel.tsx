@@ -53,7 +53,9 @@ export function InfoPanel({ bodyId, tick, onSelect, onClose }: InfoPanelProps) {
           </button>
         </div>
       </header>
-      <p className="info-tagline">{translateTerm(language, body.tagline)}</p>
+      <p className="info-tagline">
+        {body.taglineKey ? t(body.taglineKey, body.taglineVars) : translateTerm(language, body.tagline)}
+      </p>
       {tick ? (
         <dl className="info-live">
           <div>
@@ -97,7 +99,10 @@ export function InfoPanel({ bodyId, tick, onSelect, onClose }: InfoPanelProps) {
       ) : null}
       <h3>{t("info.worth")}</h3>
       <ul className="info-facts">
-        {body.facts.map((fact) => (
+        {(body.factKeys ?? []).map((entry) => (
+          <li key={entry.key}>{t(entry.key, entry.vars)}</li>
+        ))}
+        {(body.factKeys ? [] : body.facts).map((fact) => (
           <li key={fact}>{translateTerm(language, fact)}</li>
         ))}
       </ul>

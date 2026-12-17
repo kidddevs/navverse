@@ -9,6 +9,7 @@
  * - Names, figures and facts are curated from NASA/JPL fact sheets and IAU data.
  */
 
+import { TranslationKey } from "../i18n/catalog";
 import { MOONS, MoonElements, MoonId } from "./moons";
 import { NAMED_STARS, NamedStarId } from "./namedStars";
 
@@ -250,6 +251,13 @@ export interface BodyInfo {
   positionSource?: string;
   /** Alternate designations for search (Messier, NGC, common names). */
   aliases?: string[];
+  /** True for entries generated from catalogs rather than hand-written. */
+  generated?: boolean;
+  /** Template tagline for generated entries (translated at render time). */
+  taglineKey?: TranslationKey;
+  taglineVars?: Record<string, string | number>;
+  /** Template facts for generated entries. */
+  factKeys?: { key: TranslationKey; vars?: Record<string, string | number> }[];
   /** Real mean orbital elements for a planetary moon (JPL SSD). */
   moonElements?: MoonElements;
   cometOrbit?: CometOrbit;
@@ -2916,11 +2924,20 @@ for (const moon of MOONS) {
     continue;
   }
   const siblings = MOONS.filter((candidate) => candidate.parent === moon.parent).length;
+  const moonFactKeys: NonNullable<BodyInfo["factKeys"]> = [
+    { key: "moon.fact.sibling", vars: { count: siblings, parent: parentName } },
+    { key: "moon.fact.orbit" },
+  ];
+  if (moon.radiusKm === null) moonFactKeys.push({ key: "moon.fact.size" });
   REGISTRY[moon.id] = {
     id: moon.id,
     name: moon.name,
     kind: "moon",
+    generated: true,
     tagline: `A named moon of ${parentName}`,
+    taglineKey: "moon.tagline",
+    taglineVars: { parent: parentName },
+    factKeys: moonFactKeys,
     radiusKm: moon.radiusKm ?? 1,
     color: "#9aa4b5",
     parent: moon.parent as BodyId,
@@ -2965,7 +2982,16 @@ for (const star of NAMED_STARS) {
     id: star.id,
     name: star.name,
     kind: "star",
+    generated: true,
     tagline: "A named star in the solar neighborhood",
+    taglineKey: "star.tagline",
+    factKeys: [
+      star.con
+        ? { key: "star.fact.magnitudeIn", vars: { mag: star.mag.toFixed(2), constellation: star.con } }
+        : { key: "star.fact.magnitude", vars: { mag: star.mag.toFixed(2) } },
+      { key: "star.fact.motion" },
+      { key: "star.fact.radius" },
+    ],
     radiusKm: 695_700,
     color: "#dfe8ff",
     starPosition: {
