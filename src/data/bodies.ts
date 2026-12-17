@@ -177,7 +177,12 @@ type CatalogExtraId =
   | "m36"
   | "m38"
   | "m39"
-  | "m41";
+  | "m41"
+  | "m2"
+  | "m55"
+  | "m67"
+  | "m71"
+  | "m107";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -2824,6 +2829,58 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "It is visible to the naked eye as a fuzzy patch near Sirius.",
       "It is a few hundred million years old and contains several red giants.",
+    ],
+  },
+  {
+    id: "m2", name: "M2", kind: "cluster",
+    tagline: "A giant globular in Aquarius", radiusKm: 8.23e14, color: "#ffe8c6",
+    raDeg: 323.3625, decDeg: -0.8233, distancePc: 16_860, aliases: ["NGC 7089"],
+    stats: [["Distance", "55,000 ly"], ["Type", "Globular cluster"], ["Diameter", "~175 ly"], ["Constellation", "Aquarius"], ["Stars", "~150,000"]],
+    facts: [
+      "It is one of the largest and richest globular clusters orbiting the Milky Way.",
+      "Its stars are among the oldest known, around 12 billion years old.",
+    ],
+  },
+  {
+    id: "m55", name: "M55", kind: "cluster",
+    tagline: "A sprawling globular in Sagittarius", radiusKm: 9.46e14, color: "#ffe6c0",
+    raDeg: 295.0, decDeg: -30.9621, distancePc: 5_400, aliases: ["NGC 6809"],
+    stats: [["Distance", "17,600 ly"], ["Type", "Globular cluster"], ["Diameter", "~190 ly"], ["Constellation", "Sagittarius"], ["Structure", "Loose core"]],
+    facts: [
+      "It is unusually loose for a globular, with a wide, non-collapsed core.",
+      "It lies in a rich Milky Way field and is a fine binocular object.",
+    ],
+  },
+  {
+    id: "m67", name: "M67", kind: "cluster",
+    tagline: "The oldest nearby open cluster", radiusKm: 9.46e13, color: "#ffe8c8",
+    raDeg: 132.8339, decDeg: 11.8119, distancePc: 828, aliases: ["NGC 2682"],
+    stats: [["Distance", "2,700 ly"], ["Type", "Open cluster"], ["Diameter", "~20 ly"], ["Constellation", "Cancer"], ["Age", "~4 billion years"]],
+    facts: [
+      "It is one of the oldest known open clusters, with hundreds of Sun-like stars.",
+      "Its age makes it a benchmark for testing how stars like the Sun evolve.",
+    ],
+  },
+  {
+    id: "m71", name: "M71", kind: "cluster",
+    tagline: "A globular that masqueraded as an open cluster",
+    radiusKm: 2.55e14, color: "#ffe6c4",
+    raDeg: 298.4421, decDeg: 18.7784, distancePc: 3_985, aliases: ["NGC 6838"],
+    stats: [["Distance", "13,000 ly"], ["Type", "Globular cluster"], ["Diameter", "~55 ly"], ["Constellation", "Sagitta"], ["Dispute", "Classified as open until 1943"],
+  ],
+    facts: [
+      "It was long classified as an open cluster before being confirmed as a globular in 1943.",
+      "It is young and metal-rich by globular standards, hence the confusion.",
+    ],
+  },
+  {
+    id: "m107", name: "M107", kind: "cluster",
+    tagline: "A dim globular in Ophiuchus", radiusKm: 3.79e14, color: "#ffe8c4",
+    raDeg: 248.133, decDeg: -13.0536, distancePc: 6_400, aliases: ["NGC 6171"],
+    stats: [["Distance", "20,900 ly"], ["Type", "Globular cluster"], ["Diameter", "~80 ly"], ["Constellation", "Ophiuchus"], ["Added", "Méchain 1782"]],
+    facts: [
+      "It is one of the closer globulars, though it appears dim because of dust and its loose core.",
+      "It was the last Messier object added to the modern catalog, in 1947.",
     ],
   },
   {
