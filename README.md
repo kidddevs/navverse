@@ -69,7 +69,6 @@ npm run preview    # serve the production build
 
 ```
 navverse/
-  apps? no - single Vite app
   src/
     engine/
       math/          Vec3d (Float64), Mat3, angles
