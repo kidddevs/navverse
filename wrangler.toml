@@ -1,0 +1,5 @@
+# Optional: allows `npx wrangler pages deploy dist` from the CLI.
+# The dashboard Git integration does not need this file.
+name = "navverse"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-17"
