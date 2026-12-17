@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { BODIES } from "../src/data/bodies";
 import { LANGUAGES, TranslationKey, catalogs, directionFor, en } from "../src/i18n/catalog";
+import { TERMS, translateTerm } from "../src/i18n/content";
 
 describe("i18n catalogs", () => {
   it("ships eight languages", () => {
@@ -14,6 +16,27 @@ describe("i18n catalogs", () => {
       for (const key of keys) {
         expect(catalog[key], `${code}:${key}`).toBeTruthy();
       }
+    }
+  });
+
+  it("translates every stat label used by the registry", () => {
+    const labels = new Set<string>();
+    for (const body of Object.values(BODIES)) for (const item of body.stats) labels.add(item.label);
+    for (const label of labels) {
+      for (const entry of LANGUAGES.filter((language) => language.code !== "en")) {
+        expect(TERMS[label]?.[entry.code], `${entry.code}:${label}`).toBeTruthy();
+      }
+    }
+  });
+
+  it("fully translates the Sun's card", () => {
+    expect(translateTerm("fr", BODIES.sun.tagline)).not.toBe(BODIES.sun.tagline);
+    for (const fact of BODIES.sun.facts) {
+      expect(translateTerm("fr", fact), fact).not.toBe(fact);
+    }
+    for (const item of BODIES.sun.stats) {
+      // Some terms (Surface, B-V) are identical across languages by design.
+      expect(TERMS[item.label]?.fr, item.label).toBeTruthy();
     }
   });
 

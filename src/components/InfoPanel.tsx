@@ -2,6 +2,7 @@ import { BODIES, BodyId } from "../data/bodies";
 import type { TickInfo } from "../engine/render/scene";
 import { useI18n } from "../i18n";
 import { kindKey } from "../i18n/catalog";
+import { translateTerm } from "../i18n/content";
 import { formatAngularDiameter, formatDistance, formatLightTime } from "../lib/format";
 
 interface InfoPanelProps {
@@ -12,7 +13,7 @@ interface InfoPanelProps {
 }
 
 export function InfoPanel({ bodyId, tick, onSelect, onClose }: InfoPanelProps) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const body = BODIES[bodyId];
   const parent = body.parent ?? body.moonOrbit?.parent;
   const moons = Object.values(BODIES).filter(
@@ -52,7 +53,7 @@ export function InfoPanel({ bodyId, tick, onSelect, onClose }: InfoPanelProps) {
           </button>
         </div>
       </header>
-      <p className="info-tagline">{body.tagline}</p>
+      <p className="info-tagline">{translateTerm(language, body.tagline)}</p>
       {tick ? (
         <dl className="info-live">
           <div>
@@ -79,8 +80,8 @@ export function InfoPanel({ bodyId, tick, onSelect, onClose }: InfoPanelProps) {
       <dl className="info-stats">
         {body.stats.map((item) => (
           <div key={item.label}>
-            <dt>{item.label}</dt>
-            <dd>{item.value}</dd>
+            <dt>{translateTerm(language, item.label)}</dt>
+            <dd>{translateTerm(language, item.value)}</dd>
           </div>
         ))}
       </dl>
@@ -97,7 +98,7 @@ export function InfoPanel({ bodyId, tick, onSelect, onClose }: InfoPanelProps) {
       <h3>{t("info.worth")}</h3>
       <ul className="info-facts">
         {body.facts.map((fact) => (
-          <li key={fact}>{fact}</li>
+          <li key={fact}>{translateTerm(language, fact)}</li>
         ))}
       </ul>
       <p className="info-source">{source}</p>
