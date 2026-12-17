@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { BODIES } from "../src/data/bodies";
 import { LANGUAGES, TranslationKey, catalogs, directionFor, en } from "../src/i18n/catalog";
 import { TERMS, translateTerm } from "../src/i18n/content";
+import { PROSE } from "../src/i18n/prose";
 
 describe("i18n catalogs", () => {
   it("ships eight languages", () => {
@@ -37,6 +38,18 @@ describe("i18n catalogs", () => {
     for (const item of BODIES.sun.stats) {
       // Some terms (Surface, B-V) are identical across languages by design.
       expect(TERMS[item.label]?.fr, item.label).toBeTruthy();
+    }
+  });
+
+  it("translates all hand-written prose into every language", () => {
+    const languages = LANGUAGES.filter((entry) => entry.code !== "en").map((entry) => entry.code);
+    for (const body of Object.values(BODIES)) {
+      if (body.generated) continue;
+      for (const text of [body.tagline, ...body.facts]) {
+        for (const language of languages) {
+          expect(PROSE[text]?.[language], `${language}:${text.slice(0, 40)}`).toBeTruthy();
+        }
+      }
     }
   });
 
