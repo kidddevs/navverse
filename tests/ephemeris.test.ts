@@ -176,7 +176,7 @@ describe("solar system positions", () => {
     for (const [id, kly] of [["m5", 24.5], ["m22", 10.4], ["m3", 33.9], ["m15", 35], ["m35", 2.8]] as [BodyId, number][]) {
       expect(lightYears(id) / 1000, id).toBeCloseTo(kly, 0);
     }
-    for (const [id, kly] of [["m4", 7.2], ["m6", 1.6], ["m7", 1], ["m92", 26.7], ["m10", 14.3], ["m12", 15.7], ["m37", 4.5], ["m56", 32.9], ["m80", 32.6]] as [BodyId, number][]) {
+    for (const [id, kly] of [["m4", 7.2], ["m6", 1.6], ["m7", 1], ["m92", 26.7], ["m10", 14.3], ["m12", 15.7], ["m37", 4.5], ["m56", 32.9], ["m80", 32.6], ["m30", 27.1]] as [BodyId, number][]) {
       expect(lightYears(id) / 1000, id).toBeCloseTo(kly, 0);
     }
     for (const galaxy of ["m66", "m74", "m65", "m95", "m96", "m105"] as BodyId[]) {
@@ -249,7 +249,7 @@ describe("solar system positions", () => {
     expect(lightYears("m104") / 1e6).toBeLessThan(34);
     expect(lightYears("m106") / 1e6).toBeGreaterThan(21);
     expect(lightYears("m106") / 1e6).toBeLessThan(27);
-    for (const virgo of ["m49", "m60", "m84", "m86", "m87", "m98", "m99", "m100", "m58", "m85", "m88", "m61"] as BodyId[]) {
+    for (const virgo of ["m49", "m60", "m84", "m86", "m87", "m98", "m99", "m100", "m58", "m85", "m88", "m61", "m59", "m89", "m90"] as BodyId[]) {
       expect(lightYears(virgo) / 1e6, virgo).toBeGreaterThan(50);
       expect(lightYears(virgo) / 1e6, virgo).toBeLessThan(57);
     }

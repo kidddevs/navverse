@@ -142,7 +142,12 @@ type CatalogExtraId =
   | "m85"
   | "m88"
   | "m61"
-  | "m80";
+  | "m80"
+  | "m30"
+  | "m43"
+  | "m59"
+  | "m89"
+  | "m90";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -2434,6 +2439,59 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "It is one of the densest globular clusters in the Milky Way.",
       "It contains many millisecond pulsars and blue straggler stars.",
+    ],
+  },
+  {
+    id: "m30", name: "M30", kind: "cluster",
+    tagline: "A collapsed-core globular in Capricornus", radiusKm: 4.35e14, color: "#ffe8c4",
+    raDeg: 325.0917, decDeg: -23.1791, distancePc: 8_310, aliases: ["NGC 7099"],
+    stats: [["Distance", "27,100 ly"], ["Type", "Globular cluster"], ["Diameter", "~90 ly"], ["Constellation", "Capricornus"], ["Core", "Collapsed"]],
+    facts: [
+      "Its core has collapsed into a very dense center, a sign of advanced dynamical evolution.",
+      "It is racing through the Milky Way's halo on a retrograde orbit.",
+    ],
+  },
+  {
+    id: "m43", name: "M43", kind: "nebula",
+    tagline: "The Orion Nebula's neighbor",
+    radiusKm: 1.89e13, color: "#bcd4ff",
+    raDeg: 83.8808, decDeg: -5.2675, distancePc: 399, aliases: ["De Mairan's Nebula", "NGC 1982"],
+    stats: [["Distance", "1,300 ly"], ["Type", "Emission nebula"], ["Diameter", "~4 ly"], ["Constellation", "Orion"], ["Relation", "Part of the M42 complex"]],
+    facts: [
+      "It is physically part of the Orion Nebula complex, split from M42 by a dark dust lane.",
+      "It was catalogued separately by Messier, though it is the same star-forming region.",
+    ],
+  },
+  {
+    id: "m59", name: "M59", kind: "galaxy",
+    tagline: "A giant elliptical in Virgo", radiusKm: 3.31e17, color: "#e6e0cc",
+    raDeg: 190.5093, decDeg: 11.647, distancePc: 16_500_000, aliases: ["NGC 4621"],
+    stats: [["Distance", "~54 Mly (Virgo)"], ["Type", "Elliptical"], ["Diameter", "~70,000 ly"], ["Constellation", "Virgo"], ["Group", "Virgo Cluster"]],
+    facts: [
+      "It is a smooth elliptical dominated by old stars.",
+      "It was one of the galaxies in Messier's original catalog of 1771.",
+    ],
+  },
+  {
+    id: "m89", name: "M89", kind: "galaxy",
+    tagline: "A near-perfect sphere of stars",
+    radiusKm: 3.07e17, color: "#e7e1ce",
+    raDeg: 188.9159, decDeg: 12.5563, distancePc: 16_500_000, aliases: ["NGC 4552"],
+    stats: [["Distance", "~54 Mly (Virgo)"], ["Type", "Elliptical"], ["Diameter", "~65,000 ly"], ["Constellation", "Virgo"], ["Group", "Virgo Cluster"]],
+    facts: [
+      "It is almost perfectly round, one of the roundest galaxies known.",
+      "Its active nucleus and jet have been seen in radio and ultraviolet light.",
+    ],
+  },
+  {
+    id: "m90", name: "M90", kind: "galaxy",
+    tagline: "A grand-design spiral in Virgo",
+    radiusKm: 3.79e17, color: "#d9e2ff",
+    raDeg: 189.2075, decDeg: 13.1629, distancePc: 16_500_000, aliases: ["NGC 4569"],
+    stats: [["Distance", "~54 Mly (Virgo)"], ["Type", "Grand-design spiral"], ["Diameter", "~80,000 ly"], ["Constellation", "Virgo"], ["Group", "Virgo Cluster"]],
+    facts: [
+      "It is a rare grand-design spiral in the Virgo Cluster, with two clean arms.",
+      "It is moving toward us, unusual for a cluster member.",
     ],
   },
   {
