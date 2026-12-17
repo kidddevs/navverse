@@ -137,7 +137,12 @@ type CatalogExtraId =
   | "m99"
   | "m98"
   | "m109"
-  | "ngc3077";
+  | "ngc3077"
+  | "m58"
+  | "m85"
+  | "m88"
+  | "m61"
+  | "m80";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -2379,6 +2384,56 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "It is interacting with M81 and M82, sharing their gravitational tug-of-war.",
       "Its dusty core and young stars are unusual for an elliptical-looking galaxy.",
+    ],
+  },
+  {
+    id: "m58", name: "M58", kind: "galaxy",
+    tagline: "A barred spiral in Virgo's bowl", radiusKm: 3.79e17, color: "#e4ddc8",
+    raDeg: 189.4313, decDeg: 11.8182, distancePc: 16_500_000, aliases: ["NGC 4579"],
+    stats: [["Distance", "~54 Mly (Virgo)"], ["Type", "Barred spiral"], ["Diameter", "~80,000 ly"], ["Constellation", "Virgo"], ["Group", "Virgo Cluster"]],
+    facts: [
+      "It is one of the brighter galaxies in the bowl of Virgo.",
+      "Its active nucleus has been studied as a low-luminosity AGN.",
+    ],
+  },
+  {
+    id: "m85", name: "M85", kind: "galaxy",
+    tagline: "A lenticular in the Virgo Cluster", radiusKm: 3.07e17, color: "#e6e0cd",
+    raDeg: 186.3505, decDeg: 18.1915, distancePc: 16_500_000, aliases: ["NGC 4382"],
+    stats: [["Distance", "~54 Mly (Virgo)"], ["Type", "Lenticular"], ["Diameter", "~65,000 ly"], ["Constellation", "Coma Berenices"], ["Group", "Virgo Cluster"]],
+    facts: [
+      "It is a lenticular: a disc of old stars with little gas or star formation.",
+      "It is one of the brighter members of the cluster's northern part.",
+    ],
+  },
+  {
+    id: "m88", name: "M88", kind: "galaxy",
+    tagline: "A many-armed spiral in Virgo", radiusKm: 4.26e17, color: "#d9e2ff",
+    raDeg: 187.9965, decDeg: 14.4204, distancePc: 16_500_000, aliases: ["NGC 4501"],
+    stats: [["Distance", "~54 Mly (Virgo)"], ["Type", "Spiral"], ["Diameter", "~90,000 ly"], ["Constellation", "Coma Berenices"], ["Group", "Virgo Cluster"]],
+    facts: [
+      "It has several loose, patchy spiral arms rather than two clean ones.",
+      "It is seen at an inclination that shows both disc and nucleus.",
+    ],
+  },
+  {
+    id: "m61", name: "M61", kind: "galaxy",
+    tagline: "A face-on spiral full of supernovae", radiusKm: 4.26e17, color: "#d8e2ff",
+    raDeg: 185.4788, decDeg: 4.4736, distancePc: 16_500_000, aliases: ["NGC 4303"],
+    stats: [["Distance", "~54 Mly (Virgo)"], ["Type", "Face-on spiral"], ["Diameter", "~90,000 ly"], ["Constellation", "Virgo"], ["Group", "Virgo Cluster"]],
+    facts: [
+      "It has hosted several observed supernovae, making it a favorite for transient hunters.",
+      "Its face-on view shows bright star-forming knots along the arms.",
+    ],
+  },
+  {
+    id: "m80", name: "M80", kind: "cluster",
+    tagline: "A dense swarm in Scorpius", radiusKm: 4.54e14, color: "#ffe8c4",
+    raDeg: 244.2605, decDeg: -22.9751, distancePc: 10_000, aliases: ["NGC 6093"],
+    stats: [["Distance", "32,600 ly"], ["Type", "Globular cluster"], ["Diameter", "~95 ly"], ["Constellation", "Scorpius"], ["Core", "Extremely dense"]],
+    facts: [
+      "It is one of the densest globular clusters in the Milky Way.",
+      "It contains many millisecond pulsars and blue straggler stars.",
     ],
   },
   {
