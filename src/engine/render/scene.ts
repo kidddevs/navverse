@@ -1160,13 +1160,13 @@ export class NavverseScene {
   }
 
   private onPointerDown = (event: PointerEvent): void => {
-    try {
-      this.container.setPointerCapture(event.pointerId);
-    } catch {
-      // Synthetic pointer events have no active pointer to capture.
-    }
+    // No capture yet: capturing here would retarget pointerup/click away from
+    // a label button and break click-to-select. Capture starts with a drag.
     this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    if (this.pointers.size === 2) this.pinchDistance = this.pointerSpread();
+    if (this.pointers.size === 2) {
+      this.pinchDistance = this.pointerSpread();
+      for (const pointerId of this.pointers.keys()) this.capturePointer(pointerId);
+    }
     this.dragging = this.pointers.size === 1;
     this.pointerStart = { x: event.clientX, y: event.clientY };
     this.pointerDragged = false;
@@ -1195,6 +1195,7 @@ export class NavverseScene {
     const dx = event.clientX - previous.x;
     const dy = event.clientY - previous.y;
     if (Math.hypot(event.clientX - this.pointerStart.x, event.clientY - this.pointerStart.y) > 6) {
+      if (!this.pointerDragged) this.capturePointer(event.pointerId);
       this.pointerDragged = true;
     }
     if (dx === 0 && dy === 0) return;
@@ -1263,6 +1264,14 @@ export class NavverseScene {
     const ndcY = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
     this.zoomAt(0.55, ndcX, ndcY);
   };
+
+  private capturePointer(pointerId: number): void {
+    try {
+      this.container.setPointerCapture(pointerId);
+    } catch {
+      // Synthetic pointer events have no active pointer to capture.
+    }
+  }
 
   private pointerSpread(): number {
     const [a, b] = [...this.pointers.values()];
