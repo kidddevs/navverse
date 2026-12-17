@@ -117,7 +117,12 @@ type CatalogExtraId =
   | "m15"
   | "m35"
   | "m66"
-  | "m74";
+  | "m74"
+  | "m4"
+  | "m6"
+  | "m7"
+  | "m65"
+  | "m92";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -2157,6 +2162,56 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "It is seen almost perfectly face-on, making its two spiral arms textbook examples.",
       "It has a low surface brightness, so it is a challenge for visual observers.",
+    ],
+  },
+  {
+    id: "m4", name: "M4", kind: "cluster",
+    tagline: "The closest bright globular", radiusKm: 3.31e14, color: "#ffe6c0",
+    raDeg: 245.8975, decDeg: -26.5255, distancePc: 2_207, aliases: ["NGC 6121"],
+    stats: [["Distance", "7,200 ly"], ["Type", "Globular cluster"], ["Diameter", "~70 ly"], ["Constellation", "Scorpius"], ["Neighbor", "Near Antares"]],
+    facts: [
+      "It is one of the closest globular clusters to the Sun, easy to resolve in small telescopes.",
+      "It hosts millisecond pulsars and a planetary nebula.",
+    ],
+  },
+  {
+    id: "m6", name: "Butterfly Cluster", kind: "cluster",
+    tagline: "A young cluster in Scorpius", radiusKm: 1.89e14, color: "#ffe4bc",
+    raDeg: 265.0865, decDeg: -32.2542, distancePc: 491, aliases: ["M6", "NGC 6405"],
+    stats: [["Distance", "1,600 ly"], ["Type", "Open cluster"], ["Diameter", "~40 ly"], ["Constellation", "Scorpius"], ["Age", "~100 million years"]],
+    facts: [
+      "Its stars form a shape early observers likened to a butterfly.",
+      "It is young, dominated by hot blue stars, with some red giants too.",
+    ],
+  },
+  {
+    id: "m7", name: "Ptolemy Cluster", kind: "cluster",
+    tagline: "A naked-eye swarm in Scorpius", radiusKm: 2.37e14, color: "#ffe8c8",
+    raDeg: 268.4633, decDeg: -34.7928, distancePc: 307, aliases: ["M7", "NGC 6475"],
+    stats: [["Distance", "1,000 ly"], ["Type", "Open cluster"], ["Diameter", "~50 ly"], ["Constellation", "Scorpius"], ["Known since", "Antiquity"]],
+    facts: [
+      "Ptolemy recorded it in the 2nd century, making it one of the oldest known clusters.",
+      "It is a bright naked-eye patch toward the Milky Way's bulge.",
+    ],
+  },
+  {
+    id: "m65", name: "M65", kind: "galaxy",
+    tagline: "The third member of the Leo Triplet", radiusKm: 4.26e17, color: "#e5dec9",
+    raDeg: 169.733, decDeg: 13.0924, distancePc: 10_730_000, aliases: ["NGC 3623"],
+    stats: [["Distance", "35 Mly"], ["Type", "Spiral"], ["Diameter", "~90,000 ly"], ["Constellation", "Leo"], ["Group", "Leo Triplet"]],
+    facts: [
+      "It shares its neighborhood with M66 and NGC 3628.",
+      "Its warped disc shows the gravitational pull of its companions.",
+    ],
+  },
+  {
+    id: "m92", name: "M92", kind: "cluster",
+    tagline: "Hercules' other great globular", radiusKm: 9.46e14, color: "#ffe8c4",
+    raDeg: 259.2803, decDeg: 43.1365, distancePc: 8_185, aliases: ["NGC 6341"],
+    stats: [["Distance", "26,700 ly"], ["Type", "Globular cluster"], ["Diameter", "~200 ly"], ["Constellation", "Hercules"], ["Age", "~13 billion years"]],
+    facts: [
+      "It is one of the oldest globular clusters, nearly as old as the Milky Way itself.",
+      "It is often overshadowed by M13 but is equally fine in a telescope.",
     ],
   },
   {
