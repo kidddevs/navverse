@@ -6,6 +6,8 @@
 Fly from the Sun's surface to the nearest stars and out to the Virgo Cluster, scrub 50 years of
 JPL ephemerides, and watch the sky move the way it really does.
 
+> *Done by SubQ Savant 1.4*
+
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![three.js](https://img.shields.io/badge/three.js-WebGL2-000000?logo=three.js&logoColor=white)](https://threejs.org/)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)](https://vite.dev/)
