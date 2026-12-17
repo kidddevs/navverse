@@ -152,7 +152,12 @@ type CatalogExtraId =
   | "ic1396"
   | "ic1805"
   | "ic1848"
-  | "ic2602";
+  | "ic2602"
+  | "ngc891"
+  | "ngc1300"
+  | "ngc4565"
+  | "ngc6543"
+  | "ngc7635";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -2547,6 +2552,56 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "It is a bright naked-eye cluster in the southern sky, visible as a fuzzy patch.",
       "Its brightest star, Theta Carinae, is a hot blue star driving a surrounding nebula.",
+    ],
+  },
+  {
+    id: "ngc891", name: "NGC 891", kind: "galaxy",
+    tagline: "An edge-on twin of the Milky Way", radiusKm: 5.2e17, color: "#dfe4f2",
+    raDeg: 35.6392, decDeg: 42.3491, distancePc: 9_200_000,
+    stats: [["Distance", "30 Mly"], ["Type", "Edge-on spiral"], ["Diameter", "~110,000 ly"], ["Constellation", "Andromeda"], ["Special", "Prominent dust lane"]],
+    facts: [
+      "It looks much like the Milky Way would from outside, seen exactly edge-on.",
+      "Its thin dark dust lane splits the disc in two.",
+    ],
+  },
+  {
+    id: "ngc1300", name: "NGC 1300", kind: "galaxy",
+    tagline: "A textbook barred spiral", radiusKm: 5.2e17, color: "#d9e2ff",
+    raDeg: 49.9212, decDeg: -19.4114, distancePc: 18_700_000,
+    stats: [["Distance", "61 Mly"], ["Type", "Barred spiral"], ["Diameter", "~110,000 ly"], ["Constellation", "Eridanus"], ["Group", "Eridanus Cluster"]],
+    facts: [
+      "Its huge bar and symmetric arms make it a classic example of a barred spiral.",
+      "The nucleus itself shows a small inner spiral in Hubble images.",
+    ],
+  },
+  {
+    id: "ngc4565", name: "Needle Galaxy", kind: "galaxy",
+    tagline: "A thin slice of a spiral", radiusKm: 5.68e17, color: "#e2e2ea",
+    raDeg: 189.0866, decDeg: 25.9877, distancePc: 12_300_000, aliases: ["NGC 4565"],
+    stats: [["Distance", "40 Mly"], ["Type", "Edge-on spiral"], ["Diameter", "~120,000 ly"], ["Constellation", "Coma Berenices"], ["Group", "Coma I Group"]],
+    facts: [
+      "It is one of the finest edge-on spirals in the sky, with a bulge like a spindle.",
+      "Its dust lane and warped disc are visible in small telescopes.",
+    ],
+  },
+  {
+    id: "ngc6543", name: "Cat's Eye Nebula", kind: "nebula",
+    tagline: "A planetary nebula with nested shells", radiusKm: 3.79e12, color: "#9fe0d8",
+    raDeg: 269.6391, decDeg: 66.6332, distancePc: 1_012, aliases: ["NGC 6543"],
+    stats: [["Distance", "3,300 ly"], ["Type", "Planetary nebula"], ["Diameter", "~0.8 ly"], ["Constellation", "Draco"], ["Central star", "O-type, very hot"]],
+    facts: [
+      "Its complex concentric shells suggest repeated ejections from a dying star.",
+      "It was the first planetary nebula whose spectrum was measured, by William Huggins in 1864.",
+    ],
+  },
+  {
+    id: "ngc7635", name: "Bubble Nebula", kind: "nebula",
+    tagline: "A wind-blown bubble in Cassiopeia", radiusKm: 2.84e13, color: "#ff9faf",
+    raDeg: 350.19, decDeg: 61.2124, distancePc: 2_177, aliases: ["NGC 7635"],
+    stats: [["Distance", "7,100 ly"], ["Type", "Emission nebula"], ["Diameter", "~6 ly"], ["Constellation", "Cassiopeia"], ["Driver", "BD+60 2522"]],
+    facts: [
+      "A massive hot star's wind has blown a nearly spherical bubble into surrounding gas.",
+      "The star is thousands of times more luminous than the Sun, driving the shell outward.",
     ],
   },
   {

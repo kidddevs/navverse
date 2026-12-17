@@ -187,6 +187,12 @@ describe("solar system positions", () => {
     expect(lightYears("m94") / 1e6).toBeLessThan(20);
     expect(lightYears("m108") / 1e6).toBeGreaterThan(42);
     expect(lightYears("m108") / 1e6).toBeLessThan(50);
+    for (const [id, min, max] of [["ngc891", 25, 35], ["ngc4565", 35, 45], ["ngc1300", 55, 67]] as [BodyId, number, number][]) {
+      expect(lightYears(id) / 1e6, id).toBeGreaterThan(min);
+      expect(lightYears(id) / 1e6, id).toBeLessThan(max);
+    }
+    expect(lightYears("ngc6543") / 1000).toBeCloseTo(3.3, 0);
+    expect(lightYears("ngc7635") / 1000).toBeCloseTo(7.1, 0);
     expect(lightYears("m109") / 1e6).toBeGreaterThan(78);
     expect(lightYears("m109") / 1e6).toBeLessThan(88);
     expect(lightYears("ngc3077") / 1e6).toBeGreaterThan(10);
