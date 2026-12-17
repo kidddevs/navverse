@@ -13,7 +13,7 @@ interface InfoPanelProps {
 }
 
 export function InfoPanel({ bodyId, tick, onSelect, onClose }: InfoPanelProps) {
-  const { t, language } = useI18n();
+  const { t, language, locale } = useI18n();
   const body = BODIES[bodyId];
   const parent = body.parent ?? body.moonOrbit?.parent;
   const moons = Object.values(BODIES).filter(
@@ -60,7 +60,7 @@ export function InfoPanel({ bodyId, tick, onSelect, onClose }: InfoPanelProps) {
         <dl className="info-live">
           <div>
             <dt>{t("info.fromYou")}</dt>
-            <dd>{formatDistance(tick.distanceM)}</dd>
+            <dd>{formatDistance(tick.distanceM, locale)}</dd>
           </div>
           <div>
             <dt>{t("info.lightTime")}</dt>
@@ -68,7 +68,7 @@ export function InfoPanel({ bodyId, tick, onSelect, onClose }: InfoPanelProps) {
           </div>
           <div>
             <dt>{t("info.fromSun")}</dt>
-            <dd>{bodyId === "sun" ? "0" : formatDistance(tick.distanceSunM)}</dd>
+            <dd>{bodyId === "sun" ? "0" : formatDistance(tick.distanceSunM, locale)}</dd>
           </div>
         </dl>
       ) : null}
@@ -76,7 +76,7 @@ export function InfoPanel({ bodyId, tick, onSelect, onClose }: InfoPanelProps) {
         <p className="info-live-extra">
           {t("info.apparent", { size: formatAngularDiameter(tick.angularDiameterRad) })}
           {tick.illumination !== null ? ` · ${t("info.illuminated", { percent: Math.round(tick.illumination * 100) })}` : ""}
-          {tick.distanceEarthM !== null ? ` · ${t("info.fromEarth", { distance: formatDistance(tick.distanceEarthM) })}` : ""}
+          {tick.distanceEarthM !== null ? ` · ${t("info.fromEarth", { distance: formatDistance(tick.distanceEarthM, locale) })}` : ""}
         </p>
       ) : null}
       <dl className="info-stats">

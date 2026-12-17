@@ -26,6 +26,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     window.localStorage.setItem(STORAGE_KEY, language);
     document.documentElement.lang = language;
     document.documentElement.dir = directionFor(language);
+    document.title = catalogs[language]["app.title"] ?? document.title;
   }, [language]);
   const value = useMemo<I18nValue>(() => {
     const locale = LANGUAGES.find((entry) => entry.code === language)?.locale ?? "en-GB";

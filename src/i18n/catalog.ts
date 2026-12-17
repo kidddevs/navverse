@@ -3,6 +3,7 @@
 
 export const en = {
   "brand.sub": "Solar System · Milky Way · Local Group",
+  "app.title": "Navverse · A map of the observable universe",
   "controls.map": "Map",
   "controls.true": "True",
   "controls.labels": "Labels",
@@ -99,6 +100,7 @@ export type Language = "en" | "fr" | "es" | "de" | "pt" | "ar" | "it" | "ja";
 
 export const fr: Catalog = {
   "brand.sub": "Système solaire · Voie lactée · Groupe local",
+  "app.title": "Navverse · Une carte de l'univers observable",
   "controls.map": "Carte",
   "controls.true": "Réel",
   "controls.labels": "Libellés",
@@ -190,6 +192,7 @@ export const fr: Catalog = {
 
 export const es: Catalog = {
   "brand.sub": "Sistema Solar · Vía Láctea · Grupo Local",
+  "app.title": "Navverse · Un mapa del universo observable",
   "controls.map": "Mapa",
   "controls.true": "Real",
   "controls.labels": "Etiquetas",
@@ -281,6 +284,7 @@ export const es: Catalog = {
 
 export const de: Catalog = {
   "brand.sub": "Sonnensystem · Milchstraße · Lokale Gruppe",
+  "app.title": "Navverse · Eine Karte des beobachtbaren Universums",
   "controls.map": "Karte",
   "controls.true": "Echt",
   "controls.labels": "Beschriftung",
@@ -372,6 +376,7 @@ export const de: Catalog = {
 
 export const pt: Catalog = {
   "brand.sub": "Sistema Solar · Via Láctea · Grupo Local",
+  "app.title": "Navverse · Um mapa do universo observável",
   "controls.map": "Mapa",
   "controls.true": "Real",
   "controls.labels": "Rótulos",
@@ -463,6 +468,7 @@ export const pt: Catalog = {
 
 export const it: Catalog = {
   "brand.sub": "Sistema Solare · Via Lattea · Gruppo Locale",
+  "app.title": "Navverse · Una mappa dell'universo osservabile",
   "controls.map": "Mappa",
   "controls.true": "Reale",
   "controls.labels": "Etichette",
@@ -554,6 +560,7 @@ export const it: Catalog = {
 
 export const ar: Catalog = {
   "brand.sub": "المجموعة الشمسية · درب التبانة · المجموعة المحلية",
+  "app.title": "نافيرس · خريطة للكون المرئي",
   "controls.map": "خريطة",
   "controls.true": "حقيقي",
   "controls.labels": "التسميات",
@@ -645,6 +652,7 @@ export const ar: Catalog = {
 
 export const ja: Catalog = {
   "brand.sub": "太陽系 · 天の川銀河 · 局部銀河群",
+  "app.title": "Navverse · 観測可能な宇宙の地図",
   "controls.map": "地図",
   "controls.true": "実寸",
   "controls.labels": "ラベル",
