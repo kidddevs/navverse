@@ -127,7 +127,12 @@ type CatalogExtraId =
   | "m96"
   | "m105"
   | "m10"
-  | "m12";
+  | "m12"
+  | "m94"
+  | "m37"
+  | "m56"
+  | "m76"
+  | "m108";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -2267,6 +2272,56 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "It has a relatively low mass and is losing stars to the Milky Way's gravity.",
       "It lacks the dense central core seen in heavier globulars.",
+    ],
+  },
+  {
+    id: "m94", name: "M94", kind: "galaxy",
+    tagline: "A spiral with a blazing inner ring", radiusKm: 2.37e17, color: "#e3dcc7",
+    raDeg: 192.7211, decDeg: 41.1204, distancePc: 4_900_000, aliases: ["NGC 4736"],
+    stats: [["Distance", "16 Mly"], ["Type", "Spiral"], ["Diameter", "~50,000 ly"], ["Constellation", "Canes Venatici"], ["Group", "M94 Group"]],
+    facts: [
+      "A bright ring of active star formation surrounds its core.",
+      "It is a favorite for amateur observers because of its high surface brightness.",
+    ],
+  },
+  {
+    id: "m37", name: "M37", kind: "cluster",
+    tagline: "A rich open cluster in Auriga", radiusKm: 1.14e14, color: "#ffe6c2",
+    raDeg: 88.0765, decDeg: 32.553, distancePc: 1_380, aliases: ["NGC 2099"],
+    stats: [["Distance", "4,500 ly"], ["Type", "Open cluster"], ["Diameter", "~25 ly"], ["Constellation", "Auriga"], ["Stars", "~500"]],
+    facts: [
+      "It is the richest of Auriga's three famous Messier open clusters.",
+      "It contains several red giants among hundreds of stars.",
+    ],
+  },
+  {
+    id: "m56", name: "M56", kind: "cluster",
+    tagline: "A compact globular in Lyra", radiusKm: 3.79e14, color: "#ffe8c6",
+    raDeg: 289.148, decDeg: 30.1845, distancePc: 10_086, aliases: ["NGC 6779"],
+    stats: [["Distance", "32,900 ly"], ["Type", "Globular cluster"], ["Diameter", "~85 ly"], ["Constellation", "Lyra"], ["Discovered", "1779"]],
+    facts: [
+      "It sits in the same constellation as the Ring Nebula, but far beyond it.",
+      "It is approaching the Sun, unlike many outer-halo globulars.",
+    ],
+  },
+  {
+    id: "m76", name: "Little Dumbbell Nebula", kind: "nebula",
+    tagline: "The faintest Messier object", radiusKm: 6.15e12, color: "#9fd8e8",
+    raDeg: 25.582, decDeg: 51.5755, distancePc: 767, aliases: ["M76", "NGC 650/651"],
+    stats: [["Distance", "2,500 ly"], ["Type", "Planetary nebula"], ["Diameter", "~1.3 ly"], ["Constellation", "Perseus"], ["Discoverer", "Méchain, 1780"]],
+    facts: [
+      "It is often called the faintest object in Messier's catalog.",
+      "Its bipolar lobes give it the little dumbbell shape.",
+    ],
+  },
+  {
+    id: "m108", name: "M108", kind: "galaxy",
+    tagline: "A mottled edge-on spiral", radiusKm: 5.2e17, color: "#e5dfc9",
+    raDeg: 167.879, decDeg: 55.6741, distancePc: 14_100_000, aliases: ["NGC 3556"],
+    stats: [["Distance", "46 Mly"], ["Type", "Barred spiral"], ["Diameter", "~110,000 ly"], ["Constellation", "Ursa Major"], ["Group", "M109 Group"]],
+    facts: [
+      "Seen nearly edge-on, it shows dark dust lanes across a glowing disc.",
+      "Messier catalogued it but never listed it; it was added later by others.",
     ],
   },
   {

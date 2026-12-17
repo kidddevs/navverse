@@ -176,13 +176,17 @@ describe("solar system positions", () => {
     for (const [id, kly] of [["m5", 24.5], ["m22", 10.4], ["m3", 33.9], ["m15", 35], ["m35", 2.8]] as [BodyId, number][]) {
       expect(lightYears(id) / 1000, id).toBeCloseTo(kly, 0);
     }
-    for (const [id, kly] of [["m4", 7.2], ["m6", 1.6], ["m7", 1], ["m92", 26.7], ["m10", 14.3], ["m12", 15.7]] as [BodyId, number][]) {
+    for (const [id, kly] of [["m4", 7.2], ["m6", 1.6], ["m7", 1], ["m92", 26.7], ["m10", 14.3], ["m12", 15.7], ["m37", 4.5], ["m56", 32.9]] as [BodyId, number][]) {
       expect(lightYears(id) / 1000, id).toBeCloseTo(kly, 0);
     }
     for (const galaxy of ["m66", "m74", "m65", "m95", "m96", "m105"] as BodyId[]) {
       expect(lightYears(galaxy) / 1e6, galaxy).toBeGreaterThan(28);
       expect(lightYears(galaxy) / 1e6, galaxy).toBeLessThan(38);
     }
+    expect(lightYears("m94") / 1e6).toBeGreaterThan(13);
+    expect(lightYears("m94") / 1e6).toBeLessThan(20);
+    expect(lightYears("m108") / 1e6).toBeGreaterThan(42);
+    expect(lightYears("m108") / 1e6).toBeLessThan(50);
   });
 
   it("anchors the Milky Way at the IAU galactic center", () => {

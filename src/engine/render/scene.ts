@@ -429,6 +429,8 @@ export class NavverseScene {
       label.type = "button";
       label.className = "navverse-label";
       label.textContent = info.name;
+      // Screen readers hear the action, not just a bare body name.
+      label.setAttribute("aria-label", `Fly to ${info.name}`);
       label.dataset.body = id;
       label.addEventListener("click", () => this.focusBody(id));
       this.labelContainer.appendChild(label);
