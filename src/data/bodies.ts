@@ -108,7 +108,11 @@ type CatalogExtraId =
   | "cetusA"
   | "flamingStarNebula"
   | "doubleClusterH"
-  | "doubleClusterChi";
+  | "doubleClusterChi"
+  | "m83"
+  | "m5"
+  | "m22"
+  | "m78";
 
 export type BodyId = PrimaryId | CatalogExtraId | MoonId | NamedStarId;
 
@@ -2058,6 +2062,46 @@ const CATALOG_EXTRAS: CatalogExtra[] = [
     facts: [
       "It sits alongside h Persei in one of the sky's finest binocular sights.",
       "Its stars are young and blue, formed together with its neighbor.",
+    ],
+  },
+  {
+    id: "m83", name: "Southern Pinwheel", kind: "galaxy",
+    tagline: "A barred spiral full of supernovae", radiusKm: 5.58e17, color: "#d8e0ff",
+    raDeg: 204.254, decDeg: -29.8654, distancePc: 4_600_000, aliases: ["M83", "NGC 5236"],
+    stats: [["Distance", "15 Mly"], ["Type", "Barred spiral"], ["Diameter", "~118,000 ly"], ["Constellation", "Hydra"], ["Group", "Centaurus A/M83"]],
+    facts: [
+      "It is one of the closest and brightest barred spirals, sometimes called the Southern Pinwheel.",
+      "It has hosted several observed supernovae in the past century.",
+    ],
+  },
+  {
+    id: "m5", name: "M5", kind: "cluster",
+    tagline: "An ancient globular in Serpens", radiusKm: 7.57e14, color: "#ffe8c4",
+    raDeg: 229.6406, decDeg: 2.0827, distancePc: 7_512, aliases: ["NGC 5904"],
+    stats: [["Distance", "24,500 ly"], ["Type", "Globular cluster"], ["Diameter", "~160 ly"], ["Constellation", "Serpens"], ["Age", "~13 billion years"]],
+    facts: [
+      "It is one of the oldest and finest globular clusters, visible to the naked eye under dark skies.",
+      "It contains hundreds of thousands of stars bound into a dense sphere.",
+    ],
+  },
+  {
+    id: "m22", name: "M22", kind: "cluster",
+    tagline: "A bright globular toward the galactic bulge", radiusKm: 4.73e14, color: "#ffe6c0",
+    raDeg: 279.1008, decDeg: -23.9034, distancePc: 3_189, aliases: ["NGC 6656"],
+    stats: [["Distance", "10,400 ly"], ["Type", "Globular cluster"], ["Diameter", "~100 ly"], ["Constellation", "Sagittarius"], ["Discovered", "1665"]],
+    facts: [
+      "It is one of the brightest globular clusters in Earth's sky.",
+      "It was among the first globular clusters ever discovered.",
+    ],
+  },
+  {
+    id: "m78", name: "M78", kind: "nebula",
+    tagline: "The brightest reflection nebula", radiusKm: 3.79e13, color: "#9fb8ff",
+    raDeg: 86.6909, decDeg: 0.0793, distancePc: 491, aliases: ["NGC 2068"],
+    stats: [["Distance", "1,600 ly"], ["Type", "Reflection nebula"], ["Diameter", "~8 ly"], ["Constellation", "Orion"], ["Discovered", "1780"]],
+    facts: [
+      "It is the brightest reflection nebula in the sky, scattering the light of young stars in Orion.",
+      "Its blue color comes from dust scattering starlight more efficiently at short wavelengths.",
     ],
   },
   {

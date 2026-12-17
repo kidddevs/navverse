@@ -171,6 +171,11 @@ describe("solar system positions", () => {
     expect(lightYears("cetusA") / 1e6).toBeLessThan(52);
     expect(lightYears("eagleNebula")).toBeGreaterThan(5000);
     expect(lightYears("eagleNebula")).toBeLessThan(6300);
+    expect(lightYears("m83") / 1e6).toBeGreaterThan(13);
+    expect(lightYears("m83") / 1e6).toBeLessThan(17);
+    for (const [id, kly] of [["m5", 24.5], ["m22", 10.4]] as [BodyId, number][]) {
+      expect(lightYears(id) / 1000, id).toBeCloseTo(kly, 0);
+    }
   });
 
   it("anchors the Milky Way at the IAU galactic center", () => {
